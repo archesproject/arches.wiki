@@ -58,6 +58,11 @@
 * System Design
     * DB s/w
     * Data model updates?
+* UI Mockups
+    * App admin
+
+### Feb ###
+* System Design
     * Interfaces
     * Tile cache mechanism
     * Auth node for branches
@@ -68,14 +73,12 @@
         * forms
         * reports
         * search
-
-### Feb ###
 * Install wizard
 * App admin
 * Resource manager
     * Graph constructor
     * Branch library
-* Datamodel implementation
+* Data model implementation
 
 ### March ###
 * Resource manager
