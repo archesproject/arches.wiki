@@ -68,13 +68,13 @@
     * Auth node for branches
 * UI Mockups
     * Resource manager
-    * App admin
+    * Configuration manager
     * UI revamp
         * forms
         * reports
         * search
 * Install wizard
-* App admin
+* Configuration manager
 * Resource manager
     * Graph constructor
     * Branch library
