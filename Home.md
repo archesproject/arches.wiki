@@ -79,7 +79,7 @@
     * Graph constructor
     * Branch library
 * Data model implementation
-* Import/Export business data
+* Import/Export data
 
 ### March ###
 * Resource manager
