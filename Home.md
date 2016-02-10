@@ -34,6 +34,12 @@
 
 
 ## API ##
+* Tile CRUD Services
+* Form CRUD Services
+* CardGroup CRUD Services
+* Card CRUD Services
+* 
+
 
 ### Import/Export ###
 
