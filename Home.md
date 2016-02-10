@@ -35,6 +35,7 @@
 
 ## API ##
 * Tile CRUD Services
+    * url: resourceid/tileid
 * Form CRUD Services
 * CardGroup CRUD Services
 * Card CRUD Services
