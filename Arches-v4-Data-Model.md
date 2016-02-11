@@ -101,7 +101,6 @@
     TileData            JSON // use this or tables of the form below
 
 
-
 OR
 
 ## data.NodeInstance:
