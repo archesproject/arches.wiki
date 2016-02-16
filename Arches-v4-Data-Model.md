@@ -6,7 +6,7 @@
     NodeId              UUID
 
 
-## -app.Node (Graph context senseative)
+## -app.Node (Graph context sensitive)
     Id                  Text
     Name                Text
     Version             Int
@@ -17,7 +17,7 @@
     CRMClass            Text // or UUID
     DataType            Text // nullable
     Validation          Text // regex
-    AllowMultiple       Int // 0, 1, n ??? 
+    AllowMultiple       Int // 0, 1, n ???
     InputLabel          Text
     InputMask           Text
 
