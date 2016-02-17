@@ -5,10 +5,10 @@ We will deprecate the old .arches pipe delimited format.
 Fundamentally, import support in two formats:
 
 1. **Rich JSON interchange format:**
-* Intended to support robust ETL and lossless data migration from source to arches.  Will be defined in more detail separately, but based on the format used within arches for passing resource instances within the application.  Will support arches 3 to arches 4 migration.
+  * Intended to support robust ETL and lossless data migration from source to arches.  Will be defined in more detail separately, but based on the format used within arches for passing resource instances within the application.  Will support arches 3 to arches 4 migration.
 
 2. **Generic flat-file upload:**
-* Will require mapping flat file column structure to nodes within a target resource graph.  We will build UI to support creation of a mapping between a given source flat file structure to target arches graph.  One nicety will be to auto-build a csv template based on nodes within a given resource graph that an end user can populate and then upload.
+  * Will require mapping flat file column structure to nodes within a target resource graph.  We will build UI to support creation of a mapping between a given source flat file structure to target arches graph.  One nicety will be to auto-build a csv template based on nodes within a given resource graph that an end user can populate and then upload.
 
 Decisions:
 We will assume that each row in each csv represents one and only one resource type.  Therefore, there will be a separate csv for (optionally) uploading relationships between individual resources.
