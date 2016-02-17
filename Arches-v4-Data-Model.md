@@ -100,6 +100,23 @@
     CardId              UUID // I don't know about this ??
     TileData            JSON // use this or tables of the form below
 
+    // To save file data using underlying "storage class"
+    >>> from django.core.files.uploadedfile import SimpleUploadedFile
+    >>> from django.core.files.storage import default_storage
+    >>> subdir = 'files'
+    >>> f = SimpleUploadedFile('test file', 'hello there')
+    >>> default_storage.save(subdir + '/test file', f)
+    u'files/test file'
+    >>> default_storage.open(subdir + '/test file')
+    <File: /...../arches/uploadedfiles/files/test file>
+    >>> default_storage.save(subdir + '/test file', f)
+    u'files/test file_1'
+    >>> default_storage.delete(subdir + '/test file')
+
+    >>> f = SimpleUploadedFile('test file blajda', 'hello there')
+    >>> default_storage.save(None, f)
+    u'test file blajda'
+
 
 OR
 
