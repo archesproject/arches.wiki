@@ -1,4 +1,7 @@
 # Arches v4 Data Model
+
+[[images/Arches4_ERD_20160218.jpg]]
+
 ## app.ResourceClass
     Id                  UUID
     Name                Text
