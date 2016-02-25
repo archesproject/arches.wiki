@@ -50,8 +50,8 @@ For the installation process you will need a few things installed on your system
 
     Create a new file called arches\settings_local.py and paste in the following text:
 
-        #Override settings.py to installing with Dev mode to get you extra dependencies. 
-        #https://github.com/archesproject/arches/wiki/Setting-up-your-development-environment/ 
+        # Override settings.py to installing with Dev mode to get you extra dependencies. 
+        # https://github.com/archesproject/arches/wiki/Setting-up-your-development-environment/ 
         MODE = 'DEV'
 
 
