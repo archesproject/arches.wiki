@@ -22,7 +22,7 @@ For the installation process you will need a few things installed on your system
 
         $ pip install virtualenv==13.1.2
 
-3. (optional) Install honcho
+3. Install honcho *(optional)*
 
     Honcho will allow us to easily start up Arches and to test changes faster.
 
@@ -50,7 +50,10 @@ For the installation process you will need a few things installed on your system
 
     Create a new file called arches\settings_local.py and paste in the following text:
 
+        #Override settings.py to installing with Dev mode to get you extra dependencies. 
+        #https://github.com/archesproject/arches/wiki/Setting-up-your-development-environment/ 
         MODE = 'DEV'
+
 
     This file tells Django to install Arches as a developer.
 
