@@ -44,7 +44,7 @@ For the installation process you will need a few things installed on your system
 
     On Windows:
 
-        \path to 'Projects'\ENV\Scripts\activate
+        > \path to 'Projects'\ENV\Scripts\activate
 
 6. Install Arches for development:
 
