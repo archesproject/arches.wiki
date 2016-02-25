@@ -20,7 +20,7 @@ For the installation process you will need a few things installed on your system
 
     Open a command prompt and type:
 
-        pip install virtualenv==13.1.2
+        $ pip install virtualenv==13.1.2
 
 3. (optional) Install honcho
 
@@ -28,19 +28,19 @@ For the installation process you will need a few things installed on your system
 
     To install Honcho, type the following in the command prompt:
 
-        pip install honcho
+        $ pip install honcho
 
 4. Create the your Virtual Environment:
 
     Navigate to the root arches directory and create your virtual environment with the following command:
 
-        virtualenv ENV
+        $ virtualenv ENV
 
 5. Activate your Virtual Environment
 
     On Linux, OS X (and other POSIX systems):
 
-        source ENV/bin/activate
+        $ source ENV/bin/activate
 
     On Windows:
 
@@ -56,13 +56,13 @@ For the installation process you will need a few things installed on your system
 
     To install Arches, type the following in the command prompt:
 
-        python setup.py install
-        python setup.py develop
+        $ python setup.py install
+        $ python setup.py develop
 
-        python mange.py packages -o setup
+        $ python mange.py packages -o setup
 
 ### Start Development
 
 You can use Honcho to assist starting Arches, ElasticSearch and LiveReload:
 
-        honcho start
+        $ honcho start
