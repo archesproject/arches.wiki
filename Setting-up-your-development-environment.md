@@ -69,3 +69,11 @@ For the installation process you will need a few things installed on your system
 You can use Honcho to assist starting Arches, ElasticSearch and LiveReload:
 
         $ honcho start
+
+### Install Notes
+
+#### Mac OSX
+
+Potential issues:
+* When installing you get this error `ValueError: --enable-zlib requested but zlib not found, aborting.`
+  * try running `xcode-select --install` from http://stackoverflow.com/questions/32909426/zlib-error-when-installing-pillow-on-mac
