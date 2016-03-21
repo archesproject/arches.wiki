@@ -62,7 +62,7 @@ For the installation process you will need a few things installed on your system
         $ python setup.py install
         $ python setup.py develop
 
-        $ python mange.py packages -o setup
+        $ python manage.py packages -o setup
 
 ### Start Development
 
