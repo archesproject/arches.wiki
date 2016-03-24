@@ -1,6 +1,6 @@
-[[[images/arches_logo_red.png|alt="Arches Logo"|height=210px|width=210px]]](http://archesproject.org)
+[[[images/arches_logo_red.png|alt="Arches Logo"|height=180px|width=180px]]](http://archesproject.org)
 
-Data-Driven Documents
+Arches Project
 ===============
 - [[Home]]
 - v4 Development
