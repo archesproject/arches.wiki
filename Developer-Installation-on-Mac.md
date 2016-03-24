@@ -4,7 +4,7 @@ For the installation process you will need a few things installed on your system
 
 * **pip**: If you don't already have it, you can find instructions to install it here: https://pip.pypa.io/en/latest/installing.html
 * **git**: A few options include [GitHub's Desktop Client](https://desktop.github.com) or [Atlassian's SourceTree](https://www.sourcetreeapp.com)
-* **PostgreSQL 9.5 with PostGIS**: The easiest way to install this on OS X is [Postgres.app](http://postgresapp.com). To Install for Windows, see the [PostgreSQL Download Page](http://www.postgresql.org/download/)
+* **PostgreSQL 9.5 with PostGIS**: The easiest way to install this on OS X is [Postgres.app](http://postgresapp.com).
 * **Python 2.7.***: Arches is built on Python 2.7
 
 
@@ -38,13 +38,7 @@ For the installation process you will need a few things installed on your system
 
 5. Activate your Virtual Environment
 
-    On Linux, OS X (and other POSIX systems):
-
         $ source ENV/bin/activate
-
-    On Windows:
-
-        > \path to 'Projects'\ENV\Scripts\activate
 
 6. Install Arches for development:
 

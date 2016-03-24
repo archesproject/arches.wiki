@@ -8,5 +8,7 @@
  - [[Import Export]]
 - [[Contributing]]
  - [[Developer Installation on Mac]]
+ - [[Developer Installation on Windows]]
+ - [[Running Tests]]
 - [[External Resources]]
 - [[Arches Project Home|http://archesproject.org]]
