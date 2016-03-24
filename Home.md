@@ -7,27 +7,9 @@ This wiki is the main source of documentation for **developers** working with (o
 | About Arches             | Project & Community              | Setup Guide          | Technical Documentation                  |
 |----------------------------|---------------------------------|-------------------------------|---------------------------|
 | [[/images/help.png]] | [[/images/users.png]] | [[/images/tools.png]] | [[/images/database.png]] |
-| [[About Snowplow|Snowplow-overview]] | [[Project & Community|Snowplow-project-and-community]]       | [[Setup Guide|Setting-up-Snowplow]] | [[Technical Documentation|Snowplow-technical-documentation]]|
-| Introducing Snowplow - why we built it and what it does | About the open-source project, our community and how to contribute | A step-by-step guide to running Snowplow | Detailed technical documentation on Snowplow and its six sub-systems |
+| [[About Arches|Arches-overview]] | [[Project & Community|Arches-project-and-community]]       | [[Setup Guide|Setting-up-Arches]] | [[Technical Documentation|Arches-technical-documentation]]|
+| Introducing Arches - why we built it and what it does | About the open-source project, our community and how to contribute | A step-by-step guide to running Arches | Detailed technical documentation on Arches and its technical design |
 
 [website]: http://http://archesproject.org
 [getty]: http://www.getty.edu/conservation
 [wmf]: http://www.wmf.org/
-
-## New db schema ##
-* Type: {this points to a branch in the branch library, maybe indirectly}
-* Id: {some uuid for this branch instance}
-* ParentId: {points to the parent branch}
-* Document: {JSON document of all the business data this branch collects}
-    * EntityTypeId
-    * Value
-
-** Role-based QA/QC of business data ('trusted' vs 'untrusted')
-** Role-based access to specific resources (Provisional, Published, Privileged)
-
-## API ##
-* Tile CRUD Services
-    * url: resourceid/tileid
-* Form CRUD Services
-* CardGroup CRUD Services
-* Card CRUD Services
