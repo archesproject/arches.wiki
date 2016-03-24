@@ -14,3 +14,17 @@ We will assume that each row in each csv represents one and only one resource ty
 When uploading resources from csv (or JSON) we need to account for how to handle values powered by RDM.  CSV's in particular must support using labels as the passed-in value.
 
 We will have a concept of import/export configurations library.  That is a library of pas-created csv import or export mappings that can be re-used on a given import or export operation.
+
+
+## Potential Import/Export Use Cases ##
+* Backup/restore wholesale
+* Import/Export resource class definitions (graph, forms, reports)
+* Schema and data to roll into another Arches instances
+* Export for desktop GIS analysis
+* Import/Export RDM to SKOS/SPARQL
+* Move branch into branch library
+* Import/Update attributes of an existing resource (append or replace attributes)
+* Rollback import/update of attributes and/or resources
+* Export resource instances to shp/csv/json/geojson/archesfile
+* Import resource instances from shp/csv/json/geojson/archesfile (containing one or multiple resource types)
+* Include URIs in import/export of CRM classes/properties/RDM data

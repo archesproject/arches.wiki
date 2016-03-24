@@ -1,3 +1,7 @@
+[[[img/arches_logo_red.png|alt="Arches Logo"|height=210px|width=210px]]](http://archesproject.org)
+
+Data-Driven Documents
+===============
 - [[Home]]
 - v4 Development
  - [[v4 Differences]]
