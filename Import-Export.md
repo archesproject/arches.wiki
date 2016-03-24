@@ -1,7 +1,5 @@
 # Arches v4 Import/Export
 
-We will deprecate the old .arches pipe delimited format.
-
 Fundamentally, import support in two formats:
 
 1. **Rich JSON interchange format:**
