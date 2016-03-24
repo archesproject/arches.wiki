@@ -6,7 +6,7 @@ Arches Project
 - v4 Development
  - [[v4 Differences]]
  - [[v4 General Development Timeline]]
-- Design Concepts and Decisions
+- Design Concepts & Decisions
  - [[Terminology]]
  - [[Data Model]]
  - [[Import Export]]
