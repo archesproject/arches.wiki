@@ -9,4 +9,4 @@
 - [[Contributing]]
  - [[Developer Installation on Mac]]
 - [[External Resources]]
-- [[Forum|http://nzbget.net/forum]]
+- [[Arches Project Home|http://archesproject.org]]
