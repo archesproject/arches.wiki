@@ -1,4 +1,3 @@
-## Timeline ##
 ### Jan ###
 * Transition repo to GitHub
 * Setup Dev/QA/CI machines
