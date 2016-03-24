@@ -6,13 +6,13 @@ Arches Project
 - v4 Development
  - [[v4 Differences]]
  - [[v4 General Development Timeline]]
-- Arches Design Concepts and Decisions
+- Design Concepts and Decisions
  - [[Terminology]]
  - [[Data Model]]
  - [[Import Export]]
 - [[Contributing]]
  - [[Developer Installation on Mac]]
  - [[Developer Installation on Windows]]
- - [[Running Tests]]
+ - [[Running Tests Locally]]
 - [[External Resources]]
 - [[Arches Project Home|http://archesproject.org]]
