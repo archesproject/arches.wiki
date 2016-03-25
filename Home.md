@@ -2,14 +2,6 @@ Welcome to **Arches** - an open-source, geospatially-enabled software platform f
 
 This wiki is the main source of documentation for **developers** working with (or contributing to) the Arches project. If this is your first time hearing about Arches, we recommend starting with the [Arches Project website][website].
 
-## Quick navigation
-
-| About Arches             | Project & Community              | Setup Guide          | Technical Documentation                  |
-|----------------------------|---------------------------------|-------------------------------|---------------------------|
-| [[/images/help.png]] | [[/images/users.png]] | [[/images/tools.png]] | [[/images/database.png]] |
-| [[About Arches|Arches-overview]] | [[Project & Community|Arches-project-and-community]]       | [[Setup Guide|Setting-up-Arches]] | [[Technical Documentation|Arches-technical-documentation]]|
-| Introducing Arches - why we built it and what it does | About the open-source project, our community and how to contribute | A step-by-step guide to running Arches | Detailed technical documentation on Arches and its technical design |
-
 [website]: http://http://archesproject.org
 [getty]: http://www.getty.edu/conservation
 [wmf]: http://www.wmf.org/
