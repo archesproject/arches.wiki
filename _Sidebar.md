@@ -10,6 +10,7 @@ Arches Project
  - [[Terminology]]
  - [[Data Model]]
  - [[Import Export]]
+ - [[Functions and Validations]]
  - [[RDM]]
 - [[Contributing]]
  - [[Developer Installation on Mac]]
