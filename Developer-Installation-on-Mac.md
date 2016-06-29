@@ -51,7 +51,7 @@ For the installation process you will need a few things installed on your system
 
     This file tells Django to install Arches as a developer.
 
-    To install Arches, type the following in the command prompt:
+    To install Arches, type the following in the command prompt. Do so from one folder above /arches:
 
         $ python setup.py install
         $ python setup.py develop
