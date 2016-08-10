@@ -63,6 +63,7 @@ For the installation process you will need a few things installed on your system
 You can use Honcho to assist starting Arches, ElasticSearch and LiveReload:
 
         $ honcho start
+        (ENV)$ python manage.py runserver
 
 ### Install Notes
 
