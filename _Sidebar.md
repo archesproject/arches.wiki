@@ -17,4 +17,3 @@ Arches Project
  - [[Developer Installation on Windows]]
  - [[Running Tests Locally]]
 - [[External Resources]]
-- [[Arches Project Home|http://archesproject.org]]
