@@ -1,2 +1,2 @@
 **External Resources**
-[Arches Project Home Page](http://archesproject.org) | [Arches Forum](https://groups.google.com/forum/#!forum/archesproject)
+[Arches Project Home Page](http://archesproject.org) | [Arches Forum](https://groups.google.com/forum/#!forum/archesproject) | v4 Full User Documentation | [v3 Arches Docs](http://arches3.readthedocs.io/en/latest/) | [v3 Arches-HIP Docs](http://arches-hip.readthedocs.io/en/latest/)
