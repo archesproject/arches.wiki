@@ -1,6 +1,4 @@
-# Basic Production Configuration
-
-## Basic Production Overview
+## Overview
 
 When you are finished with development on your Arches app, it's time to put it into production. Configurations will differ greatly from project to project, but a few tasks must be handled no matter what:
 

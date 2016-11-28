@@ -24,8 +24,8 @@ Arches Project
 - [[External Resources]]
 - [[Basic Production Configuration]]
     - [Architecture](Basic-Production-Configuration#serving-arches-with-apache)
-    - [Architecture](Basic-Production-Configuration#serving-arches-with-apache)
-    - [Architecture](Basic-Production-Configuration#serving-arches-with-apache)
+    - [Architecture](Basic-Production-Configuration#handling-static-files)
+    - [Architecture](Basic-Production-Configuration#setting-debug--false)
 - Production
     
     - [[Storing Media on AWS EC2]]
