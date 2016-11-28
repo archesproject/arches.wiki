@@ -39,7 +39,7 @@ If your issue appears to be a bug, and hasn't been reported, open a new issue. P
      ```
 
 * Commit your changes using a descriptive commit message that follows our
-  [commit message conventions](#commit-message-format)
+  [commit message conventions](#commit-message-format):
 
      ```shell
      git commit -a
