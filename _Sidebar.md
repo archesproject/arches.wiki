@@ -19,15 +19,14 @@ Arches Project
  - [[Terminology]]
  - [[Data Model]]
   - [Resource Model Models](Data-Model#resource-model-overview)
-  - [Resource Model Models](Data-Model#rdm-models)
-  - [Resource Model Models](Data-Model#ontologies)
-  - [Resource Model Models](Data-Model#edit-log)
-  
+  - [RDM Models](Data-Model#rdm-models)
+  - [Ontologies](Data-Model#ontologies)
+  - [Edit Log](Data-Model#edit-log)
  - [[Import Export]]
  - [[Functions and Validations]]
  - [[RDM]]
 - [[Basic Production Configuration]]
- - [Architecture](Basic-Production-Configuration#serving-arches-with-apache)
+ - [Serving Arches With Apache](Basic-Production-Configuration#serving-arches-with-apache)
  - [Handling Static Files](Basic-Production-Configuration#handling-static-files)
  - [Setting `DEBUG = False`](Basic-Production-Configuration#setting-debug--false)
 - Dev/Production Strategies
