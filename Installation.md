@@ -19,24 +19,19 @@ In production, we advise an increasing your memory to 4-16gb, primarily to suppo
 
 Arches works on all major operating systems (Linux, Windows, Mac OSX), but installing dependencies will differ from system to system. Most enterprise-level installations of Arches have been created on Linux servers.
 
----
+**Browser**
 
-When viewing Arches, please note that it has been developed for modern browsers.
-
-* Chrome
-* Firefox
-* Internet Explorer 10 (or higher)
-* Safari
-* Opera
+Arches has been developed for modern browsers: Chrome, Firefox, Internet Explorer < 10, Safari, Opera.
 
 ## System Architecture
-Arches is based on Django and uses Postgres/PostGIS for its database backend. Unlike v3, v4 now stores all resource business data as "tiles" (see below), which are JSON objects in the Postgres database; PostGIS is now only used for auxiliary overlay tables.
 
-![Arches Architecture](img/system-architecture.png)
+[[[images/system-architecture.png]]](https://raw.githubusercontent.com/wiki/archesproject/arches/images/system-architecture.png)
+
+Arches is a Django app that uses Postgres/PostGIS for its database backend. All resource business data is stored as JSON in the Postgres database; PostGIS is now only used for auxiliary functionality.
 
 Each Arches installation includes its own instance of ElasticSearch that resides within the app itself. ElasticSearch is extremely fast and very flexible, allowing adjacent Arches apps to either share clusters or operate completely independent of each other.
 
-In development, the Django webserver can be used to view Arches through a browser. In production, a real webserver (like Apache or nginx) must be used. For more information on configuring Arches for a production environment, please see [this section](#arches-in-production).
+In development, the Django webserver can be used to view Arches through a browser. In production, a real webserver (like Apache or nginx) must be used. For more information on configuring Arches for a production environment, please see [[arches-in-production].
 
 [I know all of the distribution architecture hasn't been fully decided, so this can be filled out more and modified at a later date -AC 7/15]
 
@@ -55,16 +50,6 @@ These instructions will provide some guidance on installing the required depende
 http://arches3.readthedocs.org/en/latest/installing-dependencies-linux/
 
 http://arches3.readthedocs.org/en/latest/installing-dependencies-windows/
-
-## Installing Arches
-
-For basic installations of Arches, v4 now comes with an installation wizard. Just download and run the appropriate installer for your operating system.
-
-[Windows Installer](#installing-arches)
-
-[Mac Installer](#installing-arches)
-
-[Linux Installer](#installing-arches)
 
 ### Dev Install
 
