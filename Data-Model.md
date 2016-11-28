@@ -15,7 +15,9 @@ In many ways, the Arches Data Model has been completely re-imagined in v4. This 
 
 These categories are described in the following sections, and code snippets are included for the most important logical models in each category. (To view the code snippets, select Python as the language at the top of this page.) For a complete picture, click the image below to enlarge the full visual data model.
 
-[![full data model](img/data-model.png)](http://archesproject.github.io/docs/img/data-model.png)
+[![full data model](images/data-model.png)](http://archesproject.github.io/docs/img/data-model.png)
+
+**old data model pic, needs to be updated -AC 11/28/16**
 
 ## Resource Class Overview
 
@@ -23,7 +25,7 @@ Resources in an Arches database are separated into distinct resource "classes" (
 
 The three basic components of a resource class are a graph, a set of data entry forms, and a report. In the Arches interface, each of these components comprise various sub-components, as illustrated below.
 
-![resource class](img/resource-class-full.png)
+![resource class](images/resource-class-full.png)
 
 The Arches logical model has been developed to support this modular construction, and the relevant models are described below as they pertain to the graph, forms (UI components), and the resource data itself (not illustrated above) [though perhaps it should be? -AC].
 
@@ -115,7 +117,7 @@ A number of models exist specifically to support the resource class UI. The purp
 1. A resource graph is an organized collection NodeGroups which define what information will be gathered for a given resource class.
 2. A resource's data entry forms are made of Cards that are tied to specific NodeGroups and define which input Widgets will be used to gather values for each Node in that NodeGroup.
 
-![graph and form](img/graph-forms.png)
+![graph and form](images/graph-forms.png)
 
 Each resource class has any number of Form instances attached to it, which are meant to thematically categorize sets of data entry. Forms are made up of one or more Cards. Cards are UI representations of a NodeGroup, and they encapsulate the Widgets that facilitate data entry for each Node in a given NodeGroup instance.
 
@@ -438,7 +440,7 @@ Keeping the tables separate because cards represent UI elements and nodegroups r
 
 old header: Visual Data Model
 
-![img/data-model.png](img/data-model.png)
+![images/data-model.png](images/data-model.png)
 
 old header: Data Model Decisions
 
