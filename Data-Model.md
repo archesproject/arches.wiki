@@ -1,10 +1,8 @@
-# Data Model
-
 ## Overview
 
 In many ways, the Arches Data Model has been completely re-imagined in v4. This was necessary to support the new [Resource Manager](#resource-manager) user interface, which allows you to create and configure resource classes within the app itself. Arches models can now be split into four general categories:
 
-1. [Resource Class-Related Models](#resource-class-overview)
+1. [Resource Model-Related Models](#resource-model-overview)
     + [Graph Definition](#graph-definition)
     + [UI Component Models](#ui-component-models)
     + [Resource Instance Data](#resource-class-data)
