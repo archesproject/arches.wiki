@@ -3,7 +3,7 @@
 Arches Project
 ===============
 - [[Home]]
-- [[System Architecture#Dependencies]]
+- [Installation][[System Architecture#dependencies]]
 - v4 Development
  - [[v4 Differences]]
  - [[v4 General Development Timeline]]
