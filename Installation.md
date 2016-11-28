@@ -1,31 +1,4 @@
-# Installation
-
-## System Requirements
-
-To begin development or make a test installation of Arches, you will need the following:
-
-**Disk Space**
-+ 1.5gb for all dependencies (Postgres/PostGIS, Python, GEOS, etc.)
-+ 300mb for all Arches code
-
-In production, the amount of disk space you need will depend on the number of resources in your database, especially any uploaded images or media files.
-
-**Memory (RAM)**
-+ 1gb
-
-In production, we advise an increasing your memory to 4-16gb, primarily to support ElasticSearch.
-
-**Operating System**
-
-Arches works on all major operating systems (Linux, Windows, Mac OSX), but installing dependencies will differ from system to system. Most enterprise-level installations of Arches have been created on Linux servers.
-
-**Browser**
-
-Arches has been developed for modern browsers: Chrome, Firefox, Internet Explorer < 10, Safari, Opera.
-
-## System Architecture
-
-[[[images/system-architecture.png]]](https://raw.githubusercontent.com/wiki/archesproject/arches/images/system-architecture.png)
+## Architecture
 
 Arches is a Django app that uses Postgres/PostGIS for its database backend. All resource business data is stored as JSON in the Postgres database; PostGIS is now only used for auxiliary functionality.
 
@@ -35,23 +8,80 @@ In development, the Django webserver can be used to view Arches through a browse
 
 [I know all of the distribution architecture hasn't been fully decided, so this can be filled out more and modified at a later date -AC 7/15]
 
-## Dependencies
+[[[images/system-architecture.png]]](https://raw.githubusercontent.com/wiki/archesproject/arches/images/system-architecture.png)
 
-Before installing Arches, you must be sure to have these software dependencies on your system.
+### Prerequisites
 
-* PostgreSQL relational database (version 9.5)
-* PostGIS (version 2.x) spatial module for PostgreSQL
-* Python (version 2.7.6 - there seem to be issues with later versions of python)
-* GEOS
+For the installation process you will need a few things installed on your system:
 
+* **pip**: If you don't already have it, you can find instructions to install it here: https://pip.pypa.io/en/latest/installing.html
+* **git**: A few options include [GitHub's Desktop Client](https://desktop.github.com) or [Atlassian's SourceTree](https://www.sourcetreeapp.com)
+* **PostgreSQL 9.5 with PostGIS**: The easiest way to install this on OS X is [Postgres.app](http://postgresapp.com). For Windows, use the [EnterpriseDB installers linked here](https://www.postgresql.org/download/windows/), and use Stack Builder to get PostGIS.
+* **Python 2.7.???***: Arches is built on Python 2.7
 
-These instructions will provide some guidance on installing the required dependencies and getting Arches up and running quickly:
+### Mac OSX
 
-http://arches3.readthedocs.org/en/latest/installing-dependencies-linux/
+### Setup the Development Environment
 
-http://arches3.readthedocs.org/en/latest/installing-dependencies-windows/
+1. Clone Arches repository locally:
 
-### Dev Install
+    You can get the latest version of the Arches codebase from our [GitHub repository](/archesproject/arches) using git.
+
+2. Install virtualenv:
+
+    virtualenv will allow us to develop in a sandboxed python install with specific dependancies without interfering with the global python install.
+
+    Open a command prompt and type:
+
+        $ pip install virtualenv==13.1.2
+
+3. Install honcho *(optional)*
+
+    Honcho will allow us to easily start up Arches and to test changes faster.
+
+    To install Honcho, type the following in the command prompt:
+
+        $ pip install honcho
+
+4. Create the your Virtual Environment:
+
+    Navigate to the root arches directory and create your virtual environment with the following command:
+
+        $ virtualenv ENV
+
+5. Activate your Virtual Environment
+
+        $ source ENV/bin/activate
+        
+6. Create a new file called arches\settings_local.py and paste in the following text:
+
+        # Override settings.py to installing with Dev mode to get you extra dependencies.
+        # https://github.com/archesproject/arches/wiki/Setting-up-your-development-environment/
+        MODE = 'DEV'
+
+    This tells Django to install Arches as a developer.
+
+7. Install Arches:
+
+    To install Arches, type the following in the command prompt. Do so from the directory that contains `setup.py` and `manage.py`:
+
+        $ python setup.py install
+        $ python setup.py develop
+        $ python manage.py packages -o setup
+
+### Start Development
+
+You can use Honcho to assist starting Arches, ElasticSearch and LiveReload:
+
+        $ honcho start
+        (ENV)$ python manage.py runserver
+
+### Install Notes
+
+Potential issues:
+* When installing you get this error `ValueError: --enable-zlib requested but zlib not found, aborting.`
+  * try running `xcode-select --install` from http://stackoverflow.com/questions/32909426/zlib-error-when-installing-pillow-on-mac
+
 
 If you'd like to make an Arches installation based on the current repo, you'll need to have pip and git installed on your system. If you don't already have these utilities, you can find pip instructions [here](https://pip.pypa.io/en/latest/installing.html) and git instructions [here](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git). Once you have pip and git, just follow these instructions (some syntax may vary based on operating system).
 
