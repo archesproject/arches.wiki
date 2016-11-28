@@ -8,10 +8,9 @@ In many ways, the Arches Data Model has been completely re-imagined in v4. This 
     + [Graph Definition](#graph-definition)
     + [UI Component Models](#ui-component-models)
     + [Resource Instance Data](#resource-class-data)
-2. [Overlay](#overlay-models)
-3. [RDM (Reference Data Manager)](#rdm-models)
-4. [Ontologies](#ontologies)
-5. [The Edit Log Model](#edit-log)
+2. [RDM (Reference Data Manager)](#rdm-models)
+3. [Ontologies](#ontologies)
+4. [The Edit Log Model](#edit-log)
 
 These categories are described in the following sections, and code snippets are included for the most important logical models in each category. (To view the code snippets, select Python as the language at the top of this page.) For a complete picture, click the image below to enlarge the full visual data model.
 
@@ -19,7 +18,7 @@ These categories are described in the following sections, and code snippets are 
 
 **old data model pic, needs to be updated -AC 11/28/16**
 
-## Resource Class Overview
+## Resource Model Overview
 
 Resources in an Arches database are separated into distinct resource "classes" (not to be confused with Python classes!), and Arches v4 allows users to create and modify resource classes within the app interface itself, using the Resource Designer. To support these capabilities, resource classes are defined with modular components that can be re-used throughout the system.
 
@@ -278,7 +277,7 @@ class Value(models.Model):
     language = models.ForeignKey(DLanguage, db_column='languageid', blank=True, null=True)
     class Meta:
         managed = True
-        db_table = 'values'		
+        db_table = 'values'
 ```
 
 ## Ontologies
@@ -313,7 +312,7 @@ These rules are stored as OntologyClass instances, which are stored as JSON. The
 ]
 ```
 
-Aches comes preloaded with the [CIDOC CRM](http://www.cidoc-crm.org/), which is an ontology created by ICOM (International Council of Museums) to model cultural heritage documentation. However, a user may create and load an entirely new ontology.
+Aches comes preloaded with the [CIDOC CRM](http://www.cidoc-crm.org/), an ontology created by ICOM (International Council of Museums) to model cultural heritage documentation. However, a developer may create and load an entirely new ontology.
 
 
 ```python
@@ -339,69 +338,10 @@ class OntologyClass(models.Model):
         db_table = 'ontologyclasses'
         unique_together=(('source', 'ontology'),)
 ```
-    
-## Overlay Models
-
-The three tables in this category are a place to store data that may be served to Arches as an overlay. There is no direct interaction (or requirement by) the Arches application for these tables to be populated. They exist in case a user wants to have readily available information such as parcels, address, or administrative boundaries to visualize and/or search by. The overlays table stores GIS data that supports the capability described [here](https://arches-hip.readthedocs.org/en/latest/loading-data/#optional-gis-layers-for-administrative-areas).
-
-```python
-class Address(models.Model):
-    addressesid = models.AutoField(primary_key=True)
-    addressnum = models.TextField(blank=True, null=True)
-    addressstreet = models.TextField(blank=True, null=True)
-    city = models.TextField(blank=True, null=True)
-    geometry = models.PointField(blank=True, null=True)
-    postalcode = models.TextField(blank=True, null=True)
-    vintage = models.TextField(blank=True, null=True)
-    class Meta:
-        managed = True
-        db_table = 'addresses'
-```
-
-```python
-class Parcel(models.Model):
-    parcelapn = models.TextField(blank=True, null=True)
-    vintage = models.TextField(blank=True, null=True)
-    parcelsid = models.AutoField(primary_key=True)
-    geometry = models.PolygonField(blank=True, null=True)
-    class Meta:
-        managed = True
-        db_table = 'parcels'
-```
-
-```python
-class Overlay(models.Model):
-    overlaytyp = models.TextField(blank=True, null=True)
-    overlayval = models.TextField(blank=True, null=True)
-    overlayid = models.AutoField(primary_key=True)
-    geometry = models.PolygonField(blank=True, null=True)
-    class Meta:
-        managed = True
-        db_table = 'overlays'
-```
 
 ## Edit Log
 
 A change in a Tile's contents, which is the result of any resource edits, is recorded as an instance of the EditLog model.
-
-<!-- UNUSED EXAMPLE OF DISPLAYING THE CLASS AS A .md TABLE -->
-<!--
-| editlogid | UUID |
-| ------ | ----------- |
-| attributenodeid | text |
-| edittype | text |
-| newvalue | text |
-| note | text 
-| oldvalue | text |
-| resourceclassid | text |
-| resourceinstanceid | text |
-| tileinstanceid | text |
-| timestamp | date |
-| userid | text |
-| user_firstname | text |
-| user_lastname | text |
-| user_email | text |
--->
 
 ```python
 class EditLog(models.Model):

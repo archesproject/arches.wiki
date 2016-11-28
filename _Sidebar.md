@@ -3,30 +3,34 @@
 Arches Project
 ===============
 - [[Home]]
+- [[Contributing]]
+ - [[Developer Installation on Mac]]
+ - [[Developer Installation on Windows]]
+ - [[Running Tests Locally]]
 - [[Installation]]
-    - [Architecture](Installation#architecture)
-    - [System Requirements](Installation#system-requirements)
-    - [Dependencies](Installation#dependencies)
-    - [Dev Install](Installation#dev-install)
+ - [Architecture](Installation#architecture)
+ - [System Requirements](Installation#system-requirements)
+ - [Dependencies](Installation#dependencies)
+ - [Dev Install](Installation#dev-install)
 - v4 Development
  - [[v4 Differences]]
  - [[v4 General Development Timeline]]
 - Design Concepts & Decisions
  - [[Terminology]]
  - [[Data Model]]
+  - [Resource Model Models](Data-Model#resource-model-overview)
+  - [Resource Model Models](Data-Model#rdm-models)
+  - [Resource Model Models](Data-Model#ontologies)
+  - [Resource Model Models](Data-Model#edit-log)
+  
  - [[Import Export]]
  - [[Functions and Validations]]
  - [[RDM]]
-- [[Contributing]]
- - [[Developer Installation on Mac]]
- - [[Developer Installation on Windows]]
- - [[Running Tests Locally]]
-- [[External Resources]]
 - [[Basic Production Configuration]]
-    - [Architecture](Basic-Production-Configuration#serving-arches-with-apache)
-    - [Architecture](Basic-Production-Configuration#handling-static-files)
-    - [Architecture](Basic-Production-Configuration#setting-debug--false)
-- Production
-    
-    - [[Storing Media on AWS EC2]]
-    - [[Migrating a Local App to AWS EC2]]
+ - [Architecture](Basic-Production-Configuration#serving-arches-with-apache)
+ - [Handling Static Files](Basic-Production-Configuration#handling-static-files)
+ - [Setting `DEBUG = False`](Basic-Production-Configuration#setting-debug--false)
+- Dev/Production Strategies
+ - [[Storing Media on AWS S3]]
+ - [[Migrating a Local App to AWS EC2]]
+- [[External Resources]]
