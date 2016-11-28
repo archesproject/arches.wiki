@@ -65,7 +65,7 @@ If your issue appears to be a bug, and hasn't been reported, open a new issue. P
   * Commit your changes to your branch (e.g. `my-fix-branch`).
   * Push the changes to your GitHub repository (this will update your Pull Request).
 
-If the PR gets too outdated we may ask you to rebase and force push to update the PR:
+* If the PR gets too outdated we may ask you to rebase and force push to update the PR:
 
     ```shell
     git rebase master -i
