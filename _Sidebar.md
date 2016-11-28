@@ -3,6 +3,7 @@
 Arches Project
 ===============
 - [[Home]]
+- [[Installation]]
 - v4 Development
  - [[v4 Differences]]
  - [[v4 General Development Timeline]]
