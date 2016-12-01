@@ -250,14 +250,12 @@ If you have installed the dependencies, you're ready to install Arches. In the f
     
 2. Clone the official Arches repo:
 
-    ```
-    $ git clone https://github.com/archesproject/arches.git
-    ```
+        $ git clone https://github.com/archesproject/arches.git
     
     * You will now have a local clone of the working Arches repo. Your directory structure should look like this:
     
-        \Projects
-            \arches
+            \Projects
+                \arches
             
     * [assuming that `pip install arches` will be used for v4, will the app directory be created with this command? will arches only exist in ENV? -AC 12/1/16]
 
@@ -265,18 +263,18 @@ If you have installed the dependencies, you're ready to install Arches. In the f
 
     * Using virtualenv allows us to develop in a sandboxed Python install with specific dependencies that won't interfere with the global Python install. In a command prompt type:
 
-        pip install virtualenv==13.1.2
+            pip install virtualenv==13.1.2
 
 4. Create a new virtual environment
 
     * Inside of your `Projects` directory, create your virtual environment with the following command
 
-        $ virtualenv ENV
+            $ virtualenv ENV
         
     * You will now have the following directory structure
     
-        /Projects
-            /ENV
+            /Projects
+                /ENV
 
 5. Activate the virtual environment
 
@@ -292,7 +290,7 @@ If you have installed the dependencies, you're ready to install Arches. In the f
     
     * To deactivate your virtual environment just type
     
-        deactivate
+            deactivate
     
     on any operating system. You will see the `(ENV)` prefix disappear, and you'll revert to using the global Python install.
 
@@ -300,15 +298,13 @@ If you have installed the dependencies, you're ready to install Arches. In the f
 
     * To install Arches, first enter the local repo clone (which contains `setup.py` and `manage.py`)
 
-        ```
-        (ENV)$ cd arches
-        ```
-    
+            (ENV)$ cd arches
+
     and then use the following three commands:
 
-        (ENV)$ python setup.py install
-        (ENV)$ python setup.py develop
-        (ENV)$ python manage.py packages -o setup
+            (ENV)$ python setup.py install
+            (ENV)$ python setup.py develop
+            (ENV)$ python manage.py packages -o setup
         
 That's it, you're done.  You should now have a folder structure that looks like this:
 
@@ -322,7 +318,7 @@ Once Arches is installed, you will need to run the Django development server, El
 
 1. Django server (virtual environment must be activated)
     
-    (ENV)$ python manage.py runserver
+        (ENV)$ python manage.py runserver
     
     * You will now be able to view your arches app by navigating to `localhost:8000` in a browser.
     
@@ -330,25 +326,25 @@ Once Arches is installed, you will need to run the Django development server, El
     
     * On Linux/OSX
         
-        $ source arches/elasticsearch/elasticsearch-2.3.5/bin/elasticsearch
+            $ source arches/elasticsearch/elasticsearch-2.3.5/bin/elasticsearch
         
-            Note: You can add `-d` to run this process in the background
+        Note: You can add `-d` to run this process in the background
     
     *On Windows
     
-        Projects> arches\elasticsearch\elasticsearch-2.3.5\bin\elasticsearch
+            Projects> arches\elasticsearch\elasticsearch-2.3.5\bin\elasticsearch
         
-            Note: To run elasticsearch in the background, use [these steps](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/setup-service-win.html).
+        Note: To run elasticsearch in the background, use [these steps](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/setup-service-win.html).
     
     * ElasticSearch must be running for any database-related operations to work.
 
 3. LiveReload (optional)
     
-    (ENV)$ python manage.py packages --operation livereload
+        (ENV)$ python manage.py packages --operation livereload
     
     * LiveReload will listen for changes made to your app files and will refresh your browser automatically whenever a file is saved. **[This should be filled out more thoroughly--had trouble setting up livereload on windows on first try. -AC]**
     
-**or use honcho**
+####Or, use honcho
 
 All three of the above processes can be automated by using honcho. Honcho uses `Projects/arches/Procfile` to execute all three commands shown above simultaneously. To install honcho, deactivate your virtual environment (???) and run
 
