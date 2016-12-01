@@ -101,9 +101,9 @@ Once Arches is installed, you will need to run the Django development server, El
 
 #### 1. Django server (virtual environment must be activated)
     
-    ```Shell
-    (ENV)~/Projects/arches$ python manage.py runserver
-    ```
+```Shell
+(ENV)~/Projects/arches$ python manage.py runserver
+```
 
 You will now be able to view your arches app by navigating to `localhost:8000` in a browser.
     
