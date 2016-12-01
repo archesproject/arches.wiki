@@ -1,15 +1,3 @@
-## Architecture
-
-Arches is a Django app that uses Postgres/PostGIS for its database backend. All resource business data is stored as JSON in the Postgres database; PostGIS is now only used for auxiliary functionality.
-
-Each Arches installation includes its own instance of ElasticSearch that resides within the app itself. ElasticSearch is extremely fast and very flexible, allowing adjacent Arches apps to either share clusters or operate completely independent of each other.
-
-In development, the Django webserver can be used to view Arches through a browser. In production, a real webserver (like Apache or nginx) must be used. For more information on configuring Arches for a production environment, please see [[arches-in-production].
-
-[I know all of the distribution architecture hasn't been fully decided, so this can be filled out more and modified at a later date -AC 7/15]
-
-[[[images/system-architecture.png]]](https://raw.githubusercontent.com/wiki/archesproject/arches/images/system-architecture.png)
-
 ### Prerequisites
 
 For the installation process you will need a few things installed on your system:
@@ -176,54 +164,65 @@ Please skip down to the [production section](#basic-production-configuration) wh
 
 If you have installed the dependencies, you're ready to install Arches.
 
-1. Create the Arches Project folder:
+    1. Create the Arches Project folder:
 
-    * Create a folder called 'Projects' (or some other meaningful name) on your system.  
+        * Create a folder called 'Projects' (or some other meaningful name) on your system.  
 
-2.  Install virtualenv:
+    2.  Install virtualenv:
 
-    * Open a command prompt and type:
+        * Open a command prompt and type:
 
-```
-pip install virtualenv==1.11.4
-```
+    ```
+    pip install virtualenv==13.1.2
+    ```
 
-    * virtualenv creates a directory with it's own installation of Python and Python executables.
+        * virtualenv creates a directory with it's own installation of Python and Python executables.
 
-3. Create the ENV folder:
+    3. Create the ENV folder:
 
-    Navigate to your Projects directory (or wherever you named the root Arches folder) and create your virtual environment with the following command:
+        Navigate to your Projects directory (or wherever you named the root Arches folder) and create your virtual environment with the following command:
 
-        $ virtualenv ENV
+            $ virtualenv ENV
 
-4. Install Arches:
+    4. Install Arches:
 
-    * Activate your virtual environment with the following command:
+        * Activate your virtual environment with the following command:
 
-        * On Linux (and other POSIX systems):
+            * On Linux (and other POSIX systems):
 
-                $ source ENV/bin/activate
+                    $ source ENV/bin/activate
 
-        * On Windows:
+            * On Windows:
 
-                \path to 'Projects'\ENV\Scripts\activate
+                    \path to 'Projects'\ENV\Scripts\activate
 
-    * You should see the name of your virtual environment in parentheses proceeding your command prompt like so `(ENV)`:
+        * You should see the name of your virtual environment in parentheses proceeding your command prompt like so `(ENV)`:
 
-            (ENV)$
+                (ENV)$
 
-    Install Arches (your virtual environment must be activated):
+        Install Arches (your virtual environment must be activated):
 
-            (ENV)$ pip install arches
+                (ENV)$ pip install arches
 
-That's it, you're done.  You should now have a folder structure that looks like this:
+    That's it, you're done.  You should now have a folder structure that looks like this:
 
-    /Projects
-        /ENV
-        
+        /Projects
+            /ENV
+            
 ### Windows
 
 ### Install Notes
 
 ### Mac OS X
 
+## Architecture
+
+Arches is a Django app that uses Postgres/PostGIS for its database backend. All resource business data is stored as JSON in the Postgres database; PostGIS is now only used for auxiliary functionality.
+
+Each Arches installation includes its own instance of ElasticSearch that resides within the app itself. ElasticSearch is extremely fast and very flexible, allowing adjacent Arches apps to either share clusters or operate completely independent of each other.
+
+In development, the Django webserver can be used to view Arches through a browser. In production, a real webserver (like Apache or nginx) must be used. For more information on configuring Arches for a production environment, please see [[arches-in-production].
+
+[I know all of the distribution architecture hasn't been fully decided, so this can be filled out more and modified at a later date -AC 7/15]
+
+[[[images/system-architecture.png]]](https://raw.githubusercontent.com/wiki/archesproject/arches/images/system-architecture.png)
