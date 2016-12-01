@@ -265,9 +265,9 @@ If you have installed the dependencies, you're ready to install Arches. In the f
 
     * Using virtualenv allows us to develop in a sandboxed Python install with specific dependencies that won't interfere with the global Python install. In a command prompt type:
 
-```
-pip install virtualenv==13.1.2
-```
+    ```
+    pip install virtualenv==13.1.2
+    ```
 
 4. Create a new virtual environment
 
