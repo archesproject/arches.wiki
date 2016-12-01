@@ -4,8 +4,8 @@ For the installation process you will need a few things installed on your system
 
 * **pip**: If you don't already have it, you can find instructions to install it here: https://pip.pypa.io/en/latest/installing.html
 * **git**: A few options include [GitHub's Desktop Client](https://desktop.github.com) or [Atlassian's SourceTree](https://www.sourcetreeapp.com)
-* **PostgreSQL 9.5 with PostGIS**: The easiest way to install this on OS X is [Postgres.app](http://postgresapp.com). For Windows, use the [EnterpriseDB installers linked here](https://www.postgresql.org/download/windows/), and use Stack Builder to get PostGIS.
-* **Python 2.7.???***: Arches is built on Python 2.7
+* **PostgreSQL 9.5 with PostGIS**: The easiest way to install this on OS X is [Postgres.app](http://postgresapp.com). For Windows, use the [EnterpriseDB installers](https://www.postgresql.org/download/windows/), and use Stack Builder (included) to get PostGIS.
+* **Python 2.7: Arches is built on Python 2.7
 
 ###Installing Arches
 
@@ -13,12 +13,16 @@ If you have installed the dependencies, you're ready to install Arches. In the f
     
 #### 1. Clone the official Arches repo
 
-    ~/Projects$ git clone https://github.com/archesproject/arches.git
+```Shell
+~/Projects$ git clone https://github.com/archesproject/arches.git
+```
 
 You will now have a local clone of the working Arches repo. Your directory structure should look like this:
 
-    Projects/
-        arches/
+```
+Projects/
+    arches/
+```
         
 *[assuming that `pip install arches` will be used for v4, will the app directory be created with this command? will arches only exist in ENV? -AC 12/1/16]*
 
@@ -26,35 +30,47 @@ You will now have a local clone of the working Arches repo. Your directory struc
 
 Using virtualenv allows us to develop in a sandboxed Python install with specific dependencies that won't interfere with the global Python install. Run
 
-    pip install virtualenv==13.1.2
+```Shell
+~$ pip install virtualenv==13.1.2
+```
 
 #### 3. Create a new virtual environment
 
 Inside of your `Projects` directory, create your virtual environment with the following command
 
-    ~/Projects$ virtualenv ENV
+```Shell
+~/Projects$ virtualenv ENV
+```
     
 You should now have the following directory structure
 
-    Projects/
-        arches/
-        ENV/
+```
+Projects/
+    arches/
+    ENV/
+```
 
 #### 4. Activate the virtual environment
 
 On Linux (and other POSIX systems):
 
-    ~/Projects$ source ENV/bin/activate
+```Shell
+~/Projects$ source ENV/bin/activate
+```
 
 On Windows:
 
-    Projects> ENV\Scripts\activate
+```Shell
+C:\Projects> ENV\Scripts\activate
+```
         
 When you've activated this virtual environment, your command prompt (on any operating system) will be prefixed with `(ENV)`. Any Python commands you run will now use the Python install that resides in `ENV`.
 
 To deactivate your virtual environment just type
 
-    deactivate
+```Shell
+deactivate
+```
 
 You will see the `(ENV)` prefix disappear, and you'll revert to using the global Python install.
         
@@ -62,17 +78,21 @@ You will see the `(ENV)` prefix disappear, and you'll revert to using the global
 
 To install Arches for development, the `MODE` setting must be updated accordingly. To do this you'll need to create a new file called `settings_local.py`. Place it as shown below, next to the existing `settings.py` file.
 
-    Projects/
-        arches/
-            settings.py         # this file already exists
-            settings_local.py   # add this file
-        ENV/
+```
+Projects/
+    arches/
+        settings.py         # this file already exists
+        settings_local.py   # add this file
+    ENV/
+```
     
 Copy the following text and paste it into your new `settings_local.py` file.
     
-    # Override MODE in settings.py for development (gets you extra dependencies)
-    # https://github.com/archesproject/arches/wiki/Installation#installing-arches
-    MODE = 'DEV'
+```Python
+# Override MODE in settings.py for development (gets you extra dependencies)
+# https://github.com/archesproject/arches/wiki/Installation#installing-arches
+MODE = 'DEV'
+```
     
 [I created [issue #1290](https://github.com/archesproject/arches/issues/1290) to make this step a little more streamlined -AC 12/1/16]
 
@@ -80,17 +100,21 @@ Copy the following text and paste it into your new `settings_local.py` file.
 
 Enter the local repo clone (which contains `setup.py` and `manage.py`)
 
-    (ENV)~/Projects$ cd arches
+```Shell
+(ENV)~/Projects$ cd arches
+```
 
 and then use the following three commands:
 
-    (ENV)~/Projects/arches$ python setup.py install
-    (ENV)~/Projects/arches$ python setup.py develop
-    (ENV)~/Projects/arches$ python manage.py packages -o setup
+```Shell
+(ENV)~/Projects/arches$ python setup.py install
+(ENV)~/Projects/arches$ python setup.py develop
+(ENV)~/Projects/arches$ python manage.py packages -o setup
+```
         
 That's it, you're done.  Your final directory structure should looks like this:
 
-```Python
+```
 Projects/
     arches/                 # this is the Arches app directory
         settings_local.py   # you added this file
@@ -112,31 +136,39 @@ You will now be able to view your arches app by navigating to `localhost:8000` i
 #### 2. ElasticSearch (no need to activate the virtual environment)
     
 On Linux/OSX
-    
-    ~/Projects/arches$ source arches/elasticsearch/elasticsearch-2.3.5/bin/elasticsearch
-    
+
+```Shell
+~/Projects/arches$ source arches/elasticsearch/elasticsearch-2.3.5/bin/elasticsearch
+```
+
 * Note: You can add `-d` to run this process in the background
 
 On Windows
 
-    Projects> arches\elasticsearch\elasticsearch-2.3.5\bin\elasticsearch
+```Shell
+C:\Projects> arches\elasticsearch\elasticsearch-2.3.5\bin\elasticsearch
+```
     
-* Note: To run elasticsearch in the background, use [these steps](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/setup-service-win.html).
+* Note: To this process in the background, check out [these steps](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/setup-service-win.html).
 
 ElasticSearch must be running for any database-related operations to work.
 
 #### 3. LiveReload (optional)
-    
-    (ENV)/Projects/arches$ python manage.py packages --operation livereload
 
-* LiveReload will listen for changes made to your app files and will refresh your browser automatically whenever a file is saved. **[This should be filled out more thoroughly--had trouble setting up livereload on windows on first try. -AC]**
+```Shell
+(ENV)/Projects/arches$ python manage.py packages --operation livereload
+```
+
+* LiveReload will listen for changes made to your app files and will refresh your browser automatically whenever a file is saved. **[This should be filled out more thoroughly--had trouble setting up livereload on Windows on first try. -AC]**
     
 ####Or, use Honcho
 
 Honcho uses `Projects/arches/Procfile` to execute all three commands shown above simultaneously. To install honcho, deactivate your virtual environment (???) and run
 
-    /Projects/arches$ pip install honcho
-    /Projects/arches$ honcho start
+```Shell
+/Projects/arches$ pip install honcho
+/Projects/arches$ honcho start
+```
 
 Note: Using honcho with Windows may not work properly if you are using a Python version lower than 2.7.11, you may get [this error](https://stackoverflow.com/questions/16405687/python-2-7-on-windows-assert-main-name-not-in-sys-modules-main-name-for-all).
 
