@@ -3,18 +3,21 @@
 Arches Project
 ===============
 - [[Home]]
+<!--
 - [[Contributing]]
  - [[Developer Installation on Mac]]
  - [[Developer Installation on Windows]]
  - [[Running Tests Locally]]
-- [[Installation]]
- - [Architecture](Installation#architecture)
- - [System Requirements](Installation#system-requirements)
- - [Dependencies](Installation#dependencies)
- - [Dev Install](Installation#dev-install)
+-->
 - v4 Development
  - [[v4 Differences]]
  - [[v4 General Development Timeline]]
+- [[Installation]]
+ - [Prerequisites](Installation#prerequisites)
+ - [Installing Arches](Installation#installing-arches)
+ - [Running Arches](Installation#running-arches)
+ - [Troubleshooting](Installation#troubleshooting)
+ - [System Architecture](Installation#system-architecture)
 - Design Concepts & Decisions
  - [[Terminology]]
  - [[Data Model]]
