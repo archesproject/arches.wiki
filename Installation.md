@@ -11,11 +11,11 @@ For the installation process you will need a few things installed on your system
 
 If you have installed the dependencies, you're ready to install Arches. In the following example, we'll be creating an Arches installation in a new folder called `Projects`.
 
-1. Create the project directory:
+#### 1. Create the project directory:
 
     * Create a directory called 'Projects' (or some other meaningful name) on your system. Our entire Arches installation will be placed inside this directory. Once created, open the command prompt and navigate to it.
     
-2. Clone the official Arches repo:
+#### 2. Clone the official Arches repo:
 
         $ git clone https://github.com/archesproject/arches.git
     
@@ -26,13 +26,13 @@ If you have installed the dependencies, you're ready to install Arches. In the f
             
     * [assuming that `pip install arches` will be used for v4, will the app directory be created with this command? will arches only exist in ENV? -AC 12/1/16]
 
-3.  Install virtualenv:
+#### 3.  Install virtualenv:
 
     * Using virtualenv allows us to develop in a sandboxed Python install with specific dependencies that won't interfere with the global Python install. In a command prompt type:
 
             pip install virtualenv==13.1.2
 
-4. Create a new virtual environment
+#### 4. Create a new virtual environment
 
     * Inside of your `Projects` directory, create your virtual environment with the following command
 
@@ -43,7 +43,7 @@ If you have installed the dependencies, you're ready to install Arches. In the f
             /Projects
                 /ENV
 
-5. Activate the virtual environment
+#### 5. Activate the virtual environment
 
     * On Linux (and other POSIX systems):
 
@@ -60,10 +60,26 @@ If you have installed the dependencies, you're ready to install Arches. In the f
             deactivate
     
         on any operating system. You will see the `(ENV)` prefix disappear, and you'll revert to using the global Python install.
+        
+#### 6. Set `MODE = 'DEV'`
 
-6. Install Arches:
+    * To install Arches for development, the `MODE` must be set. To do this you'll need to create a new file called `settings_local.py`. Place it here, next to the existing `settings.py` file
+    
+            Projects/
+                arches/
+                    settings.py         # this file already exists
+                    settings_local.py   # add this file
+                ENV/
+        
+        Copy the following text and paste it into your new `settings_local.py` file.
+        
+            # Override MODE in settings.py for development (gets you extra dependencies)
+            # https://github.com/archesproject/arches/wiki/Installation#installing-arches
+            MODE = 'DEV'
 
-    * To install Arches, first enter the local repo clone (which contains `setup.py` and `manage.py`)
+#### 7. Install Arches:
+
+    * Enter the local repo clone (which contains `setup.py` and `manage.py`)
 
             (ENV)$ cd arches
 
@@ -75,9 +91,9 @@ If you have installed the dependencies, you're ready to install Arches. In the f
         
 That's it, you're done.  You should now have a folder structure that looks like this:
 
-    /Projects
-        /arches     # this is the Arches app
-        /ENV        # this is the virtual environment
+    Projects/
+        arches/     # this is the Arches app directory
+        ENV/        # this is the virtual environment directory
 
 ###Running Arches
 

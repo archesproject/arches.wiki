@@ -3,12 +3,6 @@
 Arches Project
 ===============
 - [[Home]]
-<!--
-- [[Contributing]]
- - [[Developer Installation on Mac]]
- - [[Developer Installation on Windows]]
- - [[Running Tests Locally]]
--->
 - v4 Development
  - [[v4 Differences]]
  - [[v4 General Development Timeline]]
@@ -32,3 +26,7 @@ Arches Project
  - [[Storing Media on AWS S3]]
  - [[Migrating a Local App to AWS EC2]]
 - [[External Resources]]
+- [[Contributing - OLD]]
+ - [[Developer Installation on Mac]]
+ - [[Developer Installation on Windows]]
+ - [[Running Tests Locally]]
