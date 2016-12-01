@@ -90,11 +90,13 @@ and then use the following three commands:
         
 That's it, you're done.  Your final directory structure should looks like this:
 
-    Projects/
-        arches/                 # this is the Arches app directory
-            settings_local.py   # you added this file
-        ENV/                    # this is the virtual environment directory
-
+```Python
+Projects/
+    arches/                 # this is the Arches app directory
+        settings_local.py   # you added this file
+    ENV/                    # this is the virtual environment directory
+```
+    
 ###Running Arches
 
 Once Arches is installed, you will need to run the Django development server, ElasticSearch, and (optionally) LiveReload to begin work. Note that by default each of these processes run in the foreground, and thus must be run from separate command prompts. Run all of the following commands from the `/Projects/arches/` directory.
