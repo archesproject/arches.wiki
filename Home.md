@@ -1,6 +1,6 @@
 Welcome to **Arches** - an open-source, geospatially-enabled software platform for cultural heritage inventory and management, developed jointly by the [Getty Conservation Institute][getty] and [World Monuments Fund][wmf]. The system is freely available for organizations worldwide to download, install, and configure in accordance with their individual needs and without restrictions.
 
-This wiki is the main source of documentation for **developers** working with (or contributing to) the Arches project. If this is your first time hearing about Arches, we recommend starting with the [Arches Project website][website]. You can also check out the full [user documentation][maindocs] [this is only the current, not final, location].
+This wiki is the main source of documentation for **developers** working with (or contributing to) the Arches project. If this is your first time hearing about Arches, we recommend starting with the [Arches Project website][website]. You can also check out the full [user documentation][maindocs] [this is only the current, not final, location] to learn how to use the app once it's installed.
 
 ## Contributing to Arches
 
