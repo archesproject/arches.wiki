@@ -9,9 +9,9 @@ For the installation process you will need a few things installed on your system
 
 ###Installing Arches
 
-If you have installed the dependencies, you're ready to install Arches. In the following example, we'll be creating an Arches installation in a new folder called `Projects`. Create this directory and enter it before beginning.
+After installing the dependencies, you're ready to install Arches. In the following example, we'll be creating an Arches installation in a new folder called `Projects`. Create this directory and enter it before beginning.
     
-#### 1. Clone the official Arches repo
+#### 1. Clone the official Arches repo into `Projects`
 
 ```Shell
 ~/Projects$ git clone https://github.com/archesproject/arches.git
@@ -19,10 +19,8 @@ If you have installed the dependencies, you're ready to install Arches. In the f
 
 You will now have a local clone of the working Arches repo. Your directory structure should look like this:
 
-```
-Projects/
-    arches/
-```
+*Projects/
+    arches/*
         
 *[assuming that `pip install arches` will be used for v4, will the app directory be created with this command? will arches only exist in ENV? -AC 12/1/16]*
 

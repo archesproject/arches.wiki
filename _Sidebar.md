@@ -6,12 +6,12 @@ Arches Project
 - v4 Development
  - [[v4 Differences]]
  - [[v4 General Development Timeline]]
-- [[Installation]]
- - [Prerequisites](Installation#prerequisites)
- - [Installing Arches](Installation#installing-arches)
- - [Running Arches](Installation#running-arches)
- - [Troubleshooting](Installation#troubleshooting)
- - [System Architecture](Installation#system-architecture)
+- [Dev Installation](Dev-Installation)
+ - [Prerequisites](Dev-Installation#prerequisites)
+ - [Installing Arches](Dev-Installation#installing-arches)
+ - [Running Arches](Dev-Installation#running-arches)
+ - [Troubleshooting](Dev-Installation#troubleshooting)
+ - [System Architecture](Dev-Installation#system-architecture)
 - Design Concepts & Decisions
  - [[Terminology]]
  - [[Data Model]]
