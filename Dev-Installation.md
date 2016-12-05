@@ -5,7 +5,7 @@ For the installation process you will need a few things installed on your system
 * **pip**: If you don't already have it, you can find instructions to install it here: https://pip.pypa.io/en/latest/installing.html
 * **git**: A few options include [GitHub's Desktop Client](https://desktop.github.com) or [Atlassian's SourceTree](https://www.sourcetreeapp.com)
 * **PostgreSQL 9.5 with PostGIS**: The easiest way to install this on OS X is [Postgres.app](http://postgresapp.com). For Windows, use the [EnterpriseDB installers](https://www.postgresql.org/download/windows/), and use Stack Builder (included) to get PostGIS.
-* **Python 2.7: Arches is built on Python 2.7
+* **Python 2.7**: Arches is built on Python 2.7
 
 ###Installing Arches
 
@@ -14,27 +14,26 @@ After installing the dependencies, you're ready to install Arches. In the follow
 #### 1. Clone the official Arches repo into `Projects`
 
 ```Shell
+~$ cd Projects
 ~/Projects$ git clone https://github.com/archesproject/arches.git
 ```
 
 You will now have a local clone of the working Arches repo. Your directory structure should look like this:
 
+> Projects/<br>
+> &#9492;&#9472;&nbsp;arches/<br>
 
-> Projects/
-
->    arches/
-        
 *[assuming that `pip install arches` will be used for v4, will the app directory be created with this command? will arches only exist in ENV? -AC 12/1/16]*
 
 #### 2.  Install virtualenv
 
-Using virtualenv allows us to develop in a sandboxed Python install with specific dependencies that won't interfere with the global Python install. Run
+Using virtualenv allows us to develop in a sandboxed Python install with specific dependencies that won't interfere with the global Python install. Use pip to install this package.
 
 ```Shell
-~$ pip install virtualenv==13.1.2
+~/Projects$ pip install virtualenv==13.1.2
 ```
 
-#### 3. Create a new virtual environment
+#### 3. Create a new virtual environment in `Projects`
 
 Inside of your `Projects` directory, create your virtual environment with the following command
 
@@ -44,11 +43,9 @@ Inside of your `Projects` directory, create your virtual environment with the fo
     
 You should now have the following directory structure
 
-```
-Projects/
-    arches/
-    ENV/
-```
+> Projects/<br>
+> &#9492;&#9472;&nbsp;arches/<br>
+> &#9492;&#9472;&nbsp;ENV/<br>
 
 #### 4. Activate the virtual environment
 
@@ -66,37 +63,55 @@ C:\Projects> ENV\Scripts\activate
         
 When you've activated this virtual environment, your command prompt (on any operating system) will be prefixed with `(ENV)`. Any Python commands you run will now use the Python install that resides in `ENV`.
 
-To deactivate your virtual environment just type
+To deactivate the virtual environment, which you shouldn't do now, type
 
 ```Shell
 deactivate
 ```
 
-You will see the `(ENV)` prefix disappear, and you'll revert to using the global Python install.
+from any directory. You will see the `(ENV)` prefix disappear, and you'll revert to using the global Python install.
         
-#### 5. Set `MODE = 'DEV'`
+#### 5. Set `MODE = 'DEV'` in `settings_local.py`
 
 To install Arches for development, the `MODE` setting must be updated accordingly. To do this you'll need to create a new file called `settings_local.py`. Place it as shown below, next to the existing `settings.py` file.
 
+> Projects/<br>
+> &#9492;&#9472;&nbsp;arches/<br>
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&nbsp;arches/<br>
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&nbsp;settings.py _#existing file_<br>
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&nbsp;settings_local.py _#add this file_<br>
+> &#9492;&#9472;&nbsp;ENV/<br>
+
+[alternate styling for directory structure shown below. personally I like what's above better to set directory structures apart from code blocks.]
+
 ```
 Projects/
-    arches/
-        settings.py         # this file already exists
-        settings_local.py   # add this file
-    ENV/
+└── arches/
+│   └── arches/
+│       └── settings.py         # existing file
+│       └── settings_local.py   # add this file
+└── ENV/
 ```
-    
+
 Copy the following text and paste it into your new `settings_local.py` file.
     
 ```Python
 # Override MODE in settings.py for development (gets you extra dependencies)
 # https://github.com/archesproject/arches/wiki/Installation#installing-arches
 MODE = 'DEV'
+
+# create a MapBox account and insert your API key below
+# https://www.mapbox.com/
+MAPBOX_API_KEY = '<insert key here>'
 ```
     
-[I created [issue #1290](https://github.com/archesproject/arches/issues/1290) to make this step a little more streamlined -AC 12/1/16]
+[I created [issue #1290](https://github.com/archesproject/arches/issues/1290) to streamline this step -AC 12/1/16]
 
-#### 6. Install Arches:
+#### 6. Get MapBox API key and add to `settings_local.py`
+
+Arches uses MapBox, so you will need an API key to enable the mapping capabilities. Acquiring a key is very easy, just create a free account at [MapBox](https://www.mapbox.com). On your [studio home page](https://www.mapbox.com/studio/), you'll see a default Access Token (it begins with `pk.`). Paste this key to `settings_local.py`.
+
+#### 7. Install Arches:
 
 Enter the local repo clone (which contains `setup.py` and `manage.py`)
 
@@ -104,9 +119,10 @@ Enter the local repo clone (which contains `setup.py` and `manage.py`)
 (ENV)~/Projects$ cd arches
 ```
 
-and then use the following three commands:
+and then use the following commands:
 
 ```Shell
+(ENV)~/Projects/arches$ bower install
 (ENV)~/Projects/arches$ python setup.py install
 (ENV)~/Projects/arches$ python setup.py develop
 (ENV)~/Projects/arches$ python manage.py packages -o setup
@@ -114,12 +130,10 @@ and then use the following three commands:
         
 That's it, you're done.  Your final directory structure should looks like this:
 
-```
-Projects/
-    arches/                 # this is the Arches app directory
-        settings_local.py   # you added this file
-    ENV/                    # this is the virtual environment directory
-```
+> Projects/<br>
+> &#9492;&#9472;&nbsp;arches/ _#this is the Arches app directory_<br>
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&nbsp;settings_local.py _#you added this file_<br>
+> &#9492;&#9472;&nbsp;ENV/ _#your virtual environment lives here_<br>
     
 ###Running Arches
 
