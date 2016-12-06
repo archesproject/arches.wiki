@@ -15,7 +15,7 @@ The `packages` command is used to performed many different operations. Use `-o` 
 + `export_json -d '<path/to/json/filename.json>' [-g 'graphid,..'] [-c 'conceptid,..'] [-r 'resourceid,..']` will export graphs (resource models and branches), concepts, or business data to a json file (which could be loaded to another app with `import_json` above. The `-g`, `-c`, and `-r` flags should be followed should be a single string of ids separated by commas, or `'all'`. Note that in a Windows command prompt, `'` should be replaced with `"`. Examples:
     + `export_json -d 'single_graph.json' -g 'ccbd1537-ac5e-11e6-84a5-026d961c88e6'` will export a single graph. You can find the id in the url when viewing the resource model or branch in question in Arches.
     + `export_json -d 'all_resources.json' -r 'all'` will export all of your resources to a single file.
-    + `export_json -d 'everything.json' -g 'all' -c 'all' -r 'all'` will export all of your graphs, concepts, and resources. [I don't know if this includes cards or forms or functions though...? -AC]
+    + `export_json -d 'everything.json' -g 'all' -c 'all' -r 'all'` will export all of your graphs, concepts, and resources. [Cant this be considered a full db dump? as per [here](https://github.com/archesproject/arches/blob/master/arches/app/utils/data_management/resource_graphs/exporter.py#L81), it looks like all of the pieces--cards, forms, etc.--are included... -AC]
 
 ## Django CLI Commands
 
