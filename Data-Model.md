@@ -186,14 +186,16 @@ Once data have been captured, they are stored as Tiles in the database. Each Til
 
 in theory:
 
-```
+```json
     {
         nodeid: "node value",
         nodeid: "node value"
     }
 ```
+
 in practice:
-```
+
+```json
     {
         "20000000-0000-0000-0000-000000000002": "John", # an E1_NAME node
         "20000000-0000-0000-0000-000000000004": "Primary" # an E55_NAME_TYPE node
