@@ -12,7 +12,7 @@ Arches Project
  - [Running Arches](Dev-Installation#running-arches)
  - [Troubleshooting](Dev-Installation#troubleshooting)
  - [System Architecture](Dev-Installation#system-architecture)
-- [Using the Arches CLI](Arches-CLI)
+- [[Using the CLI]]
 - Design Concepts & Decisions
  - [[Terminology]]
  - [[Data Model]]
