@@ -89,7 +89,7 @@ This will point Django to your new static directory, and also tell it how to cre
 python manage.py collectstatic
 ```
 
-Watch as all of or static files are copied to the new directory. Now we are ready to tell Apache where to find them. Use
+Watch as all of your static files are copied to the new directory. Now we are ready to tell Apache where to find them. Use
 
 ```
 $ sudo nano /etc/apache2/sites-enabled/000-default.conf
