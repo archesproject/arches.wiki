@@ -163,7 +163,7 @@ On Windows
 C:\Projects> arches\elasticsearch\elasticsearch-2.3.5\bin\elasticsearch
 ```
     
-* Note: To this process in the background, check out [these steps](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/setup-service-win.html).
+* Note: To run this process in the background, check out [these steps](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/setup-service-win.html).
 
 ElasticSearch must be running for any database-related operations to work.
 
@@ -191,6 +191,14 @@ Note: Using honcho with Windows may not work properly if you are using a Python 
 * When installing on MacOSX you get this error `ValueError: --enable-zlib requested but zlib not found, aborting.`
     
     try running `xcode-select --install` ([for reference](http://stackoverflow.com/questions/32909426/zlib-error-when-installing-pillow-on-mac))
+
+* On Windows, you may have trouble installing the `shapely` Python library. We have solved this by downloading the shapely installer found [here](http://www.lfd.uci.edu/~gohlke/pythonlibs/#shapely) (use the appropriate ..27...whl file). Once downloaded, you can use `pip` in your virtual environment list this:
+
+        (ENV)C:\Projects\arches> pip install path\to\installer.whl
+
+    Further note: you may need to upgrade pip for this install to work.
+    
+        python -m pip install --upgrade pip
    
 
 ## System Architecture
