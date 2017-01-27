@@ -8,6 +8,7 @@ For the installation process you will need a few things installed on your system
 * **Python 2.7**: Arches is built on Python 2.7
 * **GDAL**: Version > 1.11.5 
 * **Bower**: Requires NodeJS/npm. You can find installation instructions here: https://bower.io/#install-bower 
+* **Mapnik**: Installation instructions found here: http://mapnik.org/pages/downloads.html
 
 ###Installing Arches
 
