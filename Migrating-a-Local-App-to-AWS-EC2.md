@@ -1,23 +1,22 @@
-**Introduction**
+## Introduction
 
-If you've been doing your Arches development work locally, on a laptop or desktop computer, you will eventually need to transfer your app to a remote server of some kind in order for it to be served through the internet. This can be done in many different ways, and in this section we'll give a thorough explanation of how to use AWS EC2 with Arches in a `very basic way`. Please look elsewhere for guidance on server administration and maintentance.
+If you've been doing your Arches development work locally, on a laptop or desktop computer, you will eventually need to transfer your app to a remote server of some kind in order for it to be served through the internet. This can be done in many different ways, and in this section we'll give a thorough explanation of how to use AWS EC2 with Arches in a very basic way. Please look elsewhere for guidance on server administration and maintenance.
 
-**Prerequisites**
+## Prerequisites
 
 A few components must be in place before you are ready to complete these steps.
 
-1. You will need an AWS account, which is just an extension of a normal Amazon account.  `Here's <http://aws.amazon.com/getting-started/>`_ some information on how to get started with AWS. Do not worry about pricing; if you are new to AWS you will be able to do everything listed below for less than $1.
+1. You will need an AWS account, which is just an extension of a normal Amazon account. [Here's](http://aws.amazon.com/getting-started/) some information on how to get started with AWS. Do not worry about pricing; if you are new to AWS you will be able to do everything listed below for less than $1.
 
-2. You'll need an SSH client in order to access your remote server's command console. We recommend `PuTTY <http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html>`_ as an easy to use, light-weight SSH client. While downloading PuTTY, also be sure to get its companion utility, PuTTYgen (same page).
+2. You'll need an SSH client in order to access your remote server's command console. We recommend [PuTTY](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html) as an easy to use, light-weight SSH client. While downloading PuTTY, also be sure to get its companion utility, PuTTYgen (from the same webpage).
 
-3. You'll need an FTP client in order to transfer files (your Arches app customizations) to your server. We recommend `FileZilla <https://filezilla-project.org/download.php>`_.
+3. You'll need an FTP client in order to transfer files (your Arches app customizations) to your server. We recommend [FileZilla](https://filezilla-project.org/download.php).
 
-    .. note::
-        Advanced users may forego using an FTP client and do all their file transferring by using a GitHub repo to store and maintain their app. This is a much more streamlined method, but has a steeper learning curve.
-        
 Once you have an AWS account set up, and PuTTY/PuTTYgen and FileZilla installed on your local computer, you are ready to begin.
 
-**#1. Create an EC2 Instance**
+**NOTE** Advanced users may forego using an FTP client and do all their file transferring by using a GitHub repo to store and maintain their app. This is a much more streamlined method, but has a steeper learning curve ig you are unfamiliar with git.
+
+### Create an EC2 Instance
 
 From your AWS account console, navigate to the EC2 section. You should get to a screen that looks something like this:
 
@@ -34,24 +33,22 @@ You now have the opportunity to customize your instance before you launch it, an
     * Select "Create a new security group"
     * Name it "arches-security"
     * Modify the rules of this security group to match the following
-=================== =====================  ================================  ====================
-Type                Protocol               Port Range                        Source
-=================== =====================  ================================  ====================
-HTTP                TCP                    80                                Anywhere (0.0.0.0/0)
-Custom TCP Rule     TCP                    8000                              Anywhere (0.0.0.0/0)
-SSH                 TCP                    22                                My IP
-=================== =====================  ================================  ====================
-        
+
+| Type             |   Protocol           |    Port Range            | Source               |
+|------------------|----------------------|--------------------------|----------------------|
+|HTTP              | TCP                  | 80                       | Anywhere (0.0.0.0/0) |
+|Custom TCP Rule   | TCP                  | 8000                     | Anywhere (0.0.0.0/0) |
+|SSH               | TCP                  | 22                       | My IP                |
+      
 * In Step 7, click Launch
 
-When you launch the instance, you will be asked to create a new key pair. This is very important. Name it something like "arches-keypair", and download it to an easy-to-access location on your computer. You will use this later to give the SSH and FTP clients access to your server. `Do not misplace this file.`
+When you launch the instance, you will be asked to create a new key pair. This is very important. Name it something like "arches-keypair", and download it to an easy-to-access location on your computer. You will use this later to give the SSH and FTP clients access to your server. **Do not misplace this file.**
 
 Once you have launched the instance, click "View Instances" to see your running (and stopped) EC2 instances. The initialization process takes a few moments, so we can leave AWS alone for now and head to the next step.
 
-.. note::
-    Your Security Group is the firewall for your server. Each rule describes a specific type of access to the server, through a specific port, from a specific IP address. `Never` allow access through port 22 to any IP but your own. If you need to access your server from a new location (coffee shop, school) you'll need to update the SSH security rule with your new IP address.
+**NOTE** Your Security Group is the firewall for your server. Each rule describes a specific type of access to the server, through a specific port, from a specific IP address. `Never` allow access through port 22 to any IP but your own. If you need to access your server from a new location (library, university) you'll need to update the SSH security rule with your new IP address.
 
-**#2. Convert your AWS .pem Key Pair to a .ppk Key Pair**
+**Convert your AWS .pem Key Pair to a .ppk Key Pair**
 
 PuTTY uses key files in a different format than AWS distributes by default, so you'll have to make a quick conversion:
 
@@ -61,54 +58,54 @@ PuTTY uses key files in a different format than AWS distributes by default, so y
 4. Once loaded, click Save
 5. Ignore the prompt for a passphrase, and save it with the same name as your original .pem file, now with the .ppk extension.
 
-**#3.Connect to your EC2 Instance with PuTTY**
+**Connect to your EC2 Instance with PuTTY**
 
 Now go back to AWS, and look at the status of your server instance. By now, it probably says "2/2 checks passed" in the Status Checks column, and you should have an address (xx.xx.xx.xx) listed in the Public IP column. It's ready!
 
 1. Open PuTTY, and enter your server's Public IP into the Host Name bar.  Make sure Port = 22, and the Connection Type is SSH (remember the security rules we were working with?).
 2. To make PuTTY aware of your key file, expand the SSH section in the left pane, and click on Auth. Enter your .ppk file as the "Private key file for authentication".
 3. Once you have the IP Address and key file in place, click Open.
-4. Click OK to trust the certificate, and login to your server as the default user ``ubuntu``
+4. Click OK to trust the certificate, and login to your server as the AWS default user `ubuntu`.
 5. If everything goes well you should be greeted with a screen like this:
 
 |ssh|
 
 Congratulations! You've successfully navigated your way into a functional AWS EC2 instance.
 
-**#4. Install Arches Dependencies on your EC2 Instance**
+**Install Arches Dependencies on your EC2 Instance**
 
-Now that you have a command line in front of you, the next few steps should be very familiar. Luckily, if you are coming from Windows, you'll find that installing dependencies on Ubuntu is much, much easier. Do all of the following from within the ``/home/ubuntu`` directory (which shows as ~ in the command prompt).
+Now that you have a command line in front of you, the next few steps should be very familiar. Luckily, if you are coming from Windows, you'll find that installing dependencies on Ubuntu is much, much easier. Do all of the following from within the `/home/ubuntu` directory (which shows as ~ in the command prompt).
 
-1. Download the install script for dependencies::
+1. Download the install script for dependencies
 
     $ wget https://bitbucket.org/arches/arches3/raw/4f8ffdafb043cf2f6ad009d4738e94202eb529dd/arches/install/ubuntu_trusty_setup.sh
 
-2. Run it (this may take a few minutes)::
+2. Run it (this may take a few minutes)
 
     $ source ubuntu_trusty_setup.sh
 
-3. Download the pip install script::
+3. Download the pip install script
 
     $ wget https://bootstrap.pypa.io/get-pip.py
 
-4. Run it::
+4. Run it
 
     $ sudo python get-pip.py
 
-**#5. Install Arches and Arches-HIP on your EC2 Instance**
+**Install Arches and Arches-HIP on your EC2 Instance**
 
-Once you have installed all of the Arches dependencies on your server, you should refer back to `this documentation <http://arches-hip.readthedocs.io/en/latest/getting-started/#installating-arches-hip>`_ to complete your Arches installation. However, be sure to stop before step #5, because at that point you will be transferring your existing HIP customizations.
+Once you have installed all of the Arches dependencies on your server, you should refer back to [this documentation](http://arches-hip.readthedocs.io/en/latest/getting-started/#installating-arches-hip) to complete your Arches installation. However, be sure to stop before step #5, because at that point you will be transferring your existing HIP customizations.
 
-As noted, you should end up with this file structure::
+As noted, you should end up with this directory structure::
 
-    /home
-        /ubuntu
-            /Projects
-                /ENV
+> /home<br>
+> &nbsp;&nbsp;&nbsp;&nbsp;/ubuntu<br>
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/Projects<br>
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/ENV<br>
 
-**#6. Connect to your EC2 Instance with Filezilla**
+**Connect to your EC2 Instance with Filezilla**
 
-To transfer files from your computer to your EC2 instance, you'll need to use an FTP client. In this case we'll use FileZilla. 
+To transfer files from your local environment to your EC2 instance, you'll need to use an FTP client. In this case we'll use FileZilla. 
 
 First, we'll need to set up the authentication system to be aware of our AWS key file.
 
@@ -124,36 +121,40 @@ Next, you can use the "Quickconnect" bar:
 * Password = <leave blank> (that's what the .ppk file is for)
 * Port = 22
 
-Once connected, you'll see your server's file system on the right side, and your local file system on the left. Find your local "my_hip_app" directory, and copy the entire directory to ``/home/ubuntu/Projects/``.
+Once connected, you'll see your server's file system on the right side, and your local file system on the left. Find your local "my_hip_app" directory, and copy the entire directory to `/home/ubuntu/Projects/`. The result should look like
 
-Use this command to remove the elasticsearch installation from your new app on the server (because ElasticSearch should be _reinstalled_ on on your server)::
+> /home<br>
+> &nbsp;&nbsp;&nbsp;&nbsp;/ubuntu<br>
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/Projects<br>
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/ENV<br>
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/my_hip_app<br>
+
+Next, use this command to remove the elasticsearch installation from your new app on the server (because ElasticSearch should be _reinstalled_ on on your server)
 
     (ENV)$ sudo rm -r my_hip_app/my_hip_app/elasticsearch
 
-.. note::
-    ElasticSearch is already installed within your local app, but that installation should not be transferred from your local machine to another operating system and expected to function properly. It may be easier to exclude this directory from the FTP transfer.
+**NOTE** ElasticSearch is already installed within your local app, but that installation should not be transferred from your local machine to another operating system and expected to function properly. It may be easier to exclude this directory from the FTP transfer.
         
-Now you can run these final commands from the ``/home/ubuntu/Projects/my_hip_app`` directory to complete your app's installation on the server:
+Now you can run these final commands from the `/home/ubuntu/Projects/my_hip_app` directory to complete your app's installation on the server:
 
-1. Install ElasticSearch::
+1. Install ElasticSearch
 
     (ENV)$ python manage.py packages -o setup_elasticsearch
 
-2. Run ElasticSearch::
+2. Run ElasticSearch
 
     (ENV)$ my_hip_app/elasticsearch/elasticsearch-1.4.1/bin/elasticsearch -d
     
-3. Install the app::
+3. Install the app
 
     (ENV)$ python manage.py packages -o install
 
-4. Run the devserver::
+4. Run the devserver
 
     (ENV)$ python manage.py runserver 0:8000
 
-.. note::
-    In this case, explicitly setting the host:port with ``0:8000`` ensures that the server is visible to us when we try to view it remotely.
+**NOTE** In this case, explicitly setting the host:port with `0:8000` ensures that the server is visible to us when we try to view it remotely.
     
 You should now be able to open any web browser and view your app by visiting your IP address like so: http://xx.xx.xx.xx:8000. Now that you have transferred your app to a remote server, its time to use a real production-capable webserver like Apache to serve it (that's how we can get rid of the :8000 at the end of the url).
 
-Keep in mind that you may need to have different values in your settings.py file once you have transferred it to a new operating system (GDAL_PATH, for example). To handle this, use a different settings_local.py file on each installation.
+Keep in mind that you may need to have different values in your `settings.py` file once you have transferred it to a new operating system (GDAL_PATH, for example). To handle this, create and use a different `settings_local.py` file on each installation.
