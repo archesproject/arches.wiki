@@ -34,7 +34,7 @@ If your issue appears to be a bug, and hasn't been reported, open a new issue. P
 Typically, work on arches is done in branches outside of master, and then merged into master when all work on that bug/feature is completed. Branches are usually created to resolve a particular ticket. As such, branches are typically named for the ticket number they address followed by a short description of the issue addressed in the ticket, all in snake case.
 
 For Example:
-If I am working on ticket "1231 Cool New Feature" my branch may be named 1231_cool_new_feature
+If I am working on ticket "1231 Cool New Feature" my branch may be named "1231_cool_new_feature"
 
 #### Submitting a Pull Request
 
