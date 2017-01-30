@@ -34,11 +34,11 @@ You now have the opportunity to customize your instance before you launch it, an
     * Name it "arches-security"
     * Modify the rules of this security group to match the following
 
-    | Type             |   Protocol           |    Port Range            | Source               |
-    |------------------|----------------------|--------------------------|----------------------|
-    |HTTP              | TCP                  | 80                       | Anywhere (0.0.0.0/0) |
-    |Custom TCP Rule   | TCP                  | 8000                     | Anywhere (0.0.0.0/0) |
-    |SSH               | TCP                  | 22                       | My IP                |
+        | Type             |   Protocol           |    Port Range            | Source               |
+        |------------------|----------------------|--------------------------|----------------------|
+        |HTTP              | TCP                  | 80                       | Anywhere (0.0.0.0/0) |
+        |Custom TCP Rule   | TCP                  | 8000                     | Anywhere (0.0.0.0/0) |
+        |SSH               | TCP                  | 22                       | My IP                |
       
 * In Step 7, click Launch
 
@@ -147,19 +147,27 @@ Now you can run these final commands from the `/home/ubuntu/Projects/my_hip_app`
 
 1. Install ElasticSearch
 
+    ````
     (ENV)$ python manage.py packages -o setup_elasticsearch
+    ````
 
 2. Run ElasticSearch
 
+    ````
     (ENV)$ my_hip_app/elasticsearch/elasticsearch-1.4.1/bin/elasticsearch -d
+    ````
     
 3. Install the app
 
+    ````
     (ENV)$ python manage.py packages -o install
+    ````
 
 4. Run the devserver
 
+    ````
     (ENV)$ python manage.py runserver 0:8000
+    ````
 
 **NOTE** In this case, explicitly setting the host:port with `0:8000` ensures that the server is visible to us when we try to view it remotely.
     
