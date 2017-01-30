@@ -2,11 +2,11 @@
 
 When you are finished with development on your Arches app, it's time to put it into production. Configurations will differ greatly from project to project, but a few tasks must be handled no matter what:
 
-1. [Switch to a production webserver](#serving-arches-with-apache)
-2. [Pass static file handling over the new webserver](#handling-static-files)
-3. [Set `DEBUG = False`](#setting-debug--false)
++ [Switch to a production webserver](#serving-arches-with-apache)
++ [Pass static file handling over the new webserver](#handling-static-files)
++ [Set `DEBUG = False`](#setting-debug--false)
 
-Below are steps for accomplishing these tasks. Please see [this section](#advanced-production-overview) to read about some more complex and efficient production strategies.
+Below are steps for accomplishing these tasks. Please see the "Dev/Production Strategies" section to read about some more complex and efficient strategies.
 
 ## Serving Arches with Apache
 
@@ -14,102 +14,110 @@ During development, it's easiest to use the Django webserver to view progress on
 
 We have the most experience using Apache, which is very easy to install and configure. The following instructions work for Ubuntu 14.04, minor changes may be necessary for a different OS.
 
----
+1. Get apache2 and the wsgi mod
 
-Get apache2 and the wsgi mod
+    ```
+    $ sudo apt-get install apache2
+    $ sudo apt-get install libapache2-mod-wsgi
+    ```
 
-```
-$ sudo apt-get install apache2
-$ sudo apt-get install libapache2-mod-wsgi
-```
+2. In order to properly configure Apache, we must:
 
-In order to properly configure Apache, we must:
+    + Create a python daemon process: make python-path to app and to the python virtual environment
+    + Set the path to your app's wsgi.py file and reference to the python daemon process created above
+    + Give Apache access to the necessary directory
 
-1. Create a python daemon process: make python-path to app and to the python virtual environment
-2. Set the path to your app's wsgi.py file and reference to the python daemon process created above
-3. Give apache access to the necessary directory
+    All of these tasks are handled by adding a block of code to Apache's `../sites-enabled/000-default.conf` file. Use this command to open the file
 
-All of these tasks are handled by adding a block of code to Apache's `../sites-enabled/000-default.conf` file. Use this command to open the file
+    ```
+    $ sudo nano /etc/apache2/sites-enabled/000-default.conf
+    ```
 
-```
-$ sudo nano /etc/apache2/sites-enabled/000-default.conf
-```
+    and under `<VirtualHost *:80>` paste the following code, changing directory and file paths where necessary:
 
-and under `<VirtualHost *:80>` paste the following code, changing directory and file paths where necessary:
+    ```
+    WSGIDaemonProcess arches python-path=/home/ubuntu/Projects/my_hip_app:/home/ubuntu/Projects/ENV/lib/python2.7/site-packages
+    WSGIScriptAlias / /home/ubuntu/Projects/my_hip_app/wsgi.py process-group=arches
 
-```
-WSGIDaemonProcess arches python-path=/home/ubuntu/Projects/my_hip_app:/home/ubuntu/Projects/ENV/lib/python2.7/site-packages
-WSGIScriptAlias / /home/ubuntu/Projects/my_hip_app/wsgi.py process-group=arches
+    <Directory /home/ubuntu/Projects/my_hip_app/>
+            Options Indexes FollowSymLinks
+            AllowOverride None
+            Require all granted
+    </Directory>
+    ```
 
-<Directory /home/ubuntu/Projects/my_hip_app/>
-        Options Indexes FollowSymLinks
-        AllowOverride None
-        Require all granted
-</Directory>
-```
+    Use `ctrl+x` to save the file.
 
-Use `ctrl+x` to save the file.
+3. We must also give Apache permission to modify one of the app's log files.
 
-We must also give Apache permission to modify one of the app's log files.
+    ```
+    $ sudo chgrp www-data /home/ubuntu/Projects/my_hip_app/my_hip_app/logs/application.txt
+    ```
 
-```
-$ sudo chgrp www-data /home/ubuntu/Projects/my_hip_app/my_hip_app/logs/application.txt
-```
+4. Finally, restart Apache.
 
-Finally, restart Apache.
+    ```
+    $ sudo service apache2 restart
+    ```
 
-```
-$ sudo service apache2 restart
-```
+You should now be able to view your app from any web browser by nagivating directly to your IP address.
 
-You should now be able to view your app from any web browser by nagivating directly to your IP address. Note that with Apache serving your app, any changes to a .py file will not be reflected in the app until you restart Apache (use the command shown above).
+Note that with Apache serving your app, any changes to a .py file will not be reflected in the app until you restart Apache (use the command shown above). If you want to avoid this manual restart/reload step, [this](http://blog.dscpl.com.au/2008/12/using-modwsgi-when-developing-django.html) and [this](https://modwsgi.readthedocs.io/en/develop/user-guides/reloading-source-code.html) will get you started.
 
 ## Handling Static Files
 
 You'll have to set up your static files (all .js and .css files) to be served by your webserver, not by Django. This is because Django will serve your static files while in development, but ceases to do so when you have set DEBUG = False.
 
----
+1. Create a new directory to hold the static files. Place this within your app, adjacent to the `models` and `templates` directories.
 
-Create a new directory to hold the static files. Place this within your app, adjacent to the `models` and `templates` directories.
+    ```
+    $ sudo mkdir /arches/arches/static
+    ```
 
-```
-$ sudo mkdir /arches/arches/static
-```
+2. Now open your `settings.py` file, and add these lines to it:
 
-Now open your `settings.py` file, and add these lines to it:
+    ```
+    STATIC_ROOT = os.path.join(PACKAGE_ROOT, 'static')
+    STATIC_URL = "/static/"
+    ```
 
-```
-STATIC_ROOT = os.path.join(PACKAGE_ROOT, 'static')
-STATIC_URL = "/static/"
-```
+    This will point Django to your new static directory, and also tell it how to create a URL that points to that directory. 
 
-This will point Django to your new static directory, and also tell it how to create a URL that points to that directory. Now, from within the directory that holds your `manage.py` file, run this command:
+3. From within the directory that holds your `manage.py` file, run this command:
 
-```
-python manage.py collectstatic
-```
+    ```
+    python manage.py collectstatic
+    ```
 
-Watch as all of your static files are copied to the new directory. Now we are ready to tell Apache where to find them. Use
+    Watch as all of your static files are copied to the new directory. Now we are ready to tell Apache where to find them. 
 
-```
-$ sudo nano /etc/apache2/sites-enabled/000-default.conf
-```
+4. Use
 
-to open the same configuration file as you modified above. You'll see `<VirtualHost *:80>` at the top and some familiar code below it. Below the original code you added, paste this block, changing paths as necessary.
+    ```
+    $ sudo nano /etc/apache2/sites-enabled/000-default.conf
+    ```
 
-```
-Alias /static/ /srv/crhim/crip/crip/static/
+    to open the same configuration file as you modified above. You'll see `<VirtualHost *:80>` at the top and some familiar code below it. Below the original code you added, paste this block, changing paths as necessary.
 
-<Directory /srv/crhim/crip/crip/static/>
-        Options Indexes FollowSymLinks
-        AllowOverride None
-        Require all granted
-</Directory>
-```
+    ```
+    Alias /static/ /srv/crhim/crip/crip/static/
 
-The Alias line tells Apache where to look when Django sends it the `/static/` URL, and the subsequent block allows Apache access to your newly created static directory.
+    <Directory /srv/crhim/crip/crip/static/>
+            Options Indexes FollowSymLinks
+            AllowOverride None
+            Require all granted
+    </Directory>
+    ```
 
-Now restart Apache and you are finished! Note that you must run the `collectstatic` command any time you make any changes to .js or .css files.
+    The Alias line tells Apache where to look when Django sends it the `/static/` URL, and the subsequent block allows Apache access to your newly created static directory.
+
+4. Finally, restart Apache.
+
+    ```
+    $ sudo service apache2 restart
+    ```
+ 
+Note that you must now run the `collectstatic` command _any time_ you make any changes to .js or .css files.
 
 ## Setting DEBUG = False
 
@@ -118,20 +126,8 @@ Now that you have turned over the webserver responsibilities to a production web
 Turning off the Django debug mode will:
 
 1. Suppress the verbose Django error messages in favor of a standard 404 or 500 error page.
+    Make sure these files exist in your templates directory!
 2. Cause Django to stop serving static files.
+    This is fine, because we have Apache doing that now.
 
 You will now find Django error messages printed in your `logs/application.txt`.
-
-## Arches Applications
-
-[NOT SURE HOW RELEVANT THIS IS IN V4]
-
-Generally arches applications are installed in a folder directly under the Arches root folder.  You can install as many Arches applications as you like, and they'll all use the same Arches framework and virtual environment.  A typical Arches application installation will therefore look something like this:
-
-    /Projects
-        /ENV (virtual environment where the Arches framework is installed)
-        /my_arches_app
-        /another_arches_app
-
-**Note:**
-    If you want to install an existing Arches application, such as the Heritage Inventory Package (HIP), you should stop here and go to: http://arches-hip.readthedocs.org/en/latest/getting-started/#installation.
