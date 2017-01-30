@@ -20,7 +20,7 @@ Once you have an AWS account set up, and PuTTY/PuTTYgen and FileZilla installed 
 
 From your AWS account console, navigate to the EC2 section. You should get to a screen that looks something like this:
 
-|ec2|
+![EC2 dashboard](images/ec2-dash.png)
 
 Click on "Launch Instance"
 
@@ -68,7 +68,7 @@ Now go back to AWS, and look at the status of your server instance. By now, it p
 4. Click OK to trust the certificate, and login to your server as the AWS default user `ubuntu`.
 5. If everything goes well you should be greeted with a screen like this:
 
-|ssh|
+![ubuntu welcome](images/ubuntu-welcome.png)
 
 Congratulations! You've successfully navigated your way into a functional AWS EC2 instance.
 
