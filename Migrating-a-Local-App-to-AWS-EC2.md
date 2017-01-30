@@ -34,11 +34,11 @@ You now have the opportunity to customize your instance before you launch it, an
     * Name it "arches-security"
     * Modify the rules of this security group to match the following
 
-| Type             |   Protocol           |    Port Range            | Source               |
-|------------------|----------------------|--------------------------|----------------------|
-|HTTP              | TCP                  | 80                       | Anywhere (0.0.0.0/0) |
-|Custom TCP Rule   | TCP                  | 8000                     | Anywhere (0.0.0.0/0) |
-|SSH               | TCP                  | 22                       | My IP                |
+    | Type             |   Protocol           |    Port Range            | Source               |
+    |------------------|----------------------|--------------------------|----------------------|
+    |HTTP              | TCP                  | 80                       | Anywhere (0.0.0.0/0) |
+    |Custom TCP Rule   | TCP                  | 8000                     | Anywhere (0.0.0.0/0) |
+    |SSH               | TCP                  | 22                       | My IP                |
       
 * In Step 7, click Launch
 
@@ -78,19 +78,27 @@ Now that you have a command line in front of you, the next few steps should be v
 
 1. Download the install script for dependencies
 
+    ````
     $ wget https://bitbucket.org/arches/arches3/raw/4f8ffdafb043cf2f6ad009d4738e94202eb529dd/arches/install/ubuntu_trusty_setup.sh
+    ````
 
 2. Run it (this may take a few minutes)
 
+    ````
     $ source ubuntu_trusty_setup.sh
+    ````
 
 3. Download the pip install script
 
+    ````
     $ wget https://bootstrap.pypa.io/get-pip.py
+    ````
 
 4. Run it
 
+    ````
     $ sudo python get-pip.py
+    ````
 
 **Install Arches and Arches-HIP on your EC2 Instance**
 
