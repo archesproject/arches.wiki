@@ -17,6 +17,37 @@ The `packages` command is used to performed many different operations. Use `-o` 
     + `export_json -d 'all_resources.json' -r 'all'` will export all of your resources to a single file.
     + `export_json -d 'everything.json' -g 'all' -c 'all' -r 'all'` will export all of your graphs, concepts, and resources. [Cant this be considered a full db dump? as per [here](https://github.com/archesproject/arches/blob/master/arches/app/utils/data_management/resource_graphs/exporter.py#L81), it looks like all of the pieces--cards, forms, etc.--are included... -AC]
 
+## Import/Export Commands
+
+`import_reference_data -s 'path_to_rdf_file' -ow 'overwrite' or 'ignore' -st 'stage' or 'keep'`
+imports reference data in skos/rdf format
+
+`import_graphs -s 'path_to_graph_or_directory'`
+imports resource models or branches in archesjson format.
+
+`import_business_data -s 'path_to_business_data_file' -f 'csv' or 'json'`
+imports business data
+
+- mapping file should be named the same as the business data file and in the same directory with extension mapping instead of 'csv' or 'json' the command will automatically look for a mapping file.
+- see this ticket for csv file guidelines https://github.com/archesproject/arches/issues/1460
+
+
+`export_business_data -d 'path_to_destination_directory' -f 'csv' or 'json' -c 'path_to_mapping_file' -g 'graph_uuids'`
+exports business data to csv or json
+
+- for csv export a mapping file is required. The exporter will export all resources of the type indicated in the resource_model_id property of the mapping file. The -g parameter will be ignored.
+- for json export no mapping file is required, instead a resource model uuid should be passed into the -g command. The -c parameter will be ignored.
+
+`create_mapping_file -d 'path_to_destination_directory' -g 'comma separated graph uuids'`
+exports a mapping file for the indicated graph (this mimics the 'Create Mapping File' command from the graph manager)
+
+`import_mapping_file -s 'path_to_mapping_file'`
+imports a mapping file for a particular resource model. This will be used as the export mapping file for a resource by default (e.g. for search export)
+
+`load_concept_scheme -s 'path_to_authority_files'`
+loads authority files.
+[We should maybe consider deprecating this command.]
+
 ## Django CLI Commands
 
 `python manage.py runserver`
