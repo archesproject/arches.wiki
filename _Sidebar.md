@@ -13,6 +13,7 @@ Arches Project
  - [Troubleshooting](Dev-Installation#troubleshooting)
  - [System Architecture](Dev-Installation#system-architecture)
 - [[Using the CLI]]
+- [[Writing and Registering New Functions]]
 - Design Concepts & Decisions
  - [[Terminology]]
  - [[Data Model]]
