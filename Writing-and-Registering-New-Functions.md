@@ -1,0 +1,3 @@
+In Arches, you have the ability to apply custom functions to any nodes (or series of nodes) in your graph. These functions run when a new tile is saved.
+
+Arches ships with a few functions ready to go, but if you want to add your own custom functions, you can do so by following these steps.............
