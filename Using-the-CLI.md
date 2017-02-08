@@ -25,7 +25,7 @@ imports reference data in skos/rdf format
 `import_graphs -s 'path_to_graph_or_directory'`
 imports resource models or branches in archesjson format.
 
-`import_business_data -s 'path_to_business_data_file' -f 'csv' or 'json'`
+`import_business_data -s 'path_to_business_data_file' -c 'optional_path_to_mapping_file'`
 imports business data
 
 - mapping file should be named the same as the business data file and in the same directory with extension mapping instead of 'csv' or 'json' the command will automatically look for a mapping file.
