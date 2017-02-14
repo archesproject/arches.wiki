@@ -1,3 +1,3 @@
-In Arches, you have the ability to apply custom functions to any nodes (or series of nodes) in your graph. These functions run when a new tile is saved.
+In Arches, you have the ability to apply custom functions to any nodes (or series of nodes) in your graph. These functions run when a new tile is saved. For a more thorough explanation of Functions, see [this documentation](https://arches4.readthedocs.io/en/latest/using-the-arches-designer/#function-designer).
 
-Arches ships with a few functions ready to go, but if you want to add your own custom functions, you can do so by following these steps.............
+Currently, Arches ships with a few default functions, but in the future, you will be able to write your own custom functions, and register them with the database. Stay tuned for updates!
