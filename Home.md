@@ -28,8 +28,6 @@ Before you submit your issue search the archive, maybe your question was already
 
 If your issue appears to be a bug, and hasn't been reported, open a new issue. Please add the appropriate labels to the issue (multiple labels are ok) to help us keep track of them.  Most labels are used across all Arches Project repositories, but some are specific to `archesproject/arches`.
 
-[LIST OF LABELS HERE!!!]
-
 #### Creating a Bug Fix/Enhancement Branch
 Typically, work on arches is done in branches outside of master, and then merged into master when all work on that bug/feature is completed. Branches are usually created to resolve a particular ticket. As such, branches are typically named for the ticket number they address followed by a short description of the issue addressed in the ticket, all in snake case.
 
