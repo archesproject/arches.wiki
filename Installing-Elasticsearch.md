@@ -20,4 +20,4 @@ Note that Elasticsearch defaults to running on port 9200, and Arches will find i
     ELASTICSEARCH_HTTP_PORT = XXXX # new port number
     ELASTICSEARCH_HOSTS = [{'host': 'localhost', 'port': ELASTICSEARCH_HTTP_PORT}]
 
-If you have Elasticsearch running on different host, update the `'host'` directive accordingly and make sure the external host will allow connections to your IP through whatever port is in use. 
+If you have Elasticsearch running on a different host, update the `'host'` directive accordingly and make sure the external host will allow connections to your IP through whatever port is in use. 
