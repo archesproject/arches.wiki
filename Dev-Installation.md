@@ -6,6 +6,7 @@ For the installation process you will need a few things installed on your system
 * **git**: A few options include [GitHub's Desktop Client](https://desktop.github.com) or [Atlassian's SourceTree](https://www.sourcetreeapp.com)
 * **PostgreSQL 9.6 with PostGIS 2.3**: The easiest way to install this on OS X is [Postgres.app](http://postgresapp.com). For Windows, use the [EnterpriseDB installers](https://www.postgresql.org/download/windows/), and use Stack Builder (included) to get PostGIS.
 * **Python 2.7**: Arches is built on Python 2.7
+* **Elasticsearch**: Please read [[Installing Elasticsearch]] regarding Arches and Elasticsearch
 * **GDAL**: Version > 1.11.5 
 * **Bower**: Requires NodeJS/npm. You can find installation instructions here: https://bower.io/#install-bower 
 * **Mapnik**: Installation instructions found here: http://mapnik.org/pages/downloads.html
