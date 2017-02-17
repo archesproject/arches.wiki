@@ -12,6 +12,7 @@ Arches Project
  - [Running Arches](Dev-Installation#running-arches)
  - [Troubleshooting](Dev-Installation#troubleshooting)
  - [System Architecture](Dev-Installation#system-architecture)
+- [[Installing Elasticsearch]]
 - [[Using the CLI]]
 - [[Writing and Registering New Functions]]
 - Design Concepts & Decisions
