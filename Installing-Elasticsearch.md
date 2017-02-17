@@ -4,7 +4,7 @@ Elasticsearch is a standalone search engine that Arches uses to retrieve data fr
 
 This is generally not recommended for production, but it's the easiest way to get Arches up and running. Just run
 
-    python manage.py packages -o setup
+    python manage.py packages -o setup_elasticsearch
 
 and Elasticsearch will be installed... _(where exactly? right now it's within the local clone of the repo, but when people are pip installing, I don't think we have decided yet where this will go -AC 2/17)_.
 
