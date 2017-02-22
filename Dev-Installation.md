@@ -75,47 +75,35 @@ deactivate
 
 from any directory. You will see the `(ENV)` prefix disappear, and you'll revert to using the global Python install.
         
-#### 5. Set `MODE = 'DEV'` in `settings_local.py`
+#### 5. Create a `settings_local.py`
 
-To install Arches for development, the `MODE` setting must be updated accordingly. To do this you'll need to create a new file called `settings_local.py`. Place it as shown below, next to the existing `settings.py` file.
+You can technically change all of your app settings in `settings.py`, but creating a `settings_local.py` file will be your preferred way to alter your app's settings in an environment-specific way. Consider this necessary if you ever plan to move the app to production.
+
+Download [this gist](https://gist.github.com/mradamcox/13eb4f5b4455e59340c8cefe48625505) into `~/Projects/arches/arches/`, next to the existing `settings.py` file. From command line, enter the appropriate directory and use `curl` to download the file.
+
+```Shell
+(ENV)~/Projects$ cd arches/arches
+(ENV)~/Projects/arches/arches$ curl https://gist.githubusercontent.com/mradamcox/13eb4f5b4455e59340c8cefe48625505/raw -o settings_local.py
+```
+
+The resulting directory structure should look like
 
 > Projects/<br>
 > &#9492;&#9472;&nbsp;arches/<br>
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&nbsp;arches/<br>
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&nbsp;settings.py _#existing file_<br>
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&nbsp;settings_local.py _#add this file_<br>
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&nbsp;settings_local.py _#newly downloaded_<br>
 > &#9492;&#9472;&nbsp;ENV/<br>
-
-[alternate styling for directory structure shown below. personally I like what's above better to set directory structures apart from code blocks.]
-
-```
-Projects/
-└── arches/
-│   └── arches/
-│       └── settings.py         # existing file
-│       └── settings_local.py   # add this file
-└── ENV/
-```
-
-Copy the following text and paste it into your new `settings_local.py` file.
-    
-```Python
-# Override MODE in settings.py for development (gets you extra dependencies)
-# https://github.com/archesproject/arches/wiki/Installation#installing-arches
-MODE = 'DEV'
-
-# create a MapBox account and insert your API key below
-# https://www.mapbox.com/
-MAPBOX_API_KEY = '<insert key here>'
-```
     
 [I created [issue #1290](https://github.com/archesproject/arches/issues/1290) to streamline this step -AC 12/1/16]
 
-#### 6. Get MapBox API key and add to `settings_local.py`
+`MODE` Use 'PROD' or 'DEV' for production and development, respectively. For this installation, leave `MODE = 'DEV'`.
 
-Arches uses MapBox, so you will need an API key to enable the mapping capabilities. Acquiring a key is very easy, just create a free account at [MapBox](https://www.mapbox.com). On your [studio home page](https://www.mapbox.com/studio/), you'll see a default Access Token (it begins with `pk.`). Paste this key to `settings_local.py`.
+`MAPBOX_API_KEY` Arches uses MapBox, so you will need an API key to enable the mapping capabilities. Acquiring a key is very easy, just create a free account at [MapBox](https://www.mapbox.com). On your [studio home page](https://www.mapbox.com/studio/), you'll see a default Access Token (it begins with `pk.`). Paste this key to `settings_local.py`. You don't need to do this now, just sometime before you start using the Arches interface.
 
-#### 7. Install Arches:
+`GDAL_LIBRARY_PATH` This setting is only needed in a Windows environment, and must point to the GDAL .dll that comes with the OSGeo4w installation. An example path is included.
+
+#### 7. Install Arches into ENV:
 
 Enter the local repo clone (which contains `setup.py` and `manage.py`)
 
@@ -129,6 +117,11 @@ and then use the following commands:
 (ENV)~/Projects/arches$ bower install
 (ENV)~/Projects/arches$ python setup.py install
 (ENV)~/Projects/arches$ python setup.py develop
+```
+
+Arches should now be fully installed in your virtual environment.
+
+#### 8. You are now ready to setup your database, which is the final step in the installation process. If you are ok with creating a local instance of ElasticSearch within your app, 
 (ENV)~/Projects/arches$ python manage.py packages -o setup
 ```
         
@@ -139,6 +132,20 @@ That's it, you're done.  Your final directory structure should looks like this:
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&nbsp;settings_local.py _#you added this file_<br>
 > &#9492;&#9472;&nbsp;ENV/ _#your virtual environment lives here_<br>
     
+###Troubleshooting
+
+* When installing on MacOSX you get this error `ValueError: --enable-zlib requested but zlib not found, aborting.`
+    
+    try running `xcode-select --install` ([for reference](http://stackoverflow.com/questions/32909426/zlib-error-when-installing-pillow-on-mac))
+
+* On Windows, you may have trouble installing the `shapely` Python library. We have solved this by downloading the shapely installer found [here](http://www.lfd.uci.edu/~gohlke/pythonlibs/#shapely) (use the appropriate ..27...whl file). Once downloaded, you can use `pip` in your virtual environment list this:
+
+        (ENV)C:\Projects\arches> pip install path\to\installer.whl
+
+    Further note: you may need to upgrade pip for this install to work.
+    
+        python -m pip install --upgrade pip
+
 ###Running Arches
 
 Once Arches is installed, you will need to run the Django development server, ElasticSearch, and (optionally) LiveReload to begin work. Note that by default each of these processes run in the foreground, and thus must be run from separate command prompts. Run all of the following commands from the `/Projects/arches/` directory.
@@ -189,21 +196,6 @@ Honcho uses `Projects/arches/Procfile` to execute all three commands shown above
 ```
 
 Note: Using honcho with Windows may not work properly if you are using a Python version lower than 2.7.11, you may get [this error](https://stackoverflow.com/questions/16405687/python-2-7-on-windows-assert-main-name-not-in-sys-modules-main-name-for-all).
-
-###Troubleshooting
-
-* When installing on MacOSX you get this error `ValueError: --enable-zlib requested but zlib not found, aborting.`
-    
-    try running `xcode-select --install` ([for reference](http://stackoverflow.com/questions/32909426/zlib-error-when-installing-pillow-on-mac))
-
-* On Windows, you may have trouble installing the `shapely` Python library. We have solved this by downloading the shapely installer found [here](http://www.lfd.uci.edu/~gohlke/pythonlibs/#shapely) (use the appropriate ..27...whl file). Once downloaded, you can use `pip` in your virtual environment list this:
-
-        (ENV)C:\Projects\arches> pip install path\to\installer.whl
-
-    Further note: you may need to upgrade pip for this install to work.
-    
-        python -m pip install --upgrade pip
-   
 
 ## System Architecture
 
