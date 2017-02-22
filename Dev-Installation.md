@@ -2,18 +2,18 @@
 
 For the installation process you will need a few things installed on your system:
 
-* **pip**: If you don't already have it, you can find instructions to install it here: https://pip.pypa.io/en/latest/installing.html
-* **git**: A few options include [GitHub's Desktop Client](https://desktop.github.com) or [Atlassian's SourceTree](https://www.sourcetreeapp.com)
 * **PostgreSQL 9.6 with PostGIS 2.3**: The easiest way to install this on OS X is [Postgres.app](http://postgresapp.com). For Windows, use the [EnterpriseDB installers](https://www.postgresql.org/download/windows/), and use Stack Builder (included) to get PostGIS.
-* **Python 2.7**: Arches is built on Python 2.7
-* **Elasticsearch**: Please read [[Installing Elasticsearch]] regarding Arches and Elasticsearch
-* **GDAL**: Version > 1.11.5 
-* **Bower**: Requires NodeJS/npm. You can find installation instructions here: https://bower.io/#install-bower 
-* **Mapnik**: Installation instructions found here: http://mapnik.org/pages/downloads.html
+* **GDAL**: Version > 1.11.5
+* **Python 2.7.x**: Installation instructions here: https://www.python.org/downloads/
+* **pip**: If you don't already have it, you can find installation instructions here: https://pip.pypa.io/en/latest/installing.html. You may as well upgrade pip right away. Once installed, run `python -m pip install --upgrade pip`.
+* **git**: A few options include [GitHub's Desktop Client](https://desktop.github.com) or [Atlassian's SourceTree](https://www.sourcetreeapp.com).
+* **Bower**: Requires NodeJS/npm. Installation instructions here: https://bower.io/#install-bower 
+* **Mapnik**: Installation instructions here: http://mapnik.org/pages/downloads.html
+* **Elasticsearch**: Please read [[Installing Elasticsearch]] regarding Arches and Elasticsearch.
 
 ###Installing Arches
 
-After installing the dependencies, you're ready to install Arches. In the following example, we'll be creating an Arches installation in a new folder called `Projects`. Create this directory and enter it before beginning.
+After installing the dependencies, you're ready to begin. In the following example, we'll be creating a development Arches installation in a new folder called `Projects`. Create this directory and enter it before beginning. If you hit errors, checkout the [Troubleshooting](#Troubleshooting) section below.
     
 #### 1. Clone the official Arches repo into `Projects`
 
@@ -31,7 +31,7 @@ You will now have a local clone of the working Arches repo. Your directory struc
 
 #### 2.  Install virtualenv
 
-Using virtualenv allows us to develop in a sandboxed Python install with specific dependencies that won't interfere with the global Python install. Use pip to install this package.
+Using virtualenv allows us to develop in a sandboxed Python install with specific libraries that won't interfere with the global Python install. Use pip to install this package.
 
 ```Shell
 ~/Projects$ pip install virtualenv==13.1.2
@@ -67,19 +67,13 @@ C:\Projects> ENV\Scripts\activate
         
 When you've activated this virtual environment, your command prompt (on any operating system) will be prefixed with `(ENV)`. Any Python commands you run will now use the Python install that resides in `ENV`.
 
-To deactivate the virtual environment, which you shouldn't do now, type
-
-```Shell
-deactivate
-```
-
-from any directory. You will see the `(ENV)` prefix disappear, and you'll revert to using the global Python install.
+To deactivate the virtual environment (which you shouldn't do now) type `deactivate` from any directory. You will see the `(ENV)` prefix disappear, and you'll revert to using the global Python install.
         
-#### 5. Create a `settings_local.py`
+#### 5. Create `settings_local.py`
 
-You can technically change all of your app settings in `settings.py`, but creating a `settings_local.py` file will be your preferred way to alter your app's settings in an environment-specific way. Consider this necessary if you ever plan to move the app to production.
+You will need to alter `settings.py` to change some app settings, but creating a `settings_local.py` file will be your preferred way to alter your app's settings in an environment-specific way. Consider this necessary if you ever plan to move the app to production.
 
-Download [this gist](https://gist.github.com/mradamcox/13eb4f5b4455e59340c8cefe48625505) into `~/Projects/arches/arches/`, next to the existing `settings.py` file. From command line, enter the appropriate directory and use `curl` to download the file.
+Download [this gist](https://gist.github.com/mradamcox/13eb4f5b4455e59340c8cefe48625505) into `~/Projects/arches/arches/`, next to the existing `settings.py` file. To do so from the command line, enter the appropriate directory and use `curl`.
 
 ```Shell
 (ENV)~/Projects$ cd arches/arches
@@ -97,13 +91,17 @@ The resulting directory structure should look like
     
 [I created [issue #1290](https://github.com/archesproject/arches/issues/1290) to streamline this step -AC 12/1/16]
 
-`MODE` Use 'PROD' or 'DEV' for production and development, respectively. For this installation, leave `MODE = 'DEV'`.
+##### Contents of `settings_local.py`
+
+Note that any variables in `settings.py` can be overridden in `settings_local.py`. Below are some of the most commonly needed.
+
+`MODE` Use 'PROD' or 'DEV' for production and development, respectively. For this installation, leave 'DEV'.
 
 `MAPBOX_API_KEY` Arches uses MapBox, so you will need an API key to enable the mapping capabilities. Acquiring a key is very easy, just create a free account at [MapBox](https://www.mapbox.com). On your [studio home page](https://www.mapbox.com/studio/), you'll see a default Access Token (it begins with `pk.`). Paste this key to `settings_local.py`. You don't need to do this now, just sometime before you start using the Arches interface.
 
 `GDAL_LIBRARY_PATH` This setting is only needed in a Windows environment, and must point to the GDAL .dll that comes with the OSGeo4w installation. An example path is included.
 
-#### 7. Install Arches into ENV:
+#### 6. Install Arches
 
 Enter the local repo clone (which contains `setup.py` and `manage.py`)
 
@@ -117,15 +115,12 @@ and then use the following commands:
 (ENV)~/Projects/arches$ bower install
 (ENV)~/Projects/arches$ python setup.py install
 (ENV)~/Projects/arches$ python setup.py develop
-```
-
-Arches should now be fully installed in your virtual environment.
-
-#### 8. You are now ready to setup your database, which is the final step in the installation process. If you are ok with creating a local instance of ElasticSearch within your app, 
-(ENV)~/Projects/arches$ python manage.py packages -o setup
+(ENV)~/Projects/arches$ python setup.py setup
 ```
         
-That's it, you're done.  Your final directory structure should looks like this:
+Note that the final command `setup` will install a local instance of ElasticSearch into your app. If you'd like to use an existing instance, just make sure the ElasticSearch service is running and use `setup_db` instead of `setup`.
+
+That's it, you're done. Your final directory structure should looks like this:
 
 > Projects/<br>
 > &#9492;&#9472;&nbsp;arches/ _#this is the Arches app directory_<br>
