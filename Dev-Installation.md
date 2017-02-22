@@ -13,7 +13,7 @@ For the installation process you will need a few things installed on your system
 
 ###Installing Arches
 
-After installing the dependencies, you're ready to begin. In the following example, we'll be creating a development Arches installation in a new folder called `Projects`. Create this directory and enter it before beginning. If you hit errors, checkout the [Troubleshooting](#Troubleshooting) section below.
+After installing the dependencies, you're ready to begin. In the following example, we'll be creating a development Arches installation in a new folder called `Projects`. Create this directory and enter it before beginning. If you hit errors, checkout the [Troubleshooting](#troubleshooting) section below.
     
 #### 1. Clone the official Arches repo into `Projects`
 
