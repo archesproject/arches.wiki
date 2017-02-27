@@ -9,6 +9,7 @@ For the installation process you will need a few things installed on your system
 * **git**: A few options include [GitHub's Desktop Client](https://desktop.github.com) or [Atlassian's SourceTree](https://www.sourcetreeapp.com).
 * **Bower**: Requires NodeJS/npm. Installation instructions here: https://bower.io/#install-bower 
 * **Mapnik**: Installation instructions here: http://mapnik.org/pages/downloads.html
+* **JDK**:
 * **Elasticsearch**: Please read [[Installing Elasticsearch]] regarding Arches and Elasticsearch.
 
 ###Installing Arches
