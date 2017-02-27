@@ -115,7 +115,7 @@ and then use the following commands:
 (ENV)~/Projects/arches$ bower install
 (ENV)~/Projects/arches$ python setup.py install
 (ENV)~/Projects/arches$ python setup.py develop
-(ENV)~/Projects/arches$ python setup.py setup
+(ENV)~/Projects/arches$ python manage.py packages -o setup
 ```
         
 Note that the final command `setup` will install a local instance of ElasticSearch into your app. If you'd like to use an existing instance, just make sure the ElasticSearch service is running and use `setup_db` instead of `setup`.
