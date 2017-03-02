@@ -50,10 +50,10 @@ If I am working on ticket "1231 Cool New Feature" my branch may be named "1231_c
      ```
   Note: the optional commit `-a` command line option will automatically "add" and "rm" edited files.
 
-* Test your changes locally to ensure all the tests pass:
+* Test your changes locally to ensure all the tests pass (make sure your virtual environment is activate first):
 
     ```shell
-    INSERT COMMAND HERE
+    python manage.py test tests --pattern="*.py" --settings="tests.test_settings"
     ```
 
 * Push your branch to GitHub:
