@@ -48,10 +48,10 @@ We have the most experience using Apache, which is very easy to install and conf
 
     Use `ctrl+x` to save the file.
 
-3. We must also give Apache permission to modify one of the app's log files.
+3. We must also give Apache permission to write into the tileserver cache directory. We can do that by giving the apache user (named www-data on Ubuntu) ownership of the directory.
 
     ```
-    $ sudo chgrp www-data /home/ubuntu/Projects/my_hip_app/my_hip_app/logs/application.txt
+    $ sudo chown www-data /home/ubuntu/Projects/arches/arches/tileserver/cache -R
     ```
 
 4. Finally, restart Apache.
