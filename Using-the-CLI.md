@@ -25,10 +25,11 @@ imports reference data in skos/rdf format
 `import_graphs -s 'path_to_graph_or_directory'`
 imports resource models or branches in archesjson format.
 
-`import_business_data -s 'path_to_business_data_file' -c 'optional_path_to_mapping_file'`
+`import_business_data -s 'path_to_business_data_file' -c 'optional_path_to_mapping_file' -ow 'overwrite' or 'append'`
 imports business data
 
 - if no mapping file is indicated command will look for a mapping file named the same as the business data file and in the same directory with extension mapping instead of 'csv' or 'json'. If no mapping file is indicated or found, an error will be thrown and import will stop.
+- the ow option determines how resources with duplicate ResourceIDs will be handled
 - see this ticket for csv file guidelines https://github.com/archesproject/arches/issues/1460
 
 
