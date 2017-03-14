@@ -12,7 +12,7 @@ For the installation process you will need a few things installed on your system
 * **JDK**:
 * **Elasticsearch**: Please read [[Installing Elasticsearch]] regarding Arches and Elasticsearch.
 
-###Installing Arches
+### Installing Arches
 
 After installing the dependencies, you're ready to begin. In the following example, we'll be creating a development Arches installation in a new folder called `Projects`. Create this directory and enter it before beginning. If you hit errors, checkout the [Troubleshooting](#troubleshooting) section below.
     
