@@ -28,7 +28,7 @@ On any OS, use
 
 to make sure that ElasticSearch is running correctly. You should get a JSON response that includes "You Know, For Search..."
 
-For more information about this, visit the official [ElasticSearch documentation](https://www.elastic.co/guide/en/elasticsearch/guide/current/running-elasticsearch.html).
+For more information about running the service (and all things ElasticSearch), visit the official [ElasticSearch documentation](https://www.elastic.co/guide/en/elasticsearch/guide/current/running-elasticsearch.html).
 
 ### Using Elasticsearch Outside of Arches
 
