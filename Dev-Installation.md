@@ -54,13 +54,13 @@ You should now have the following directory structure
 
 #### 4. Activate the virtual environment
 
-On Linux (and other POSIX systems):
+##### Linux and macOS
 
 ```Shell
 ~/Projects$ source ENV/bin/activate
 ```
 
-On Windows:
+##### Windows
 
 ```Shell
 C:\Projects> ENV\Scripts\activate
