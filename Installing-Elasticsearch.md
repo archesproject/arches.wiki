@@ -22,11 +22,13 @@ The `-d` flag will run ElasticSearch as a background (daemon) process.
 
 Just double-click the `elasticsearch.bat` file found in `elasticsearch-5.2.1\bin`.
 
-On any OS, use
+---
+
+To check and make sure ElasticSearch is running correctly, use
 
     curl localhost:9200
 
-to make sure that ElasticSearch is running correctly. You should get a JSON response that includes "You Know, For Search..."
+(on any operating system). You should get a JSON response that includes "You Know, For Search..."
 
 For more information about running the service (and all things ElasticSearch), visit the official [ElasticSearch documentation](https://www.elastic.co/guide/en/elasticsearch/guide/current/running-elasticsearch.html).
 
