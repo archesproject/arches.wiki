@@ -1,12 +1,34 @@
-Elasticsearch is a standalone search engine that Arches uses to retrieve data from your database. You can either use an external instance of Elasticsearch (which is recommended for production) or use an Arches CLI command to install Elasticsearch within your app.
+### Installing Elasticsearch
 
-### Installing Elasticsearch Within Arches
+Arches comes with an easy way to install ElasticSearch. Once you have installed Arches (either with `pip` or `git clone`), use  
 
-This is generally not recommended for production, but it's the easiest way to get Arches up and running. Just run
+    python manage.py es install
 
-    python manage.py packages -o setup_elasticsearch
+and ElasticSearch will be installed in the root folder of your app. You can specify a destination for the installation by using the `-d` argument. We recommend using this option to place ElasticSearch outside of your Arches app. An example command would be something like
 
-and Elasticsearch will be installed... _(where exactly? right now it's within the local clone of the repo, but when people are pip installing, I don't think we have decided yet where this will go -AC 2/17)_.
+    python manage.py es install -d C:\Projects
+
+This will result in a new directory `C:\Projects\elasticsearch-5.2.1` from which you'll be able to start ElasticSearch.
+
+### Running ElasticSearch
+
+#### Not Windows
+
+    elasticsearch-5.2.1/bin/elasticsearch -d
+
+The `-d` flag will run ElasticSearch as a background (daemon) process.
+
+#### Windows
+
+Just double-click the `elasticsearch.bat` file found in `elasticsearch-5.2.1\bin`.
+
+On any OS, use
+
+    curl localhost:9200
+
+to make sure that ElasticSearch is running correctly. You should get a JSON response that includes "You Know, For Search..."
+
+For more information about this, visit the official [ElasticSearch documentation](https://www.elastic.co/guide/en/elasticsearch/guide/current/running-elasticsearch.html).
 
 ### Using Elasticsearch Outside of Arches
 
