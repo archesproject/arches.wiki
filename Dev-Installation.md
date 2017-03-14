@@ -35,7 +35,7 @@ You will now have a local clone of the working Arches repo. Your directory struc
 Using virtualenv allows us to develop in a sandboxed Python install with specific libraries that won't interfere with the global Python install. Use pip to install this package.
 
 ```Shell
-~/Projects$ pip install virtualenv==13.1.2
+~/Projects$ pip install virtualenv==15.1.0
 ```
 
 #### 3. Create a new virtual environment in `Projects`
