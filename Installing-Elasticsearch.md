@@ -12,7 +12,7 @@ This will result in a new directory `C:\Projects\elasticsearch-5.2.1` from which
 
 ### Running ElasticSearch
 
-#### Not Windows
+#### Linux and macOS
 
     elasticsearch-5.2.1/bin/elasticsearch -d
 
