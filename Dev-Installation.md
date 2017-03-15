@@ -3,7 +3,7 @@
 For the installation process you will need a few things installed on your system:
 
 * **PostgreSQL 9.6 with PostGIS 2.3**: The easiest way to install this on OS X is [Postgres.app](http://postgresapp.com). For Windows, use the [EnterpriseDB installers](https://www.postgresql.org/download/windows/), and use Stack Builder (included) to get PostGIS.
-* **GDAL**: Version > 1.11.5
+* **GDAL** and **GEOS**: Version > 1.11.5. On Windows, use the OSgeo4W installer, and choose to install the GDAL package.
 * **Python 2.7.x**: Installation instructions here: https://www.python.org/downloads/
 * **pip**: If you don't already have it, you can find installation instructions here: https://pip.pypa.io/en/latest/installing.html. You may as well upgrade pip right away. Once installed, run `python -m pip install --upgrade pip`.
 * **git**: A few options include [GitHub's Desktop Client](https://desktop.github.com) or [Atlassian's SourceTree](https://www.sourcetreeapp.com).
