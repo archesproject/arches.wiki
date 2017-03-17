@@ -66,7 +66,7 @@ _export all graphs, concepts, and resources_
 ## Useful Django CLI Commands
 
 + `python manage.py runserver`
-    - Run the Django dev server. Add `0.0.0.0:8000` to explicitly set the host and port, which may be necessary when using remote servers, like an AWS EC2 instance. More about that [here](https://docs.djangoproject.com/en/1.9/ref/django-admin/#runserver).
+    - Run the Django dev server. Add `0.0.0.0:8000` to explicitly set the host and port, which may be necessary when using remote servers, like an AWS EC2 instance. More about that [here](https://docs.djangoproject.com/en/1.10/ref/django-admin/#runserver).
 
 + `python manage.py collectstatic`
     - Collects all static files and places them in a single directory. Generally only necessary in production. Also allows all static files to be [hosted on another server](https://docs.djangoproject.com/en/1.10/howto/static-files/deployment/#serving-static-files-from-a-cloud-service-or-cdn).
