@@ -16,6 +16,8 @@ For the installation process you will need the following installed on your syste
 
 [[Installing-Dependencies-on-Macos]]
 
+[Full install script on macOS](https://gist.github.com/jmunowitch/35eb1d20a0b9cbf86f4b0eb4b167d43a)
+
 [[Installing-Dependencies-on-Ubuntu]]
 
 ### Installing Arches
