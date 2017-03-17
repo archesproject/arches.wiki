@@ -53,12 +53,12 @@ imports business data
 
 _export business data to csv
 
-`python manage.py packages -o export_business_data -f 'csv' -c 'path_to_mapping_file'
+`python manage.py packages -o export_business_data -f 'csv' -c 'path_to_mapping_file`
     - Exports all business data of the resource model indicated in the mapping file. Two files are created. The first file contains one row per resource (if you resources all have the same geometry type this file can be used to create a shape file in QGIS or other program). The second file contains the grouped attributes of your resources (for instance, alternate names, additional classifications, etc.).
 
 _export business data to json
 
-`python manage.py packages -o export_business_data -f 'json' -g 'resource_model_id'
+`python manage.py packages -o export_business_data -f 'json' -g 'resource_model_id`
     - Exports all business data of the passed in resource_model_id to json.
 
 ## Useful Django CLI Commands
