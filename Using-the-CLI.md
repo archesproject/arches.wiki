@@ -51,17 +51,15 @@ imports business data
 
 ##### Export Examples
 
-_export a single graph_
+_export business data to csv
 
-`python manage.py packages -o export_business_data -d 'single_graph.json' -g 'ccbd1537-ac5e-11e6-84a5-026d961c88e6'` (You can find the id in the url when viewing the resource model or branch in question in Arches.)
+`python manage.py packages -o export_business_data -f 'csv' -c 'path_to_mapping_file'
+    - Exports all business data of the resource model indicated in the mapping file. Two files are created. The first file contains one row per resource (if you resources all have the same geometry type this file can be used to create a shape file in QGIS or other program). The second file contains the grouped attributes of your resources (for instance, alternate names, additional classifications, etc.).
 
-_export all resources to a single file_
+_export business data to json
 
-`python manage.py packages -o export_business_data -d 'all_resources.json' -r 'all'`
-
-_export all graphs, concepts, and resources_
-
-`python manage.py packages -o export_business_data -d 'everything.json' -g 'all' -c 'all' -r 'all'` **[Can this be considered a full db dump? It looks like all of the pieces--cards, forms, etc.--are included... -AC 3-17-17]**
+`python manage.py packages -o export_business_data -f 'json' -g 'resource_model_id'
+    - Exports all business data of the passed in resource_model_id to json.
 
 ## Useful Django CLI Commands
 
