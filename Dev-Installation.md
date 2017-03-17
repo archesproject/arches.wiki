@@ -9,7 +9,7 @@ For the installation process you will need the following installed on your syste
 * **git**: A few options include [GitHub's Desktop Client](https://desktop.github.com) or [Atlassian's SourceTree](https://www.sourcetreeapp.com).
 * **Bower**: Requires NodeJS/npm. Installation instructions here: https://bower.io/#install-bower 
 * **Mapnik**: Installation instructions here: http://mapnik.org/pages/downloads.html. _Windows installation of Mapnik is currently under development._
-* **JDK**:
+* **JDK**: Use the installers found here: http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html. On Windows, be sure to set the JAVA_HOME system environment variable.
 * **Elasticsearch**: Please read [[Installing Elasticsearch]] regarding Arches and Elasticsearch.
 
 [[Installing-Dependencies-on-Windows]]
