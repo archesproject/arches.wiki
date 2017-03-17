@@ -1,11 +1,11 @@
-### Prerequisites
+### Dependencies
 
-For the installation process you will need a few things installed on your system:
+For the installation process you will need the following installed on your system:
 
 * **PostgreSQL 9.6 with PostGIS 2.3**: The easiest way to install this on OS X is [Postgres.app](http://postgresapp.com). For Windows, use the [EnterpriseDB installers](https://www.postgresql.org/download/windows/), and use Stack Builder (included) to get PostGIS.
 * **GDAL** and **GEOS**: GDAL Version > 1.11.5. On Windows, use the OSgeo4W installer, and choose to install the GDAL package.
 * **Python 2.7.x**: Installation instructions here: https://www.python.org/downloads/
-* **pip**: If you don't already have it, you can find installation instructions here: https://pip.pypa.io/en/latest/installing.html. You may as well upgrade pip right away. Once installed, run `python -m pip install --upgrade pip`.
+* **pip**: If you have Python < 2.7.9, you will need to get pip from here: https://pip.pypa.io/en/latest/installing.html. To be safe, you may as well upgrade pip right away. Once installed, run `python -m pip install --upgrade pip`.
 * **git**: A few options include [GitHub's Desktop Client](https://desktop.github.com) or [Atlassian's SourceTree](https://www.sourcetreeapp.com).
 * **Bower**: Requires NodeJS/npm. Installation instructions here: https://bower.io/#install-bower 
 * **Mapnik**: Installation instructions here: http://mapnik.org/pages/downloads.html. _Windows installation of Mapnik is currently under development._
@@ -13,12 +13,14 @@ For the installation process you will need a few things installed on your system
 * **Elasticsearch**: Please read [[Installing Elasticsearch]] regarding Arches and Elasticsearch.
 
 [[Installing-Dependencies-on-Windows]]
+
 [[Installing-Dependencies-on-Macos]]
+
 [[Installing-Dependencies-on-Ubuntu]]
 
 ### Installing Arches
 
-After installing the dependencies, you're ready to begin. In the following example, we'll be creating a development Arches installation in a new folder called `Projects`. Create this directory and enter it before beginning. If you hit errors, checkout the [Troubleshooting](#troubleshooting) section below.
+After installing the dependencies, you're ready to begin. If you hit errors during the process, checkout the [Troubleshooting](#troubleshooting) section below. In the following example, we'll be creating a development Arches installation in a new folder called `Projects`. Create this directory and enter it before beginning.
     
 #### 1. Clone the official Arches repo into `Projects`
 
@@ -94,7 +96,7 @@ The resulting directory structure should look like
     
 [I created [issue #1290](https://github.com/archesproject/arches/issues/1290) to streamline this step -AC 12/1/16]
 
-##### Contents of `settings_local.py`
+##### Update Contents of `settings_local.py`
 
 Note that any variables in `settings.py` can be overridden in `settings_local.py`. Below are some of the most commonly needed.
 
@@ -130,13 +132,17 @@ That's it, you're done. Your final directory structure should looks like this:
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&nbsp;settings_local.py _#you added this file_<br>
 > &#9492;&#9472;&nbsp;ENV/ _#your virtual environment lives here_<br>
     
-###Troubleshooting
+### Troubleshooting
 
-* When installing on MacOSX you get this error `ValueError: --enable-zlib requested but zlib not found, aborting.`
+##### macOS
+
+* If you get this error `ValueError: --enable-zlib requested but zlib not found, aborting.`
     
     try running `xcode-select --install` ([for reference](http://stackoverflow.com/questions/32909426/zlib-error-when-installing-pillow-on-mac))
 
-* On Windows, you may have trouble installing the `shapely` Python library. We have solved this by downloading the shapely installer found [here](http://www.lfd.uci.edu/~gohlke/pythonlibs/#shapely) (use the appropriate ..27...whl file). Once downloaded, you can use `pip` in your virtual environment like this:
+##### Windows
+
+* You may have trouble installing the `shapely` Python library. We have solved this by downloading the shapely installer found [here](http://www.lfd.uci.edu/~gohlke/pythonlibs/#shapely) (use the appropriate ..27...whl file). Once downloaded, you can use `pip` in your virtual environment like this:
 
         (ENV)C:\Projects\arches> pip install path\to\installer.whl
 
@@ -146,7 +152,7 @@ That's it, you're done. Your final directory structure should looks like this:
 
 ### Running Arches
 
-Once Arches is installed, you will first need to make sure that ElasticSearch is running,
+To run Arches, you will first need to make sure that ElasticSearch is running,
 
 Linux and macOS
 
