@@ -20,7 +20,9 @@ Read [[Dev-Installation]] for the full development installation procedure. Only 
 
 ### Import/Export Commands
 
-+ `python manage.py packages -o import_graphs [-s path_to_json_directory_or_file]`
+Precede all of the following with `python manage.py packages -o`
+
++ `import_graphs [-s path_to_json_directory_or_file]`
     - imports Resource Models or Branches in archesjson format. Without `-s`, the command will look to `settings.RESOURCE_GRAPH_LOCATIONS` for directory paths.
 
 + `import_reference_data -s 'path_to_rdf_file' -ow 'overwrite' or 'ignore' -st 'stage' or 'keep'`
@@ -63,12 +65,10 @@ _export all graphs, concepts, and resources_
 
 ## Useful Django CLI Commands
 
-`python manage.py runserver`
++ `python manage.py runserver`
+    - Run the Django dev server. Add `0.0.0.0:8000` to explicitly set the host and port, which may be necessary when using remote servers, like an AWS EC2 instance. More about that [here](https://docs.djangoproject.com/en/1.9/ref/django-admin/#runserver).
 
-Run the Django dev server. Add `0.0.0.0:8000` to explicitly set the host and port, which may be necessary when using remote servers, like an AWS EC2 instance. More about that [here](https://docs.djangoproject.com/en/1.9/ref/django-admin/#runserver).
-
-`python manage.py collectstatic`
-
-Collects all static files and places them in a single directory. Generally only necessary in production. Also allows all static files to be [hosted on another server](https://docs.djangoproject.com/en/1.10/howto/static-files/deployment/#serving-static-files-from-a-cloud-service-or-cdn).
++ `python manage.py collectstatic`
+    - Collects all static files and places them in a single directory. Generally only necessary in production. Also allows all static files to be [hosted on another server](https://docs.djangoproject.com/en/1.10/howto/static-files/deployment/#serving-static-files-from-a-cloud-service-or-cdn).
 
 Full `manage.py` commands are documented [here](https://docs.djangoproject.com/en/1.10/ref/django-admin/#available-commands).
