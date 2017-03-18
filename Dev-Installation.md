@@ -122,12 +122,9 @@ and then use the following commands:
 (ENV)~/Projects/arches$ bower install
 (ENV)~/Projects/arches$ python setup.py install
 (ENV)~/Projects/arches$ python setup.py develop
-(ENV)~/Projects/arches$ python manage.py packages -o setup_db
 ```
 
-NOTE: if you get a connection error when running `setup_db`, it means you don't have ElasticSearch running. Check out [[Installing-Elasticsearch]].
-
-That's it, you're done. Your final directory structure should looks like this:
+That's it, you're done. Your final directory structure should looks like this
 
 > Projects/<br>
 > &#9492;&#9472;&nbsp;arches/ _#this is the Arches app directory_<br>
@@ -152,22 +149,45 @@ That's it, you're done. Your final directory structure should looks like this:
     
         python -m pip install --upgrade pip
 
-### Running Arches
+### Getting Started
 
-To run Arches, you will first need to make sure that ElasticSearch is running,
+Before continuing, you will need to make sure that ElasticSearch is running.
 
-Linux and macOS
+**Linux and macOS**
 
 ```Shell
 ~/Projects/arches$ source path/to/elasticsearch-5.2.1/bin/elasticsearch
 ```
 _Add `-d` to run this process in the background_
 
-Windows
+**Windows**
 
 If you are on a desktop, the easiest way to run ElasticSearch is to double-click `elasticsearch.bat` which can be found in `..\elasticsearch-5.2.1\bin`. Without a desktop interface, just run the same file from a new command prompt.
 
-_To run this process in the background, check out [these steps](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/setup-service-win.html)._
+_To run this process in the background, try out [these steps](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/setup-service-win.html)._
+
+Now you can setup your database, and load some same concepts, resource models, branches, and map overlays that come packaged with Arches. With your virtual environment activated, run the following in sequence of commands. For more info read [[Using-The-Cli]].
+
+```Shell
+python manage.py packages -o setup_db
+python manage.py packages -o import_reference_data -s arches/db/schemes/arches_concept_scheme.rdf -ow overwrite -st keep
+python manage.py packages -o import_reference_data -s arches/db/schemes/dropdowns.rdf -ow overwrite -st keep
+python manage.py packages -o import_graphs
+python manage.py packages -o import_business_data -s tests/fixtures/data/csv/heritage_resource_model.csv
+python manage.py packages -o add_tileserver_layer -m arches/tileserver/world.xml -n world_basemap -b
+python manage.py packages -o add_tileserver_layer -m arches/tileserver/hillshade.xml -n hillshade
+```
+
+These commands will
+
++ drop and recreate the database
++ import pre-made concept schemes
++ import pre-made dropdown menus
++ import pre-made resource models and graphs (described [here](https://arches4.readthedocs.io/en/latest/arches-hip-contents/))
++ add a sample map overlay of a hillshade in the San Francisco, CA area
++ add a sample basemap made from a simple world shapefile
+
+### Running Arches
 
 Then activate your virtual environment and run the Django server
     
@@ -179,9 +199,7 @@ You will now be able to view your arches app by navigating to `localhost:8000` i
     
 ## System Architecture
 
-Arches is a Django app that uses Postgres/PostGIS for its database backend. All resource business data is stored as JSON in the Postgres database; PostGIS is now only used for auxiliary functionality.
-
-Each Arches installation includes its own instance of ElasticSearch that resides within the app itself. ElasticSearch is extremely fast and very flexible, allowing adjacent Arches apps to either share clusters or operate completely independent of each other.
+Arches is a Django app that uses Postgres/PostGIS for its database backend. All resource business data is stored as JSON in the Postgres database.
 
 In development, the Django webserver can be used to view Arches through a browser. In production, a real webserver (like Apache or nginx) must be used. For more information on configuring Arches for a production environment, please see [[arches-in-production]].
 
