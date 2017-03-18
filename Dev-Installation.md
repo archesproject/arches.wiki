@@ -4,8 +4,8 @@ For the installation process you will need the following installed on your syste
 
 * **PostgreSQL 9.6 with PostGIS 2.3**: The easiest way to install this on OS X is [Postgres.app](http://postgresapp.com). For Windows, use the [EnterpriseDB installers](https://www.postgresql.org/download/windows/), and use Stack Builder (included) to get PostGIS.
 * **GDAL** and **GEOS**: GDAL Version > 1.11.5. On Windows, use the OSgeo4W installer, and choose to install the GDAL package.
-* **Python 2.7.x**: Installation instructions here: https://www.python.org/downloads/
-* **pip**: If you have Python < 2.7.9, you will need to get pip from here: https://pip.pypa.io/en/latest/installing.html. To be safe, you may as well upgrade pip right away. Once installed, run `python -m pip install --upgrade pip`.
+* **Python 2.7.x**: Installation instructions here: https://www.python.org/downloads/. We recommend 2.7.13, and on Windows you must choose 32-bit or 64-bit Python depending on your operating system architecture.
+* **pip**: If you are using Python < 2.7.9, you will need to get pip from here: https://pip.pypa.io/en/latest/installing.html. To be safe, you may as well upgrade pip right away. Once installed, run `python -m pip install --upgrade pip`.
 * **git**: A few options include [GitHub's Desktop Client](https://desktop.github.com) or [Atlassian's SourceTree](https://www.sourcetreeapp.com).
 * **Bower**: Requires NodeJS/npm. Installation instructions here: https://bower.io/#install-bower 
 * **Mapnik**: Installation instructions here: http://mapnik.org/pages/downloads.html. _Windows installation of Mapnik is currently under development._
@@ -95,8 +95,6 @@ The resulting directory structure should look like
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&nbsp;settings.py _#existing file_<br>
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&nbsp;settings_local.py _#newly downloaded_<br>
 > &#9492;&#9472;&nbsp;ENV/<br>
-    
-[I created [issue #1290](https://github.com/archesproject/arches/issues/1290) to streamline this step -AC 12/1/16]
 
 ##### Update Contents of `settings_local.py`
 
@@ -106,7 +104,9 @@ Note that any variables in `settings.py` can be overridden in `settings_local.py
 
 `MAPBOX_API_KEY` Arches uses MapBox, so you will need an API key to enable the mapping capabilities. Acquiring a key is very easy, just create a free account at [MapBox](https://www.mapbox.com). On your [studio home page](https://www.mapbox.com/studio/), you'll see a default Access Token (it begins with `pk.`). Paste this key to `settings_local.py`. You don't need to do this now, just sometime before you start using the Arches interface.
 
-`GDAL_LIBRARY_PATH` This setting is only needed in a Windows environment, and must point to the GDAL .dll that comes with the OSGeo4w installation. An example path is included in the gist linked above.
+`GDAL_LIBRARY_PATH` This setting is only needed in a Windows environment. It must point to the GDAL .dll that comes with the OSGeo4w installation. An example path is included in the gist linked above.
+
+`TILE_CACHE_CONFIG` This setting must be updated in a Windows environment. Uncomment and adjust the path as necessary. It must begin with `file:///`.
 
 #### 6. Install Arches
 
