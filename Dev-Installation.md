@@ -166,7 +166,7 @@ If you are on a desktop, the easiest way to run ElasticSearch is to double-click
 
 _To run this process in the background, try out [these steps](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/setup-service-win.html)._
 
-Now you can setup your database, and load some same concepts, resource models, branches, and map overlays that come packaged with Arches. With your virtual environment activated, run the following in sequence of commands. For more info read [[Using-The-Cli]].
+Now you can setup your database, and load some sample concepts, resource models, branches, and map overlays that come included with Arches. With your virtual environment activated, run the following in sequence of commands. For more info read [[Using-The-Cli]].
 
 ```Shell
 python manage.py packages -o setup_db
