@@ -37,7 +37,7 @@ imports business data
     - The `-ow` option determines how resources with duplicate ResourceIDs will be handled.
     - see this ticket for csv file guidelines https://github.com/archesproject/arches/issues/1460
 
-+ `export_business_data -d 'path_to_destination_directory' -f 'csv' or 'json' -c 'path_to_mapping_file' -r 'resource_model_id' -g 'graph_uuids'`
++ `export_business_data -d 'path_to_destination_directory' -f 'csv' or 'json' -c 'path_to_mapping_file' -g 'graph_uuids'`
     - exports business data to csv or json
     - for csv export a mapping file is required. The exporter will export all resources of the type indicated in the resource_model_id property of the mapping file. The -g parameter will be ignored.
     - for json export no mapping file is required, instead a resource model uuid should be passed into the -g command. The -c parameter will be ignored.
