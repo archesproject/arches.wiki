@@ -29,6 +29,3 @@ Arches Project
  - [[Storing Media on AWS S3]]
  - [[Migrating a Local App to AWS EC2]]
 - [[External Resources]]
-- Old Dev install documentation
- - [[Developer Installation on Mac]]
- - [[Developer Installation on Windows]]
