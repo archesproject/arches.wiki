@@ -3,9 +3,6 @@
 Arches Project
 ===============
 - [[Home]]
-- v4 Development
-  - [[v4 Differences]]
-  - [[v4 General Development Timeline]]
 - [[Developer Installation]]
 - [[Installing Elasticsearch]]
 - [[Using the CLI]]
@@ -23,3 +20,5 @@ Arches Project
 - Dev/Production Strategies
   - [[Storing Media on AWS S3]]
   - [[Migrating a Local App to AWS EC2]]
+- [[v4 Differences]]
+- [[v4 General Development Timeline]]
