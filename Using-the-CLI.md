@@ -4,7 +4,7 @@ Advanced installations of Arches may require some work in a command prompt. Alon
 
 ### Installation-Related Commands
 
-Read [[Dev-Installation]] for the full development installation procedure. Only use the installation commands below if you know what you are doing.
+Read [[Developer Installation]] for the full development installation procedure. Only use the installation commands below if you know what you are doing.
 
 + `python manage.py setup.py install` 
     - install arches into your virtual environment.
