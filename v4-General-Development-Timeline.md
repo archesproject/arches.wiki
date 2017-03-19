@@ -1,3 +1,5 @@
+## 2016
+
 ### Jan ###
 * Transition repo to GitHub
 * Setup Dev/QA/CI machines
@@ -56,3 +58,9 @@
     * Search
 * Map layers (tile)
 * Import/Export business data
+
+## 2017
+
+### March
+
+* Arches v4.0.0 beta release
