@@ -1,3 +1,9 @@
++ [Dependencies](#dependencies)
++ [Installing](#installation)
++ [Troubleshooting](#troubleshooting)
++ [Getting Started](#getting-started)
++ [System Architecture](#system-architecture) (this may go away or be relocated... 3-19-17 -AC)
+
 ### Dependencies
 
 For the installation process you will need the following installed on your system:
@@ -20,7 +26,7 @@ For the installation process you will need the following installed on your syste
 
 [[Installing-Dependencies-on-Ubuntu]]
 
-### Installing Arches
+### Installation
 
 After installing the dependencies, you're ready to begin. If you hit errors during the process, checkout the [Troubleshooting](#troubleshooting) section below. In the following example, we'll be creating a development Arches installation in a new folder called `Projects`. Create this directory and enter it before beginning.
     
