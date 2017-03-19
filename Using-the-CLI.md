@@ -2,7 +2,7 @@
 
 + [Installation Commands](#installation-commands)
 + [Import/Export Commands](#importexport-commands)
-+ [Function/DataType/Widget Commands](#functiondataTypewidget-commands)
++ [Function/DataType/Widget Commands](#functiondatatypewidget-commands)
 + [Useful Django Commands](#useful-django-commands)
 
 This page serves as a quick reference guide for working with Arches through a command prompt. Along with default Django commands, a good deal of Arches operations have been added to `manage.py`. In a command prompt, [activate your virtual environment](Dev-Installation#4-activate-the-virtual-environment), then run the following commands from your root app directory (the one that contains `manage.py`).
