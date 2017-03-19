@@ -5,7 +5,7 @@ Arches Project
 - [[Home]]
 - [[Developer Installation]]
 - [[Installing Elasticsearch]]
-- [[Using the CLI]]
+- [[Command Line Reference]]
 - [[Writing and Registering New Functions]]
 - Design Concepts & Decisions
   - [[Terminology]]
