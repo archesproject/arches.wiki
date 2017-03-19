@@ -1,8 +1,13 @@
 ## Arches CLI Commands
 
-Advanced installations of Arches may require some work in a command prompt. Along with default Django commands, a good deal of Arches operations have been added to `manage.py`. In a command prompt, [activate your virtual environment](Dev-Installation#4-activate-the-virtual-environment), then run the following commands from your root app directory (the one that contains `manage.py`).
++ [Installation Commands](#installation-commands)
++ [Import/Export Commands](#importexport-commands)
++ [Function/DataType/Widget Commands](#functiondataTypewidget-commands)
++ [Useful Django Commands](#useful-django-commands)
 
-### Installation-Related Commands
+This page serves as a quick reference guide for working with Arches through a command prompt. Along with default Django commands, a good deal of Arches operations have been added to `manage.py`. In a command prompt, [activate your virtual environment](Dev-Installation#4-activate-the-virtual-environment), then run the following commands from your root app directory (the one that contains `manage.py`).
+
+### Installation Commands
 
 Read [[Developer Installation]] for the full development installation procedure. Only use the installation commands below if you know what you are doing.
 
@@ -61,7 +66,48 @@ _export business data to json_
 + `python manage.py packages -o export_business_data -f 'json' -g 'resource_model_id'`
     + Exports all business data of the passed in resource_model_id to json.
 
-## Useful Django CLI Commands
+### Function/DataType/Widget Commands
+
+#### Functions
+
++ `python manage.py fn list`
+    + List all currently registered functions.
+
++ `python manage.py fn register --source <path to your function's .py file>`
+    + Register a newly created function. These `.py` files should sit in your projects `functions` directory.
+
++ `python manage.py fn unregister -n 'Sample Function'`
+    + Unregister a function. Use the function name that is returned by `fn list`.
+
+#### DataTypes
+
++ `python manage.py datatype list`
+    + Lists all currently registered datatypes.
+
++ `python manage.py datatype register –source /Users/me/Documents/projects/mynewproject/mynewproject/datatypes/wkt_point.py`
+    + Registers a new datatype, in this example as defined in `wkt_point.py`.
+
++ `python manage.py datatype update –source /Users/me/Documents/projects/mynewproject/mynewproject/datatypes/wkt_point.py`
+    + Update a datatype, necessary anytime changes are made to your datatype's properties. 
+
++ `python manage.py datatype unregister -d 'wkt-point'`
+    + Unregisters datatype, in this example a datatype named `wkt-point`.
+
+#### Widgets
+
++ `python manage.py widget list`
+    + Lists all currently registered widgets.
+
++ `python manage.py widget register –source /Users/me/Documents/projects/mynewproject/mynewproject/widgets/wkt_point.json`
+    + Registers a new widget, in this example defined in `wkt_point.json`.
+
++ python manage.py widget update –source /Users/me/Documents/projects/mynewproject/mynewproject/widgets/wkt_point.json
+    + Update a widget, necessary anytime changes are made to your widget's json definition.
+
++ `python manage.py widget unregister -n 'wkt-point-widget'`
+    + Unregister a widget, in this example named `wkt-point-widget`.
+
+### Useful Django Commands
 
 + `python manage.py runserver`
     - Run the Django dev server. Add `0.0.0.0:8000` to explicitly set the host and port, which may be necessary when using remote servers, like an AWS EC2 instance. More about that [here](https://docs.djangoproject.com/en/1.10/ref/django-admin/#runserver).
