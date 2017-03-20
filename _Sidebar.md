@@ -6,7 +6,7 @@ Arches Project
 - [[Developer Installation]]
 - [[Installing Elasticsearch]]
 - [[Command Line Reference]]
-- [[Writing and Registering New Functions]]
+- [[Creating New Functions, DataTypes, and Widgets]]
 - Design Concepts & Decisions
   - [[Terminology]]
   - [[Data Model]]
