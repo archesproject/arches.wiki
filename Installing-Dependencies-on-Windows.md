@@ -4,8 +4,9 @@ While installing dependencies, be aware that you must install 32-bit or 64-bit v
     + Use the [EnterpriseDB installers](https://www.postgresql.org/download/windows/), and use Stack Builder (included) to get PostGIS.
 * **GDAL** and **GEOS**
     + Use the OSgeo4W installer found [here](https://trac.osgeo.org/osgeo4w/) and choose to install the GDAL package (you don't need to install QGIS or GRASS).
+    + After installation, add the following to the PATH environment variable: C:\OSGeo4W64\bin
 * **git**
-    + A few options include [GitHub's Desktop Client](https://desktop.github.com) or [Atlassian's SourceTree](https://www.sourcetreeapp.com).
+    + You can install git for Windows here: https://git-scm.com/download/win (this link starts the download!).
 * **Bower**
     + Requires NodeJS/npm. Installation instructions here: https://bower.io/#install-bower
 * **Mapnik**
