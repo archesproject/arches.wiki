@@ -5,6 +5,7 @@ Arches Project
 - [[Home]]
 - [[Developer Installation]]
 - [[Installing Elasticsearch]]
+- [[Creating an Arches Project]]
 - [[Command Line Reference]]
 - [[Creating New Functions, DataTypes, and Widgets]]
 - Design Concepts & Decisions
