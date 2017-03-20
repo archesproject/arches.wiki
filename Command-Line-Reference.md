@@ -25,6 +25,8 @@ Read [[Developer Installation]] for the full development installation procedure.
 
 ### Import/Export Commands
 
++ All file path parameters (`-s`, `-c`, `-d`) should be absolute paths.
+
 Precede all of the following with `python manage.py packages -o`
 
 + `import_graphs [-s path_to_json_directory_or_file]`
@@ -32,9 +34,6 @@ Precede all of the following with `python manage.py packages -o`
 
 + `import_reference_data -s 'path_to_rdf_file' -ow 'overwrite' or 'ignore' -st 'stage' or 'keep'`
     - imports reference data in skos/rdf format
-
-+ `import_graphs -s 'path_to_graph_or_directory'`
-    - imports Resource Models or Branches in archesjson format.
 
 + `import_business_data -s 'path_to_source_file' -c 'optional_path_to_mapping_file' -ow 'overwrite' or 'append'`
 imports business data
