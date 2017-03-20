@@ -32,7 +32,7 @@ To check and make sure ElasticSearch is running correctly, use
 
 For more information about running the service (and all things ElasticSearch), visit the official [ElasticSearch documentation](https://www.elastic.co/guide/en/elasticsearch/guide/current/running-elasticsearch.html).
 
-> **Note** By default, ElasticSearch 5.2.1 uses 2gb of memory (RAM), so you must plan accordingly. In development, we have found it to run well enough on 1gb. Just run `ES_JAVA_OPTS="-Xms1g -Xmx1g" ./bin/elasticsearch -d` to set the memory allotment on startup ([read more](https://www.elastic.co/guide/en/elasticsearch/guide/current/heap-sizing.html)). You can use the same command to give more memory to ElasticSearch in a production setting.
+> **Note** By default, ElasticSearch 5.2.1 uses 2gb of memory (RAM). In development, we have found it to run well enough on 1gb. Use `ES_JAVA_OPTS="-Xms1g -Xmx1g" ./bin/elasticsearch -d` to set the memory allotment on startup ([read more](https://www.elastic.co/guide/en/elasticsearch/guide/current/heap-sizing.html)). You can use the same command to give more memory to ElasticSearch in a production setting.
 
 ### Using Elasticsearch Outside of Arches
 
