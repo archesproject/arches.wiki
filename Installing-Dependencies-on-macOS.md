@@ -1,0 +1,1 @@
+Please see [this gist](https://gist.github.com/jmunowitch/35eb1d20a0b9cbf86f4b0eb4b167d43a) to see the easiest way to install all dependencies on macOS. Running this script will create a developer installation of Arches (i.e. based on this repo).
