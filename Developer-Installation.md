@@ -14,7 +14,7 @@ For the installation process you will need the following installed on your syste
 * **pip**: If you are using Python < 2.7.9, you will need to get pip from here: https://pip.pypa.io/en/latest/installing.html. To be safe, you may as well upgrade pip right away. Once installed, run `python -m pip install --upgrade pip`.
 * **git**: A few options include [GitHub's Desktop Client](https://desktop.github.com) or [Atlassian's SourceTree](https://www.sourcetreeapp.com).
 * **Bower**: Requires NodeJS/npm. Installation instructions here: https://bower.io/#install-bower 
-* **Mapnik**: Installation instructions here: http://mapnik.org/pages/downloads.html. _Windows installation of Mapnik is currently under development._
+* **Mapnik**: Installation instructions here: http://mapnik.org/pages/downloads.html. _Windows installation of Mapnik is currently under development. Note that Mapnik is only used to create map overlays from rasters, so proceeding without it will not greatly impact your installation._
 * **JDK**: Use the installers found here: http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html. On Windows, be sure to set the JAVA_HOME system environment variable.
 * **Elasticsearch**: Please read [[Installing Elasticsearch]] regarding Arches and Elasticsearch.
 
