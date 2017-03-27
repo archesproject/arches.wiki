@@ -11,10 +11,10 @@ This page serves as a quick reference guide for working with Arches through a co
 
 Read [[Developer Installation]] for the full development installation procedure. Only use the installation commands below if you know what you are doing.
 
-+ `python manage.py setup.py install` 
++ `python setup.py install` 
     - install arches into your virtual environment.
 
-+ `python manage.py setup.py develop`
++ `python setup.py develop`
     - install all extra dependencies needed for development into your virtual environment.
 
 + `python manage.py packages -o setup_db`
