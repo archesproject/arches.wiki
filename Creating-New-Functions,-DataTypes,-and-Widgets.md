@@ -1,4 +1,4 @@
-A key aspect of Arches is its flexibility. The addition of new Functions, DataTypes, and Widgets to a project can facilitate a wide range of custom behavior. When you have created a new project, you can begin adding these new components.
+A key aspect of Arches is its flexibility. The addition of new Functions, DataTypes, and Widgets to a project can add a wide range of custom behavior. After you have [created a new project](https://github.com/archesproject/arches/wiki/Creating-an-Arches-Project), you can begin adding these new components.
 
 ### Functions
 
