@@ -15,7 +15,7 @@ While installing dependencies, be aware that you must install 32-bit or 64-bit v
     + Use the installers found here: http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html.
     + Be sure to set the JAVA_HOME system environment variable, it should look something like `C:\Program Files\Java\jdk1.8.0_65`
 * **Python 2.7.x**
-    + We recommend using 2.7.13, found here: https://www.python.org/downloads/ We recommend 2.7.13, and on Windows you must choose 32-bit or 64-bit Python depending on your operating system architecture.
+    + We recommend using 2.7.13, found here: https://www.python.org/downloads/ You must choose 32-bit or 64-bit Python depending on your operating system architecture.
 * **pip**
     + If you are using Python < 2.7.9, you will need to get pip from here: https://pip.pypa.io/en/latest/installing.html. Later versions of Python should include pip on installation. To be safe, you may as well upgrade pip right away.
 
