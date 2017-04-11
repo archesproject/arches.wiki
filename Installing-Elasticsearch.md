@@ -4,7 +4,7 @@ Arches comes with an easy way to install ElasticSearch. Once you have installed 
 
     python manage.py es install
 
-and ElasticSearch will be installed in the root folder of your app. You can specify a destination for the installation by using the `-d` argument. We recommend using this option to place ElasticSearch outside of your Arches app. An example command would be something like
+and ElasticSearch will be installed in the root folder of your app. You can specify an alternate destination for the installation by using the `-d` argument. We recommend using this option to place ElasticSearch outside of your Arches app. An example command would be something like
 
     python manage.py es install -d C:\Projects
 
