@@ -18,13 +18,13 @@ For the installation process you will need the following installed on your syste
 * **JDK**: Use the installers found here: http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html. On Windows, be sure to set the JAVA_HOME system environment variable.
 * **Elasticsearch**: Please read [[Installing Elasticsearch]] regarding Arches and Elasticsearch.
 
-[[Installing-Dependencies-on-Windows]]
+[[Installing Dependencies on Windows]]
 
-[[Installing-Dependencies-on-Macos]]
+[[Installing Dependencies on macOS]]
 
 [Full install script on macOS](https://gist.github.com/jmunowitch/35eb1d20a0b9cbf86f4b0eb4b167d43a)
 
-[[Installing-Dependencies-on-Ubuntu]]
+[[Installing Dependencies on Ubuntu]]
 
 ### Installation
 
