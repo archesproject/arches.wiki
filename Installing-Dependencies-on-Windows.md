@@ -1,10 +1,10 @@
-While installing dependencies, be aware that you must install 32-bit or 64-bit versions of all dependencies based on your system's architecture. In our experience, the following order should work well.
+While installing dependencies, be aware that you must install 32-bit or 64-bit versions of all dependencies based on your Windows system's architecture. In our experience, the following installation order should work well.
 
 * **PostgreSQL 9.6 with PostGIS 2.3** 
     + Use the [EnterpriseDB installers](https://www.postgresql.org/download/windows/), and use Stack Builder (included) to get PostGIS.
 * **GDAL** and **GEOS**
     + Use the OSgeo4W installer found [here](https://trac.osgeo.org/osgeo4w/) and choose to install the GDAL package (you don't need to install QGIS or GRASS).
-    + After installation, add the following to the PATH environment variable: C:\OSGeo4W64\bin
+    + After installation, add the following to your system's PATH environment variable: C:\OSGeo4W64\bin
 * **git**
     + You can install git for Windows here: https://git-scm.com/download/win (this link starts the download!).
 * **Bower**
