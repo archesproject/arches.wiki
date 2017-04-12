@@ -1,8 +1,25 @@
++ [System Requirements](#system-requirements)
 + [Dependencies](#dependencies)
 + [Installing](#installation)
 + [Troubleshooting](#troubleshooting)
 + [Getting Started](#getting-started)
-+ [System Architecture](#system-architecture) (this may go away or be relocated... 3-19-17 -AC)
++ [v3 System Architecture](#system-architecture) (this may go away or be relocated... 3-19-17 -AC)
+
+### System Requirements
+
+Arches works on Linux, Windows, or macOS, but some of its dependencies may be more difficult to install on certain operating systems. Most enterprise-level installations of Arches have been created on Linux servers.
+
+To begin development or make a test installation of Arches, you will need the following:
+
++ 2gb disk space
+    + 1.5gb for all dependencies and 600mb for Arches.
+    + In production, the amount of disk space you need will depend on the number of resources in your database, specifically uploaded images or media files.
+
++ 4gb memory (RAM)
+    + This recommendation is calculated by the fact that ElasticSearch requires 2gb to run, and as per ElasticSearch documentation no more than half of your system’s memory should be dedicated to ElasticSearch. Please read [[Installing ElasticSearch]] to learn more.
+---
+
+Please note that Arches v4 beta release is only fully supported in Chrome.
 
 ### Dependencies
 
