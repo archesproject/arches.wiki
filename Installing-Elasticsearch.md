@@ -20,7 +20,7 @@ The `-d` flag will run ElasticSearch as a background (daemon) process.
 
 #### Windows
 
-Just double-click the `elasticsearch.bat` file found in `elasticsearch-5.2.1\bin`.
+Just double-click the `elasticsearch.bat` file found in `elasticsearch-5.2.1\bin`. You can also set up ElasticSearch as a service on Windows (which would be slicker) and [here is how](https://www.elastic.co/guide/en/elasticsearch/reference/5.2/windows.html).
 
 ---
 
