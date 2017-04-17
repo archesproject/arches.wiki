@@ -179,7 +179,7 @@ Before continuing, you will need to make sure that ElasticSearch is running.
 **Linux and macOS**
 
 ```Shell
-~/Projects/arches$ source path/to/elasticsearch-5.2.1/bin/elasticsearch
+~/Projects/arches$ path/to/elasticsearch-5.2.1/bin/elasticsearch
 ```
 _Add `-d` to run this process in the background_
 
@@ -187,9 +187,9 @@ _Add `-d` to run this process in the background_
 
 If you are on a desktop, the easiest way to run ElasticSearch is to double-click `elasticsearch.bat` which can be found in `..\elasticsearch-5.2.1\bin`. Without a desktop interface, just run the same file from a new command prompt.
 
-_To run this process in the background, try out [these steps](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/setup-service-win.html)._
+_To run this process in the background on Windows, try out [these steps](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/setup-service-win.html)._
 
-Now you can setup your database, and load some sample concepts, resource models, branches, and map overlays that come included with Arches. With your virtual environment activated, run the following in sequence of commands. For more info read [[Using-The-Cli]].
+Now you can setup your database, and load some sample concepts, resource models, branches, and map overlays that come included with Arches. With your virtual environment activated, run the following in sequence of commands. For more info read [[Command Line Reference]].
 
 ```Shell
 python manage.py packages -o setup_db
