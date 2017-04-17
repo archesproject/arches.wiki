@@ -19,12 +19,12 @@ While installing dependencies, be aware that you must install 32-bit or 64-bit v
 * **pip**
     + If you are using Python < 2.7.9, you will need to get pip from here: https://pip.pypa.io/en/latest/installing.html. Later versions of Python should include pip on installation. To be safe, you may as well upgrade pip right away.
 
-        python -m pip install --upgrade pip
+            python -m pip install --upgrade pip
 
 * **Shapely**
     + On Windows, the Shapely python library doesn't install correctly by default. We recommend that _after_ creating and activating your virtual environment but _before_ installing Arches, you download the appropriate file (Shapely‑1.5.17‑cp27‑cp27m‑<win32 or win-amd64>.whl) from [here](http://www.lfd.uci.edu/~gohlke/pythonlibs/#shapely) and then run
 
-        pip install path/to/Shapely....whl
+            pip install path/to/Shapely....whl
 
 * **Elasticsearch**
     + Take care of this after you have Arches fully installed (i.e. after you have either run the installer or created an installation straight from the repo). Use the command recommended in [[Installing Elasticsearch]].
