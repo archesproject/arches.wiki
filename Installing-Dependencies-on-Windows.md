@@ -10,7 +10,7 @@ While installing dependencies, be aware that you must install 32-bit or 64-bit v
 * **Bower**
     + Requires NodeJS/npm. Installation instructions here: https://bower.io/#install-bower
 * **Mapnik**
-    + _Windows installation of Mapnik is currently under development._
+    + _Mapnik is not fully supported on Windows, a few extra tileserver operations will not be available._
 * **JDK**
     + Use the installers found here: http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html.
     + Be sure to set the JAVA_HOME system environment variable, it should look something like `C:\Program Files\Java\jdk1.8.0_65`
