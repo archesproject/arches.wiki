@@ -224,7 +224,7 @@ You will now be able to view your arches app by navigating to `localhost:8000` i
 
 Arches is a Django app that uses Postgres/PostGIS for its database backend. All resource business data is stored as JSON in the Postgres database.
 
-In development, the Django webserver can be used to view Arches through a browser. In production, a real webserver (like Apache or nginx) must be used. For more information on configuring Arches for a production environment, please see [[arches-in-production]].
+In development, the Django webserver can be used to view Arches through a browser. In production, a real webserver (like Apache or nginx) must be used. For more information on configuring Arches for a production environment, please see [[Basic Production Configuration]].
 
 [I know all of the distribution architecture hasn't been fully decided, so this can be filled out more and modified at a later date -AC 7/16]
 
