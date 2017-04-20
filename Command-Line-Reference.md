@@ -44,7 +44,7 @@ imports business data
 + `import_business_data_relations -s 'path_to_relations_file'`
     - Imports resource to resource relations.
 
-+ `export_business_data -d 'path_to_destination_directory' -f 'csv' or 'json' -c 'path_to_mapping_file' -g 'graph_uuids'` (-single_file)
++ `export_business_data -d 'path_to_destination_directory' -f 'csv' or 'json' -c 'path_to_mapping_file' -g 'graph_uuids' (-single_file)`
     - single_file parameter is optional and only applies to csv. Use this parameter if you'd like to export your grouped data to the same csv file as the rest of your data.
     - exports business data to csv or json
     - for csv export a mapping file is required. The exporter will export all resources of the type indicated in the resource_model_id property of the mapping file. The -g parameter will be ignored.
