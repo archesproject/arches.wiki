@@ -71,9 +71,11 @@ You should now be able to view your app from any web browser by nagivating direc
 
 Note that with Apache serving your app, any changes to a .py file will not be reflected in the app until you restart Apache (use the command shown above). If you want to avoid this manual restart/reload step, [this](http://blog.dscpl.com.au/2008/12/using-modwsgi-when-developing-django.html) and [this](https://modwsgi.readthedocs.io/en/develop/user-guides/reloading-source-code.html) will get you started.
 
+If you are still in development and just want to use Apache instead of the Django server (and keep getting the lengthy Django error messages instead of a 500 page), you can rejoice and stop here. Otherwise, continue on...
+
 ## Handling Static Files
 
-You'll have to set up your static files (all .js and .css files) to be served by your webserver, not by Django. This is because Django will serve your static files while in development, but ceases to do so when you have set DEBUG = False.
+There are two cases in which you need to follow these directions to handle static files (js, css and images): 1. You are going to set DEBUG = False, at which point Django will no longer serve them, or 2. You are leaving `DEBUG = True` but are developing and serving your app from a non-root location, say www.example.com/arches4 instead of www.example.com.
 
 1. Create a new directory to hold the static files. Place this within your app, adjacent to the `models` and `templates` directories.
 
