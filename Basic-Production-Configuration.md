@@ -25,7 +25,7 @@ We have the most experience using Apache, which is very easy to install and conf
 
     + Create a python daemon process: make python-path to app and to the python virtual environment
     + Set the path to your app's wsgi.py file and reference to the python daemon process created above
-    + Give Apache access to the necessary directory
+    + Give Apache access to the main app directory
 
     All of these tasks are handled by adding a block of code to Apache's `../sites-enabled/000-default.conf` file. Use this command to open the file
 
@@ -39,7 +39,7 @@ We have the most experience using Apache, which is very easy to install and conf
     WSGIDaemonProcess arches python-path=/home/ubuntu/Projects/arches/arches:/home/ubuntu/Projects/ENV/lib/python2.7/site-packages
     WSGIScriptAlias / /home/ubuntu/Projects/arches/arches/wsgi.py process-group=arches
 
-    <Directory /home/ubuntu/Projects/arches/arches/>
+    <Directory /home/ubuntu/Projects/arches>
             Options Indexes FollowSymLinks
             AllowOverride None
             Require all granted
@@ -48,19 +48,26 @@ We have the most experience using Apache, which is very easy to install and conf
 
     Use `ctrl+x` to save the file.
 
-3. We must also give Apache permission to write into the tileserver cache directory. We can do that by giving the apache user (named www-data on Ubuntu) ownership of the directory.
+3. We must also give Apache permission to write into the tileserver directory, as well as the `arches.log` file. We'll do that by setting the apache user (on Ubuntu, `www-data`, on CentOS, `httpd`) as the "group" owner in both cases.
 
     ```
-    $ sudo chown www-data /home/ubuntu/Projects/arches/arches/tileserver/cache -R
+    $ sudo chgrp www-data /home/ubuntu/Projects/arches/arches/tileserver -R
+    $ sudo chgrp www-data /home/ubuntu/Projects/arches/arches/arches.log
     ```
 
 4. Finally, restart Apache.
 
+    **Ubuntu**
     ```
     $ sudo service apache2 restart
     ```
 
-You should now be able to view your app from any web browser by nagivating directly to your IP address.
+    **CentOS**
+    ```
+    $ sudo /sbin/service httpd restart
+    ```
+
+You should now be able to view your app from any web browser by nagivating directly to your IP address (you don't need to run the Django dev server now).
 
 Note that with Apache serving your app, any changes to a .py file will not be reflected in the app until you restart Apache (use the command shown above). If you want to avoid this manual restart/reload step, [this](http://blog.dscpl.com.au/2008/12/using-modwsgi-when-developing-django.html) and [this](https://modwsgi.readthedocs.io/en/develop/user-guides/reloading-source-code.html) will get you started.
 
@@ -71,10 +78,10 @@ You'll have to set up your static files (all .js and .css files) to be served by
 1. Create a new directory to hold the static files. Place this within your app, adjacent to the `models` and `templates` directories.
 
     ```
-    $ sudo mkdir /arches/arches/static
+    $ sudo mkdir /home/ubuntu/Projects/arches/arches/static
     ```
 
-2. Now open your `settings.py` file, and add these lines to it:
+2. Now open your `settings.py` (or `settings_local.py` file, and add these lines to it:
 
     ```
     STATIC_ROOT = os.path.join(PACKAGE_ROOT, 'static')
@@ -86,10 +93,10 @@ You'll have to set up your static files (all .js and .css files) to be served by
 3. From within the directory that holds your `manage.py` file, run this command:
 
     ```
-    python manage.py collectstatic
+    $ python manage.py collectstatic
     ```
 
-    Watch as all of your static files are copied to the new directory. Now we are ready to tell Apache where to find them. 
+    Watch as all of your static files (including those that come standard with Django) are copied to the new directory. Now we are ready to tell Apache where to find them. 
 
 4. Use
 
@@ -100,9 +107,9 @@ You'll have to set up your static files (all .js and .css files) to be served by
     to open the same configuration file as you modified above. You'll see `<VirtualHost *:80>` at the top and some familiar code below it. Below the original code you added, paste this block, changing paths as necessary.
 
     ```
-    Alias /static/ /srv/crhim/crip/crip/static/
+    Alias /static/ /home/ubuntu/Projects/arches/arches/static/
 
-    <Directory /srv/crhim/crip/crip/static/>
+    <Directory /home/ubuntu/Projects/arches/arches/static>
             Options Indexes FollowSymLinks
             AllowOverride None
             Require all granted
@@ -121,7 +128,7 @@ Note that you must now run the `collectstatic` command _any time_ you make any c
 
 ## Setting DEBUG = False
 
-Now that you have turned over the webserver responsibilities to a production webserver (in this case, Apache), you are ready for the final step. Open your `settings.py` file, and set `DEBUG = False` (just add that line if necessary). Now restart Apache.
+Now that you have turned over the webserver responsibilities to a production webserver (in this case, Apache), you are ready for the final step. Open your `settings.py` (or `settings_local.py`) file, and set `DEBUG = False` (just add that line if necessary). Now restart Apache.
 
 Turning off the Django debug mode will:
 
@@ -130,4 +137,4 @@ Turning off the Django debug mode will:
 2. Cause Django to stop serving static files.
     This is fine, because we have Apache doing that now.
 
-You will now find Django error messages printed in your `logs/application.txt`.
+You will now find Django error messages printed in your `arches.log` file.
