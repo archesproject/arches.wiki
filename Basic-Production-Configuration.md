@@ -36,10 +36,10 @@ We have the most experience using Apache, which is very easy to install and conf
     and under `<VirtualHost *:80>` paste the following code, changing directory and file paths where necessary:
 
     ```
-    WSGIDaemonProcess arches python-path=/home/ubuntu/Projects/my_hip_app:/home/ubuntu/Projects/ENV/lib/python2.7/site-packages
-    WSGIScriptAlias / /home/ubuntu/Projects/my_hip_app/wsgi.py process-group=arches
+    WSGIDaemonProcess arches python-path=/home/ubuntu/Projects/arches/arches:/home/ubuntu/Projects/ENV/lib/python2.7/site-packages
+    WSGIScriptAlias / /home/ubuntu/Projects/arches/arches/wsgi.py process-group=arches
 
-    <Directory /home/ubuntu/Projects/my_hip_app/>
+    <Directory /home/ubuntu/Projects/arches/arches/>
             Options Indexes FollowSymLinks
             AllowOverride None
             Require all granted
