@@ -1,26 +1,22 @@
 ### Installing Elasticsearch
 
-Arches comes with an easy way to install ElasticSearch. Once you have installed Arches (either with `pip` or `git clone`), use  
+Arches comes with an easy way to install ElasticSearch. Once you have installed Arches (either with `pip` or from this repo), use  
 
     python manage.py es install
 
-and ElasticSearch will be installed in the root folder of your app. You can specify an alternate destination for the installation by using the `-d` argument. We recommend using this option to place ElasticSearch outside of your Arches app. An example command would be something like
+and ElasticSearch will be installed in the root folder of your app. You can specify an alternate destination for the installation by using the `-d` argument. Generally, we recommend using this option to place ElasticSearch outside of your Arches app. An example command would be something like
 
     python manage.py es install -d C:\Projects
 
-This will result in a new directory `C:\Projects\elasticsearch-5.2.1` from which you'll be able to start ElasticSearch.
+This will result in a new directory `C:\Projects\elasticsearch-5.2.1` from which you'll be able to run ElasticSearch.
 
 ### Running ElasticSearch
 
-#### Linux and macOS
+To start ElasticSearch from a command line, run
 
-    elasticsearch-5.2.1/bin/elasticsearch -d
+    elasticsearch-5.2.1/bin/elasticsearch
 
-The `-d` flag will run ElasticSearch as a background (daemon) process.
-
-#### Windows
-
-Just double-click the `elasticsearch.bat` file found in `elasticsearch-5.2.1\bin`. You can also set up ElasticSearch as a service on Windows (which would be slicker) and [here is how](https://www.elastic.co/guide/en/elasticsearch/reference/5.2/windows.html).
+This will take over the terminal output, so you may want to run ElasticSearch in the background. On Linux and macOS, you can add `-d` to the command to do so. On Windows (desktop), it may just be easiest to double-click the `elasticsearch.bat` file found in `elasticsearch-5.2.1\bin`. To really set up ElasticSearch as a background service, [check out this documentation](https://www.elastic.co/guide/en/elasticsearch/reference/5.2/windows.html).
 
 ---
 
