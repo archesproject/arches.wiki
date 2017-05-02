@@ -10,7 +10,8 @@ You can install git for Windows here: https://git-scm.com/download/win (this lin
 #### Bower
 Requires NodeJS/npm. Installation instructions here: https://bower.io/#install-bower
 #### Mapnik
-_Mapnik is not fully supported on Windows, a few tileserver operations will not be available._
+_If you are on 64-bit Windows you will not be able to install Mapnik; the Python bindings are not compatible._
+Arches is fully functional without Mapnik, but some of the extra map overlay capabilities are lost. Specifically, if you are adding a Tilestache layer as a map overlay, you will not be able to use any of the Mapnik-based providers as described in this section of the [Tilestache documentation](http://tilestache.org/doc/#providers).
 #### JDK
 Use the installers found here: http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html.
 Be sure to set the JAVA_HOME system environment variable, it should look something like `C:\Program Files\Java\jdk1.8.0_65`
