@@ -119,7 +119,7 @@ readable messages** that are easy to follow when looking through the **project h
 * Use the present tense ("Add feature" not "Added feature")
 * Use the imperative mood ("Move cursor to..." not "Moves cursor to...")
 * Limit the first line to 72 characters or less
-* Reference issues and pull requests liberally
+* Make sure every commit references an issue, for example "improve contributing guidelines docs #1926"
 * When only changing documentation, include [ci skip] in the commit description
 
 ### <a name="notes"></a> Additional Notes
