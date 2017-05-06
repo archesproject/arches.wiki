@@ -4,6 +4,8 @@ This wiki is the main source of documentation for **developers** working with (o
 
 If, during any of the your work with Arches, you have any questions about how to use Arches, please direct them to the [Arches Forum][groups]. The forum allows us to share feedback and answers with the great Arches community.
 
+Finally, follow the Arches Project! You can find us on [Twitter](https://twitter.com/archesproject), [Facebook](https://www.facebook.com/archesproject), [LinkedIn](https://www.linkedin.com/groups/4495003/profile), and by [starring this repo](https://ghbtns.com).
+
 ## Contributing to Arches
 
 We'd love for you to contribute your time, experience or knowledge to help make Arches even better than it is
@@ -24,9 +26,13 @@ Before you submit your issue search the archive, maybe your question was already
 
 If your issue appears to be a bug, and hasn't been reported, open a new issue. Please add the appropriate labels to the issue (multiple labels are ok) to help us keep track of them.  Most labels are used across all Arches Project repositories, but some are specific to `archesproject/arches`.
 
+#### Tracking Issues With ZenHub
+
+We use ZenHub in our repo to enhance our issue tracking, and generate statistics for our progress.
+
 ### <a name="contribute-code"></a> Contributing Code
 
-We strongly encourage code contributions. To begin, you should begin by *forking the Arches repo*. Then, follow our [[Developer Installation]] guide, and clone your own fork, not the official archesproject repo. Once you have Arches fully installed using your own fork of the repo, you are ready to begin.
+We strongly encourage code contributions. To begin, you should begin by **forking the Arches repo**. Then, follow our [[Developer Installation]] guide and clone your own fork, not the official archesproject repo. Once you have Arches fully installed using your own fork of the repo, you are ready to begin.
 
 #### Submitting Code
 
@@ -123,12 +129,12 @@ from the main (upstream) repository:
     git pull --ff upstream master
     ```
 
-### <a name="commit"></a> Git Commit Guidelines
+#### <a name="commit"></a> Git Commit Guidelines
 
 We have a few guidelines about how our git commit messages should be formatted.  This leads to **more
 readable messages** that are easy to follow when looking through the **project history**. 
 
-#### Commit Message Format
+##### Commit Message Format
 * Use the present tense ("Add feature" not "Added feature")
 * Use the imperative mood ("Move cursor to..." not "Moves cursor to...")
 * Limit the first line to 72 characters or less
