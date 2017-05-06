@@ -137,7 +137,7 @@ readable messages** that are easy to follow when looking through the **project h
 
 ### <a name="documentation"></a> Contributing Documentation
 
-If you are so inclined, we greatly appreciate any help in adding to the Arches documentation. As you may be aware, our documentation can be found in a few places:
+If you are so inclined, we greatly appreciate any help in adding to the Arches documentation. This could include creating example videos/workflows, to-do tasks, etc. As you may be aware, our documentation can be found in a few places:
 
 - This Wiki.
     - This is where we document the more technical side of Arches, from command line operations to the actual data model. We also have some step-by-step instructions for development/production strategies. We always love your feedback on what's here, or any contributions you would like to add.
