@@ -1,3 +1,5 @@
+_To install the most recent stable release of Arches v4, see our [User Documentation](https://arches4.readthedocs.io/en/latest/installation/#installing-arches)._
+
 + [System Requirements](#system-requirements)
 + [Dependencies](#dependencies)
 + [Installing](#installation)
