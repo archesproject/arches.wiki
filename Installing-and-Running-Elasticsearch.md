@@ -1,0 +1,47 @@
+### Using Arches to Install Elasticsearch
+
+The easiest way to install Elasticsearch is to use a command that comes with Arches. Once you have installed Arches (either with `pip` or from this repo), activate your virtual environment, enter your app/project root directory (the one that contains `manage.py`), run 
+
+    python manage.py es install
+
+and Elasticsearch will be installed in the root folder. You can specify an alternate destination for the installation by using the `-d` argument. For example
+
+    python manage.py es install -d C:\Projects
+
+will result in a new directory `C:\Projects\elasticsearch-5.2.1` from which you'll be able to run Elasticsearch.
+
+#### Running Elasticsearch
+
+To start Elasticsearch from a command line, run
+
+    path/to/elasticsearch-5.2.1/bin/elasticsearch
+
+This will take over the terminal output, so you may want to open a new terminal to run it. Or on Linux and macOS you can add `-d` to the command to run Elasticsearch in the background.
+
+On Windows (desktop), it may just be easiest to double-click the `elasticsearch.bat` file found in `elasticsearch-5.2.1\bin`. To properly set up Elasticsearch as a background service on Windows, [check out this documentation](https://www.elastic.co/guide/en/elasticsearch/reference/5.2/windows.html).
+
+---
+
+To check and make sure Elasticsearch is running correctly, use
+
+    curl localhost:9200
+
+(on any operating system). You should get a JSON response that includes "You Know, For Search..."
+
+For more information about running the service (and all things Elasticsearch), visit the official [ElasticSearch documentation](https://www.elastic.co/guide/en/elasticsearch/guide/current/running-elasticsearch.html).
+
+> **Note** By default, ElasticSearch 5.2.1 uses 2gb of memory (RAM). For basic development purposes, we have found it to run well enough on 1gb. Use `ES_JAVA_OPTS="-Xms1g -Xmx1g" ./bin/elasticsearch -d` to set the memory allotment on startup ([read more](https://www.elastic.co/guide/en/elasticsearch/guide/current/heap-sizing.html)). You can use the same command to give **more** memory to ElasticSearch in a production setting.
+
+### Using An Independent Elasticsearch Installation
+
+You may want to use an existing installation of Elasticsearch, or integrate with something like [Amazon Elasticsearch Service](https://aws.amazon.com/elasticsearch-service/), or perhaps create a new instance using the normal [Elasticsearch installation process](https://www.elastic.co/guide/en/elasticsearch/reference/current/install-elasticsearch.html). In any case, you will need to locate the config file `elasticsearch.yml` and add the following two lines to the end of it:
+
+    script.inline: true
+    script.indexed: true
+
+Note that Elasticsearch defaults to running on port 9200, and Arches will find it there without any trouble. If you need to run ES on a different port, add the following to your Arches `settings.py` or `settings_local.py` file:
+
+    ELASTICSEARCH_HTTP_PORT = XXXX # new port number
+    ELASTICSEARCH_HOSTS = [{'host': 'localhost', 'port': ELASTICSEARCH_HTTP_PORT}]
+
+If you have Elasticsearch running on a different host, update the `'host'` directive accordingly and make sure the external host will allow connections to your IP through whatever port is in use. 
