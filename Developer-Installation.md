@@ -33,9 +33,9 @@ For the installation process you will need the following installed on your syste
   * **pip**: If you are using Python < 2.7.9, you will need to get pip from here: https://pip.pypa.io/en/latest/installing.html. In Python 2.7.9 and later, pip is included by default. For good measure, you may as well upgrade pip right away with this command `python -m pip install --upgrade pip`.
 * **git**: A few options include [GitHub's Desktop Client](https://desktop.github.com) or [Atlassian's SourceTree](https://www.sourcetreeapp.com).
 * **Bower**: Requires NodeJS/npm. Installation instructions here: https://bower.io/#install-bower 
-* **Mapnik**: Version 2.2. Installation instructions here: http://mapnik.org/pages/downloads.html. _If you are on 64-bit Windows you will not be able to install Mapnik; the Python bindings are not compatible. Please read [this note](https://github.com/archesproject/arches/wiki/Installing-Dependencies-on-Windows#mapnik) about how this limitation affects Arches._
+* **Mapnik**: Version 2.2 - Installation instructions here: http://mapnik.org/pages/downloads.html. _If you are on 64-bit Windows you will not be able to install Mapnik; the Python bindings are not compatible. Please read [this note](https://github.com/archesproject/arches/wiki/Installing-Dependencies-on-Windows#mapnik) about how this limitation affects Arches._
 * **JDK**: Use the installers found here: http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html. On Windows, be sure to set the JAVA_HOME system environment variable.
-* **Elasticsearch**: Please read [[Installing Elasticsearch]] regarding Arches and Elasticsearch.
+* **Elasticsearch 5.2.1**: Technically speaking, Elasticsearch is a dependency. However, Arches comes with an easy way to install it, which is described in [[Installing Elasticsearch]]. We recommend waiting until step 7 to deal with Elasticsearch.
 
 [[Installing Dependencies on Windows]]
 
@@ -101,18 +101,32 @@ When you've activated this virtual environment, your command prompt (on any oper
 
 To deactivate the virtual environment (which you shouldn't do now) type `deactivate` from any directory. You will see the `(ENV)` prefix disappear, and you'll revert to using the global Python installation.
         
-#### 5. Create `settings_local.py`
+##### 5. (OPTIONAL) Create `settings_local.py`
 
-Creating a `settings_local.py` file will be your preferred way to alter your app's settings in an environment-specific way. Consider this necessary if you ever plan to move the app to production.
+_If you are not using Windows, you can skip this step and move to #6. However, we recommend getting used to using a `settings_local.py` file, as it is a necessary step when moving your app into production._
 
-Download [this gist](https://gist.github.com/mradamcox/13eb4f5b4455e59340c8cefe48625505) into `~/Projects/arches/arches/`, next to the existing `settings.py` file. To do so from the command line, enter the appropriate directory and use `curl`.
+Creating a `settings_local.py` file is the best way alter your app's settings in an environment-specific way. For example, if you have installed the app on two different servers, the postgres credentials will need to be defined differently on each one. It is especially useful if you are developing in a Windows environment, because certain variables are only necessary on Windows.
+
+To get started, download [this gist](https://gist.github.com/mradamcox/13eb4f5b4455e59340c8cefe48625505) into `~/Projects/arches/arches/`, next to the existing `settings.py` file. To do so from the command line, enter the appropriate directory and use `curl`.
 
 ```Shell
 (ENV)~/Projects$ cd arches/arches
 (ENV)~/Projects/arches/arches$ curl https://gist.githubusercontent.com/mradamcox/13eb4f5b4455e59340c8cefe48625505/raw -o settings_local.py
 ```
 
-The resulting directory structure should look like
+Note that any variables in `settings.py` can be overridden in `settings_local.py`. It's most useful to do this to store passwords and environment-specific settings. The two described below will need to be set on any Windows installation.
+
+`GDAL_LIBRARY_PATH = 'C:/OSGeo4W64/bin/gdal201.dll'`
+
+This setting must point to the GDAL .dll that comes with the OSGeo4w installation. An example path is included in the gist linked above.
+
+`TILE_CACHE_CONFIG`
+
+Refer to the example in the gist linked above. Uncomment and adjust the path as necessary. It must begin with `file:///`.
+
+---
+
+At this point, your directory structure should look like
 
 > Projects/<br>
 > &#9492;&#9472;&nbsp;arches/<br>
@@ -120,18 +134,6 @@ The resulting directory structure should look like
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&nbsp;settings.py _#existing file_<br>
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&nbsp;settings_local.py _#newly downloaded_<br>
 > &#9492;&#9472;&nbsp;ENV/<br>
-
-##### Update Contents of `settings_local.py`
-
-Note that any variables in `settings.py` can be overridden in `settings_local.py`. Below are some of the most commonly needed.
-
-`MODE` Use 'PROD' or 'DEV' for production and development, respectively. For this installation, leave 'DEV'.
-
-`MAPBOX_API_KEY` Arches uses MapBox, so you will need an API key to enable the mapping capabilities. Acquiring a key is very easy, just create a free account at [MapBox](https://www.mapbox.com). On your [studio home page](https://www.mapbox.com/studio/), you'll see a default Access Token (it begins with `pk.`). Paste this key to `settings_local.py`. You don't need to do this now, just sometime before you start using the Arches interface.
-
-`GDAL_LIBRARY_PATH` This setting is only needed in a Windows environment. It must point to the GDAL .dll that comes with the OSGeo4w installation. An example path is included in the gist linked above.
-
-`TILE_CACHE_CONFIG` This setting must be updated in a Windows environment. Uncomment and adjust the path as necessary. It must begin with `file:///`.
 
 #### 6. Install Arches
 
@@ -149,13 +151,33 @@ and then use the following commands:
 (ENV)~/Projects/arches$ python setup.py develop
 ```
 
-That's it, you're done. Your final directory structure should looks like this
+Arches is now installed in the virtual environment, and your directory structure should look like this:
 
 > Projects/<br>
 > &#9492;&#9472;&nbsp;arches/ _#this is the Arches app directory_<br>
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472;&nbsp;settings_local.py _#you added this file_<br>
 > &#9492;&#9472;&nbsp;ENV/ _#your virtual environment lives here_<br>
+
+#### 7. Create the Database
+
+At this point, you should [install Elasticsearch and **make sure it is running**](https://github.com/archesproject/arches/wiki/Installing-and-Running-Elasticsearch).
+
+Once Elasticsearch is running, you can setup your database with the following command:
+
+```Shell
+(ENV)~/Projects/arches$ python manage.py packages -o setup_db
+```
+
+#### 8. Run Arches
+
+Now you are ready to run the Django development web server and view Arches.
     
+```Shell
+(ENV)~/Projects/arches$ python manage.py runserver
+```
+
+You will now be able to view your Arches installation by navigating to `localhost:8000` in a browser. The default login credentials are 'admin' for both username and password. To change this password and create new users, navigate to `localhost:8000/admin`.
+
 ### Troubleshooting
 
 ##### macOS
@@ -174,27 +196,11 @@ That's it, you're done. Your final directory structure should looks like this
     
         python -m pip install --upgrade pip
 
-### Getting Started
+### Loading Sample Data
 
-Before continuing, you will need to make sure that ElasticSearch is running.
-
-**Linux and macOS**
+Now that your database has been setup, you can load some of the sample concepts, resource models, branches, and map overlays that come with Arches. Again, make sure your virtual environment is activated and you have Elasticsearch running, then run the following in sequence of commands. For more info read [[Command Line Reference]].
 
 ```Shell
-~/Projects/arches$ path/to/elasticsearch-5.2.1/bin/elasticsearch
-```
-_Add `-d` to run this process in the background_
-
-**Windows**
-
-If you are on a desktop, the easiest way to run ElasticSearch is to double-click `elasticsearch.bat` which can be found in `..\elasticsearch-5.2.1\bin`. Without a desktop interface, just run the same file from a new command prompt.
-
-_To run this process in the background on Windows, try out [these steps](https://www.elastic.co/guide/en/elasticsearch/reference/2.3/setup-service-win.html)._
-
-Now you can setup your database, and load some sample concepts, resource models, branches, and map overlays that come included with Arches. With your virtual environment activated, run the following in sequence of commands. For more info read [[Command Line Reference]].
-
-```Shell
-python manage.py packages -o setup_db
 python manage.py packages -o import_reference_data -s arches/db/schemes/arches_concept_scheme.rdf -ow overwrite -st keep
 python manage.py packages -o import_reference_data -s arches/db/schemes/arches_concept_collections.rdf -ow overwrite -st keep
 python manage.py packages -o import_graphs
@@ -205,22 +211,11 @@ python manage.py packages -o add_tileserver_layer -m arches/tileserver/hillshade
 
 These commands will
 
-+ drop and recreate the database
 + import pre-made concept schemes
 + import pre-made dropdown menus
 + import pre-made resource models and graphs (described [here](https://arches4.readthedocs.io/en/latest/arches-hip-contents/))
-+ add a sample map overlay of a hillshade in the San Francisco, CA area
++ add a sample map overlay of a hillshade near San Francisco, CA, USA
 + add a sample basemap made from a simple world shapefile
-
-### Running Arches
-
-Then activate your virtual environment and run the Django server
-    
-```Shell
-(ENV)~/Projects/arches$ python manage.py runserver
-```
-
-You will now be able to view your arches app by navigating to `localhost:8000` in a browser.
     
 ## System Architecture
 
