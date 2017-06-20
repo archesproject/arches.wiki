@@ -4,7 +4,7 @@ Arches Project
 ===============
 - [[Home]]
 - [[Developer Installation]]
-- [[Installing Elasticsearch]]
+- [[Installing and Running Elasticsearch]]
 - [[Managing System Settings]]
 - [[Creating an Arches Project]]
 - [[Command Line Reference]]
