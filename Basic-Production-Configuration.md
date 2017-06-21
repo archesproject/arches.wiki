@@ -48,12 +48,18 @@ We have the most experience using Apache, which is very easy to install and conf
 
     Use `ctrl+x` to save the file.
 
-3. We must also give Apache permission to write into the tileserver directory, as well as the `arches.log` file. We'll do that by setting the apache user (on Ubuntu, `www-data`, on CentOS, `httpd`) as the "group" owner in both cases.
+3. Now we must give the Apache write-permission in a few locations. Do that by first changing the permissions of the necessary files and directories, and second by setting the Apache user as the group. Note that the Apache user on Ubuntu is `www-data` (used in the example below), and on CentOS it is `httpd`.
 
     ```
-    $ sudo chgrp www-data /home/ubuntu/Projects/arches/arches/tileserver -R
+    $ sudo chmod 664 /home/ubuntu/Projects/arches/arches/arches.log
     $ sudo chgrp www-data /home/ubuntu/Projects/arches/arches/arches.log
+    $ sudo chmod 775 /home/ubuntu/Projects/arches/arches
+    $ sudo chgrp www-data /home/ubuntu/Projects/arches/arches
     ```
+
+    These commands should give Apache sufficient permissions to create and modify the arches/uploadedfiles directory (where user uploads are stored by default) and the arches/tileserver directory where Tilestache caches tiles that it renders.
+
+    _Please post to the [Arches forum](https://groups.google.com/forum) if you find that more permissions need to be modified, or these directions can be simplified further._
 
 4. Finally, restart Apache.
 
@@ -67,7 +73,7 @@ We have the most experience using Apache, which is very easy to install and conf
     $ sudo /sbin/service httpd restart
     ```
 
-You should now be able to view your app from any web browser by nagivating directly to your IP address (you don't need to run the Django dev server now).
+You should now be able to view your app from any web browser by navigating directly to your IP address (you don't need to run the Django dev server now).
 
 Note that with Apache serving your app, any changes to a .py file will not be reflected in the app until you restart Apache (use the command shown above). If you want to avoid this manual restart/reload step, [this](http://blog.dscpl.com.au/2008/12/using-modwsgi-when-developing-django.html) and [this](https://modwsgi.readthedocs.io/en/develop/user-guides/reloading-source-code.html) will get you started.
 
