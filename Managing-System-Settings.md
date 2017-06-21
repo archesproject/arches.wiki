@@ -7,8 +7,8 @@ Here's how you can retain these settings, using the Mapbox API key as an example
 2. In a terminal, activate your virtual environment and enter your app directory.
 3. Use this command to export the system settings resource from your database:
      
-        python manage.py packages -o export_business_data -d arches/db/system_settings -f json -g ff623370-fa12-11e6-b98b-6c4008b05c4c
+        python manage.py packages -o export_system_settings -d arches/db/system_settings
 
-4. Find the new .json file output in `arches/arches/db/system_settings`, rename it "Arches_System_Settings_Local.json", and delete the .relations file
-
-To test, run `python manage.py setup_db`, navigate to your System Settings page and confirm that your Mapbox API key is there.
+4. Find the new .json file output in `arches/arches/db/system_settings` and rename it "Arches_System_Settings_Local.json"
+ 
+That's all. To test, you can run `python manage.py setup_db` (remember this will drop and recreate your database!), and then navigate to your System Settings page and confirm that your Mapbox API key is there.
