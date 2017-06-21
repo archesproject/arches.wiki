@@ -52,6 +52,7 @@ imports business data
     - Note that in a Windows command prompt, `'` should be replaced with `"`
 
 + `export_system_settings -d 'path_to_destination_directory'`
+    - Exports Arches system settings
 
 + `create_mapping_file -d 'path_to_destination_directory' -g 'comma separated graph uuids'` 
     + export a mapping file for the indicated graph (this mimics the 'Create Mapping File' command from the Arches Designer UI).
