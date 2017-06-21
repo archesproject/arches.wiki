@@ -25,39 +25,37 @@ Read [[Developer Installation]] for the full development installation procedure.
 
 ### Import/Export Commands
 
-+ All file path parameters (`-s`, `-c`, `-d`) should be absolute paths.
+_All file path parameters (`-s`, `-c`, `-d`) should be absolute paths._
 
-**Precede all of the following with `python manage.py packages -o`**
-
-+ `import_graphs [-s path_to_json_directory_or_file]`
++ `python manage.py packages -o import_graphs [-s path_to_json_directory_or_file]`
     - imports Resource Models or Branches in archesjson format. Without `-s`, the command will look to `settings.RESOURCE_GRAPH_LOCATIONS` for directory paths.
 
-+ `import_reference_data -s 'path_to_rdf_file' -ow 'overwrite' or 'ignore' -st 'stage' or 'keep'`
++ `python manage.py packages -o import_reference_data -s 'path_to_rdf_file' -ow 'overwrite' or 'ignore' -st 'stage' or 'keep'`
     - imports reference data in skos/rdf format
 
-+ `import_business_data -s 'path_to_source_file' -c 'optional_path_to_mapping_file' -ow 'overwrite' or 'append'`
++ `python manage.py packages -o import_business_data -s 'path_to_source_file' -c 'optional_path_to_mapping_file' -ow 'overwrite' or 'append'`
 imports business data
     - If no mapping file is indicated, the command will look for a mapping file named the same as the business data file and in the same directory with extension `.mapping` instead of '.csv' or '.json'. If no mapping file is indicated or found, an error will be thrown and import will stop.
     - The `-ow` option determines how resources with duplicate ResourceIDs will be handled.
     - see this ticket for csv file guidelines https://github.com/archesproject/arches/issues/1460
 
-+ `import_business_data_relations -s 'path_to_relations_file'`
++ python manage.py packages -o `import_business_data_relations -s 'path_to_relations_file'`
     - Imports resource to resource relations.
 
-+ `export_business_data -d 'path_to_destination_directory' -f 'csv' or 'json' -c 'path_to_mapping_file' -g 'graph_uuids' (-single_file)`
++ `python manage.py packages -o export_business_data -d 'path_to_destination_directory' -f 'csv' or 'json' -c 'path_to_mapping_file' -g 'graph_uuids' (-single_file)`
     - single_file parameter is optional and only applies to csv. Use this parameter if you'd like to export your grouped data to the same csv file as the rest of your data.
     - exports business data to csv or json
     - for csv export a mapping file is required. The exporter will export all resources of the type indicated in the resource_model_id property of the mapping file. The -g parameter will be ignored.
     - for json export no mapping file is required, instead a resource model uuid should be passed into the -g command. The -c parameter will be ignored.
     - Note that in a Windows command prompt, `'` should be replaced with `"`
 
-+ `export_system_settings -d 'path_to_destination_directory'`
++ `python manage.py packages -o export_system_settings -d 'path_to_destination_directory'`
     - Exports Arches system settings
 
-+ `create_mapping_file -d 'path_to_destination_directory' -g 'comma separated graph uuids'` 
++ `python manage.py packages -o create_mapping_file -d 'path_to_destination_directory' -g 'comma separated graph uuids'` 
     + export a mapping file for the indicated graph (this mimics the 'Create Mapping File' command from the Arches Designer UI).
 
-+ `import_mapping_file -s 'path_to_mapping_file'`
++ `python manage.py packages -o import_mapping_file -s 'path_to_mapping_file'`
     + imports a mapping file for a particular resource model. This will be used as the export mapping file for a resource by default (e.g. for search export).
 
 ##### Export Examples
