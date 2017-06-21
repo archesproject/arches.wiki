@@ -27,7 +27,7 @@ Read [[Developer Installation]] for the full development installation procedure.
 
 + All file path parameters (`-s`, `-c`, `-d`) should be absolute paths.
 
-Precede all of the following with `python manage.py packages -o`
+**Precede all of the following with `python manage.py packages -o`**
 
 + `import_graphs [-s path_to_json_directory_or_file]`
     - imports Resource Models or Branches in archesjson format. Without `-s`, the command will look to `settings.RESOURCE_GRAPH_LOCATIONS` for directory paths.
