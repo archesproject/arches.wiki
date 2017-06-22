@@ -9,6 +9,6 @@ Here's how you can retain these settings, using the Mapbox API key as an example
      
         python manage.py packages -o save_system_settings [-d arches/db/system_settings]
 
-4. An Arches_System_Settings_Local.json file will be placed at the directory indicated. If no directory is indicated the file will be placed at settings.SYSTEM_SETTINGS_LOCAL_PATH.
+4. An Arches_System_Settings_Local.json file will be saved to the directory indicated. If no directory is indicated the file will be saved to settings.SYSTEM_SETTINGS_LOCAL_PATH.
  
 That's all. To test, you can run `python manage.py setup_db` (remember this will drop and recreate your database!), and then navigate to your System Settings page and confirm that your Mapbox API key is there.
