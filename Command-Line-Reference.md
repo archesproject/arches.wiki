@@ -49,7 +49,8 @@ imports business data
     - for json export no mapping file is required, instead a resource model uuid should be passed into the -g command. The -c parameter will be ignored.
     - Note that in a Windows command prompt, `'` should be replaced with `"`
 
-+ `python manage.py packages -o export_system_settings -d 'path_to_destination_directory'`
++ `python manage.py packages -o save_system_settings -d 'path_to_destination_directory'`
+    - d parameter is optional, by default system_settings_local files will be saved to settings.SYSTEM_SETTTINGS_LOCAL_PATH
     - Exports Arches system settings
 
 + `python manage.py packages -o create_mapping_file -d 'path_to_destination_directory' -g 'comma separated graph uuids'` 
