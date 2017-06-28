@@ -1,4 +1,4 @@
-_To install the most recent stable release of Arches v4, see our [User Documentation](https://arches4.readthedocs.io/en/latest/installation/#installing-arches)._
+_To install the most recent **stable release** of Arches v4, see our [User Documentation](https://arches4.readthedocs.io/en/latest/installation/#installing-arches)._
 
 + [System Requirements](#system-requirements)
 + [Dependencies](#dependencies)
@@ -18,7 +18,7 @@ To begin development or make a test installation of Arches, you will need the fo
     + In production, the amount of disk space you need will depend on the number of resources in your database, specifically uploaded images or media files.
 
 + 4gb memory (RAM)
-    + This recommendation is calculated by the fact that ElasticSearch requires 2gb to run, and as per ElasticSearch documentation no more than half of your system’s memory should be dedicated to ElasticSearch. Please read [[Installing ElasticSearch]] to learn more.
+    + This recommendation is calculated by the fact that ElasticSearch requires 2gb to run, and as per ElasticSearch documentation no more than half of your system’s memory should be dedicated to ElasticSearch. Please read [[Installing and Running ElasticSearch]] to learn more.
 ---
 
 Please note that Arches v4 beta release is only fully supported in Chrome.
@@ -35,7 +35,7 @@ For the installation process you will need the following installed on your syste
 * **Bower**: Requires NodeJS/npm. Installation instructions here: https://bower.io/#install-bower 
 * **Mapnik**: Version 2.2 - Installation instructions here: http://mapnik.org/pages/downloads.html. _If you are on 64-bit Windows you will not be able to install Mapnik; the Python bindings are not compatible. Please read [this note](https://github.com/archesproject/arches/wiki/Installing-Dependencies-on-Windows#mapnik) about how this limitation affects Arches._
 * **JDK**: Use the installers found here: http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html. On Windows, be sure to set the JAVA_HOME system environment variable.
-* **Elasticsearch 5.2.1**: Technically speaking, Elasticsearch is a dependency. However, Arches comes with an easy way to install it, which is described in [[Installing Elasticsearch]]. We recommend waiting until step 7 to deal with Elasticsearch.
+* **Elasticsearch 5.2.1**: Technically speaking, Elasticsearch is a dependency. However, Arches comes with an easy way to install it, which is described in [[Installing and Running Elasticsearch]]. We recommend waiting until step 7 to deal with Elasticsearch.
 
 [[Installing Dependencies on Windows]]
 
