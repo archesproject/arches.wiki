@@ -27,4 +27,4 @@ On Windows, the Shapely python library **doesn't install correctly by default**.
 
     pip install path/to/Shapely....whl
 #### Elasticsearch
-Take care of this after you have Arches fully installed. Use the command recommended in [[Installing Elasticsearch]].
+Take care of this after you have Arches fully installed. Use the command recommended in [[Installing and Running Elasticsearch]].
