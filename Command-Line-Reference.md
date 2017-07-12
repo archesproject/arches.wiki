@@ -39,7 +39,7 @@ imports business data
     - The `-ow` option determines how resources with duplicate ResourceIDs will be handled.
     - see this ticket for csv file guidelines https://github.com/archesproject/arches/issues/1460
 
-+ `python manage.py packages -o `import_business_data_relations -s 'path_to_relations_file'`
++ `python manage.py packages -o import_business_data_relations -s 'path_to_relations_file'`
     - Imports resource to resource relations.
 
 + `python manage.py packages -o export_business_data -d 'path_to_destination_directory' -f 'csv' or 'json' -c 'path_to_mapping_file' -g 'graph_uuids' (-single_file)`
