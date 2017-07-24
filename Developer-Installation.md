@@ -49,7 +49,7 @@ For the installation process you will need the following installed on your syste
 
 After installing the dependencies, you're ready to begin. If you hit errors during the process, checkout the [Troubleshooting](#troubleshooting) section below. In the following example, we'll be creating a development Arches installation in a new folder called `Projects`. Create this directory and enter it before beginning.
     
-#### 1. Clone the official Arches repo into `Projects`
+#### 1. Clone the official Arches repo into `Projects`, or, if you plan to contribute code, clone your own fork of this repo.
 
 ```Shell
 ~$ cd Projects
