@@ -12,9 +12,7 @@ In many ways, the Arches Data Model has been completely re-imagined in v4. This 
 
 These categories are described in the following sections, and code snippets are included for the most important logical models in each category. (To view the code snippets, select Python as the language at the top of this page.) For a complete picture, click the image below to enlarge the full visual data model.
 
-[![full data model](images/data-model.png)](http://archesproject.github.io/docs/img/data-model.png)
-
-**old data model pic, needs to be updated -AC 11/28/16**
+[![full data model](https://raw.githubusercontent.com/archesproject/arches/master/docs/images/full-data-model-080717.png)](https://raw.githubusercontent.com/archesproject/arches/master/docs/images/full-data-model-080717.png)
 
 ## Resource Model Overview
 
