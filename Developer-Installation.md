@@ -4,7 +4,7 @@ _To install the most recent **stable release** of Arches v4, see our [User Docum
 + [Dependencies](#dependencies)
 + [Installing](#installation)
 + [Troubleshooting](#troubleshooting)
-+ [Getting Started](#getting-started)
++ [Loading Sample Data](#loading-sample-data)
 + [v3 System Architecture](#system-architecture) (this may go away or be relocated... 3-19-17 -AC)
 
 ### System Requirements
