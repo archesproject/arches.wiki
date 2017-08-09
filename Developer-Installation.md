@@ -28,7 +28,7 @@ Please note that Arches v4 beta release is only fully supported in Chrome.
 For the installation process you will need the following installed on your system:
 
 * **PostgreSQL 9.6 with PostGIS 2.3**: The easiest way to install this on OS X is [Postgres.app](http://postgresapp.com). For Windows, use the [EnterpriseDB installers](https://www.postgresql.org/download/windows/), and use Stack Builder (included) to get PostGIS.
-* **GDAL** and **GEOS**: GDAL Version > 1.11.5. On Windows, use the OSgeo4W installer, and choose to install the GDAL package.
+* **GDAL** and **GEOS**: GDAL Version > 1.11.5. On Windows, use the OSgeo4W installer, and choose to install the GDAL package. GEOS version 3.6.1 (3.6.2 has caused trouble on macOS).
 * **Python 2.7.x**: Installation instructions here: https://www.python.org/downloads/. We recommend 2.7.12, and on Windows you must choose 32-bit or 64-bit Python depending on your operating system architecture.
   * **pip**: If you are using Python < 2.7.9, you will need to get pip from here: https://pip.pypa.io/en/latest/installing.html. In Python 2.7.9 and later, pip is included by default. For good measure, you may as well upgrade pip right away with this command `python -m pip install --upgrade pip`.
 * **git**: A few options include [GitHub's Desktop Client](https://desktop.github.com) or [Atlassian's SourceTree](https://www.sourcetreeapp.com).
