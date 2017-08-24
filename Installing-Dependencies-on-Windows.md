@@ -2,6 +2,7 @@ While installing dependencies, be aware that you must install 32-bit or 64-bit v
 
 #### PostgreSQL 9.6 with PostGIS 2.3
 Use the [EnterpriseDB installers](https://www.postgresql.org/download/windows/), and use Stack Builder (included) to get PostGIS.
+After installation, add the following to your system's PATH environment variable: C:\Program Files\PostgreSQL\9.6\bin
 #### GDAL and GEOS
 Use the OSgeo4W installer found [here](https://trac.osgeo.org/osgeo4w/) and choose to install the GDAL package (you don't need to install QGIS or GRASS).
 After installation, add the following to your system's PATH environment variable: C:\OSGeo4W64\bin
@@ -14,7 +15,7 @@ _If you are on 64-bit Windows you will not be able to install Mapnik; the Python
 Arches is fully functional without Mapnik, but some of the extra map overlay capabilities are lost. Specifically, if you are adding a Tilestache layer as a map overlay, you will not be able to use any of the Mapnik-based providers as described in this section of the [Tilestache documentation](http://tilestache.org/doc/#providers).
 #### JDK
 Use the installers found here: http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html.
-Be sure to set the JAVA_HOME system environment variable, it should look something like `C:\Program Files\Java\jdk1.8.0_65`
+Once installed, find Java on your operating system. It will be somewhere like `C:\Program Files\Java\jdk*.*.*_**`. Now take that full path, and add it to the JAVA_HOME system environment variable.
 #### Python 2.7.x
 We recommend using 2.7.13, found here: https://www.python.org/downloads/ You must choose 32-bit or 64-bit Python depending on your operating system architecture.
 #### pip
