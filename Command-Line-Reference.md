@@ -21,7 +21,7 @@ Read [[Developer Installation]] for the full development installation procedure.
     - delete and recreate the database, likewise this command will _remove all existing data_.
 
 + `python manage.py es install [-d path_to_destination_directory]`
-    - installs ElasticSearch into the indicated location. If no destination is provided, ElasticSearch is placed in the app root directory. Read [[Installing Elasticsearch]] for more.
+    - installs ElasticSearch into the indicated location. If no destination is provided, ElasticSearch is placed in the app root directory. Read [[Installing and Running Elasticsearch]] for more.
 
 ### Import/Export Commands
 
