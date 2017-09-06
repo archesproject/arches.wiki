@@ -37,7 +37,7 @@ _All file path parameters (`-s`, `-c`, `-d`) should be absolute paths._
 imports business data
     - If no mapping file is indicated, the command will look for a mapping file named the same as the business data file and in the same directory with extension `.mapping` instead of '.csv' or '.json'. If no mapping file is indicated or found, an error will be thrown and import will stop.
     - The `-ow` option determines how resources with duplicate ResourceIDs will be handled.
-    - see this ticket for csv file guidelines https://github.com/archesproject/arches/issues/1460
+    - see our [readthedocs documentation](https://arches4.readthedocs.io/en/latest/import-export/#uploading-a-csv-to-arches) for CSV formatting requirements
 
 + `python manage.py packages -o import_business_data_relations -s 'path_to_relations_file'`
     - Imports resource to resource relations.
