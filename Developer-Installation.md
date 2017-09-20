@@ -147,8 +147,7 @@ and then use the following commands:
 
 ```Shell
 (ENV)~/Projects/arches$ bower install
-(ENV)~/Projects/arches$ python setup.py install
-(ENV)~/Projects/arches$ python setup.py develop
+(ENV)~/Projects$ pip install -e arches --no-binary :all:
 ```
 
 Arches is now installed in the virtual environment, and your directory structure should look like this:
