@@ -38,6 +38,9 @@ imports business data
     - If no mapping file is indicated, the command will look for a mapping file named the same as the business data file and in the same directory with extension `.mapping` instead of '.csv' or '.json'. If no mapping file is indicated or found, an error will be thrown and import will stop.
     - The `-ow` option determines how resources with duplicate ResourceIDs will be handled. This option only applies to csv import. json import overwrites data.
     - see our [readthedocs documentation](https://arches4.readthedocs.io/en/latest/import-export/#uploading-a-csv-to-arches) for CSV formatting requirements
+    - If importing a shapefile your geometry node must have a `file_field_name` value of 'geom'
+    - Shapefile needs to be in wgs84
+    - Shapefile can be zipped or unzipped
 
 + `python manage.py packages -o import_business_data_relations -s 'path_to_relations_file'`
     - Imports resource to resource relations.
