@@ -45,16 +45,22 @@ imports business data
 + `python manage.py packages -o import_business_data_relations -s 'path_to_relations_file'`
     - Imports resource to resource relations.
 
-+ `python manage.py packages -o export_business_data -d 'path_to_destination_directory' -f 'csv' or 'json' -c 'path_to_mapping_file' -g 'graph_uuids' (-single_file)`
-    - single_file parameter is optional and only applies to csv. Use this parameter if you'd like to export your grouped data to the same csv file as the rest of your data.
-    - exports business data to csv or json
++ `python manage.py packages -o export_business_data -d 'path_to_destination_directory' -f 'csv' or 'json' -c 'path_to_mapping_file' -g 'resource_model_uuid' -single_file`
+    - exports business data to csv or json depending on the -f parameter specified
+    - Parameter Explanation
+        Always required
+        * d - the path to the destination directory you would like your export files to be saved to.
+        * f - the file format you would like your export to be in, currently the only to valid parameters are 'csv' and 'json'
+        Conditionally required
+        * g - (Required for json export) the resource model ID whose instances you would like to export
+        * c - (Required for csv export) the path to the mapping file you would like to use for your csv export.
+        Optional
+        * single_file - (Only applicable to csv export) Use this parameter if you'd like to export your grouped data to the same csv file as the rest of your data.
+
+
     - for csv export a mapping file is required. The exporter will export all resources of the type indicated in the resource_model_id property of the mapping file. The -g parameter will be ignored.
     - for json export no mapping file is required, instead a resource model uuid should be passed into the -g command. The -c parameter will be ignored.
     - Note that in a Windows command prompt, `'` should be replaced with `"`
-
-+ `python manage.py packages -o export_business_data -d 'path_to_destination_directory' -f 'csv' or 'json' -c 'path_to_mapping_file' -g 'graph_uuids' (-single_file)`
-    - single_file parameter is optional and only applies to csv. Use this parameter if you'd like to export your grouped data to the same csv file as the rest of your data.
-    - exports business data to csv or json
 
 + `python manage.py packages -o remove_resources`
     - removes all resources from your database, but leaves the all resources models, branches, thesauri, and collections intact.
