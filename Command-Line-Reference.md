@@ -81,6 +81,16 @@ _export business data to json_
 + `python manage.py packages -o export_business_data -f 'json' -g 'resource_model_id'`
     + Exports all business data of the passed in resource_model_id to json.
 
+
+_export business data to shapefile_
+
++ `python manage.py export -t 'name_of_db_view' -d 'output_directory'`
+
+    ```
+    -t : A resource instance database view
+    -d : The destination directory for point, line, and polygon shapefiles, created when the command is run.
+   ```
+
 ### Function/DataType/Widget Commands
 
 #### Functions
