@@ -32,6 +32,8 @@ For more information about running the service (and all things Elasticsearch), v
 
 > **Note** By default, ElasticSearch 5.2.1 uses 2gb of memory (RAM). For basic development purposes, we have found it to run well enough on 1gb. Use `ES_JAVA_OPTS="-Xms1g -Xmx1g" ./bin/elasticsearch -d` to set the memory allotment on startup ([read more](https://www.elastic.co/guide/en/elasticsearch/guide/current/heap-sizing.html)). You can use the same command to give **more** memory to ElasticSearch in a production setting.
 
+> **Note** If you are watching the console output after you start up ElasticSearch, you may notice `Cluster health status changed from [RED] to [YELLOW]`. "Yellow" status is an indicator that you only have one node running in the cluster, and ElasticSearch will not be able to make replicas. Further resources: [background](http://chrissimpson.co.uk/elasticsearch-yellow-cluster-status-explained.html), [specifically about ES on AWS](http://chrissimpson.co.uk/using-elasticsearch-on-amazon-ec2.html), and a [stack overflow question](https://stackoverflow.com/questions/35717790/how-to-add-a-new-node-to-my-elasticsearch-cluster) with straightforward instructions for adding a node.
+
 ### Using An Independent Elasticsearch Installation
 
 You may want to use an existing installation of Elasticsearch, or integrate with something like [Amazon Elasticsearch Service](https://aws.amazon.com/elasticsearch-service/), or perhaps create a new instance using the normal [Elasticsearch installation process](https://www.elastic.co/guide/en/elasticsearch/reference/current/install-elasticsearch.html). In any case, you will need to locate the config file `elasticsearch.yml` and add the following two lines to the end of it:
