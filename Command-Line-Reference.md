@@ -45,7 +45,7 @@ imports business data
 + `python manage.py packages -o import_business_data_relations -s 'path_to_relations_file'`
     - Imports resource to resource relations.
 
-+`python manage.py packages -o export_graphs -d 'path_to_destination_directory' -g graphid, 'branches', 'resource_models', 'all'`
++ `python manage.py packages -o export_graphs -d 'path_to_destination_directory' -g graphid, 'branches', 'resource_models', 'all'`
     - Exports resource models and/or branches
 
 + `python manage.py packages -o export_business_data -d 'path_to_destination_directory' -f 'csv' or 'json' -c 'path_to_mapping_file' -g 'resource_model_uuid' -single_file`
