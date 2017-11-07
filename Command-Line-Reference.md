@@ -43,7 +43,7 @@ _All file path parameters (`-s`, `-c`, `-d`) should be absolute paths._
         * Conditionally required
             * c - the path to the mapping file. If no mapping file is indicated, the command will look for a mapping file named the same as the business data file and in the same directory with extension `.mapping` instead of '.csv' or '.json'. If no mapping file is indicated or found, an error will be thrown and import will stop. The mapping file tells Arches how to map the columns from your csv file to the nodes in your resource graph.
         * Optional 
-            * create_concepts - creates or appends concepts and collections to your rdm according to the option you select. `create` will create concepts and collections and associate them to the mapped nodes. `append` will append concepts to the existing collections assigned to the map nodes and create collections for nodes that do not have an assigned collection.
+            * create_concepts - creates or appends concepts and collections to your rdm according to the option you select. `create` will create concepts and collections and associate them to the mapped nodes. `append` will append concepts to the existing collections assigned to the mapped nodes and create collections for nodes that do not have an assigned collection.
     - see our [readthedocs documentation](https://arches4.readthedocs.io/en/latest/import-export/#uploading-a-csv-to-arches) for CSV formatting requirements
     - If importing a shapefile your geometry node must have a `file_field_name` value of 'geom'
     - Shapefile needs to be in wgs84
