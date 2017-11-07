@@ -34,9 +34,16 @@ _All file path parameters (`-s`, `-c`, `-d`) should be absolute paths._
     - imports reference data in skos/rdf format
 
 + `python manage.py packages -o import_business_data -s 'path_to_source_file' -c 'optional_path_to_mapping_file' -ow 'overwrite' or 'append' [--create_concepts 'create' or 'append']`
-    - If no mapping file is indicated, the command will look for a mapping file named the same as the business data file and in the same directory with extension `.mapping` instead of '.csv' or '.json'. If no mapping file is indicated or found, an error will be thrown and import will stop.
-    - The `-ow` option determines how resources with duplicate ResourceIDs will be handled. This option only applies to csv import. json import overwrites data.
-    - The `--create_concepts` option is optional and will create or add concepts and collections to your rdm according to the option you select. `create` will create concepts and collections and associate them to the mapped nodes. `append` will append concepts to the existing collections assigned to the map nodes and create collections for nodes that do not have an assigned collection.
+
+
+    - Parameter Explanation
+        * Always required
+            * s - the path to the source file you are importing
+            * ow - this option determines how resources with duplicate ResourceIDs will be handled. This option only applies to csv import. json import overwrites data. It will no modify existing data within a card or node.
+        * Conditionally required
+            c - the path to the mapping file. If no mapping file is indicated, the command will look for a mapping file named the same as the business data file and in the same directory with extension `.mapping` instead of '.csv' or '.json'. If no mapping file is indicated or found, an error will be thrown and import will stop. The mapping file tells Arches how to map the columns from your csv file to the nodes in your resource graph.
+        * Optional 
+            * create_concepts - creates or appends concepts and collections to your rdm according to the option you select. `create` will create concepts and collections and associate them to the mapped nodes. `append` will append concepts to the existing collections assigned to the map nodes and create collections for nodes that do not have an assigned collection.
     - see our [readthedocs documentation](https://arches4.readthedocs.io/en/latest/import-export/#uploading-a-csv-to-arches) for CSV formatting requirements
     - If importing a shapefile your geometry node must have a `file_field_name` value of 'geom'
     - Shapefile needs to be in wgs84
