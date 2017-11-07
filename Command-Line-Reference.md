@@ -45,9 +45,10 @@ _All file path parameters (`-s`, `-c`, `-d`) should be absolute paths._
         * Optional 
             * create_concepts - creates or appends concepts and collections to your rdm according to the option you select. `create` will create concepts and collections and associate them to the mapped nodes. `append` will append concepts to the existing collections assigned to the mapped nodes and create collections for nodes that do not have an assigned collection.
     - see our [readthedocs documentation](https://arches4.readthedocs.io/en/latest/import-export/#uploading-a-csv-to-arches) for CSV formatting requirements
-    - If importing a shapefile your geometry node must have a `file_field_name` value of 'geom'
-    - Shapefile needs to be in wgs84
-    - Shapefile can be zipped or unzipped
+    - Additional Shapefile Requirements
+        * Your geometry node mapping must have a `file_field_name` value of 'geom'
+        * Shapefile needs to be in wgs84
+        * Shapefile can be zipped or unzipped
 
 + `python manage.py packages -o import_business_data_relations -s 'path_to_relations_file'`
     - Imports resource to resource relations.
