@@ -29,7 +29,9 @@ and then use the following commands:
 (ENV)~/Projects/arches$ pip install -r arches/install/requirements.txt
 ```
 
-The important part of this command is the `-e` flag, which makes a live link between the contents of this cloned repo and your virtual environment. This allows you to switch branches in the repo and your virtual environment will be automatically using that code, without the need to rebuild. For example, you may wish to switch back to the `stable/4.0.x` branch at this point, in order to begin developing with a stable code-base.
+The important part of this command is the `-e` flag, which makes a live link between the contents of this cloned repo and your virtual environment. This allows you to switch branches in the repo and your virtual environment will be automatically use the new branch -- no need to rebuild.
+
+For example, you may wish to switch back to the `stable/4.0.x` branch at this point, in order to begin developing with a stable code-base.
 
 ```Shell
 (ENV)~/Projects/arches$ git checkout stable/4.0.x
