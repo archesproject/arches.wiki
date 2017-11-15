@@ -2,11 +2,6 @@ If you are interested in contributing to the Arches project, or would like to be
 
 In addition to the normal [dependencies](https://arches4.readthedocs.io/en/latest/requirements-and-dependencies), you will also have to [install `git`](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
 
-+ [Installing](#installation)
-+ [Troubleshooting](#troubleshooting)
-+ [Loading Sample Data](#loading-sample-data)
-+ [v3 System Architecture](#system-architecture) (this may go away or be relocated... 3-19-17 -AC)
-
 ### Installing from the Repo
 
 The following steps assume all dependencies are installed correctly, you have an activated virtual environment, and are working within a directory called `Projects` (though the latter is not crucial). Instructions for all of that begin [here](https://arches4.readthedocs.io/en/latest/requirements-and-dependencies).
