@@ -33,7 +33,7 @@ _All file path parameters (`-s`, `-c`, `-d`) should be absolute paths._
 + `python manage.py packages -o import_reference_data -s 'path_to_rdf_file' -ow 'overwrite' or 'ignore' -st 'stage' or 'keep'`
     - imports reference data in skos/rdf format
 
-+ `python manage.py packages -o import_business_data -s 'path_to_source_file' -c 'optional_path_to_mapping_file' -ow 'overwrite' or 'append' [--create_concepts 'create' or 'append']`
++ `python manage.py packages -o import_business_data -s 'path_to_source_file' -c 'optional_path_to_mapping_file' -ow 'overwrite' or 'append' [--create_concepts 'create' or 'append' -bulk/--bulk_load `
 
 
     - Parameter Explanation
@@ -43,6 +43,7 @@ _All file path parameters (`-s`, `-c`, `-d`) should be absolute paths._
         * Conditionally required
             * c - the path to the mapping file. If no mapping file is indicated, the command will look for a mapping file named the same as the business data file and in the same directory with extension `.mapping` instead of '.csv' or '.json'. If no mapping file is indicated or found, an error will be thrown and import will stop. The mapping file tells Arches how to map the columns from your csv file to the nodes in your resource graph.
         * Optional 
+            * -bulk/--bulk_load - Bulk load values into the database.  By setting this flag the system will use Django's [bulk_create](https://docs.djangoproject.com/en/dev/ref/models/querysets/#bulk-create) operation. The model's `save()` method will not be called, and the `pre_save` and `post_save` signals will not be sent. 
             * create_concepts - creates or appends concepts and collections to your rdm according to the option you select. `create` will create concepts and collections and associate them to the mapped nodes. `append` will append concepts to the existing collections assigned to the mapped nodes and create collections for nodes that do not have an assigned collection.
     - see our [readthedocs documentation](https://arches4.readthedocs.io/en/latest/import-export/#uploading-a-csv-to-arches) for CSV formatting requirements
     - Additional Shapefile Requirements
