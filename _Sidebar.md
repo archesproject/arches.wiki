@@ -10,7 +10,6 @@ Arches Project
 - [[Command Line Reference]]
 - [[Creating New Functions, DataTypes, and Widgets]]
 - Design Concepts & Decisions
-  - [[Terminology]]
   - [[Data Model]]
   - [[Import Export]]
   - [[Functions and Validations]]
