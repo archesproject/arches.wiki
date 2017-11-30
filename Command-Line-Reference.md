@@ -73,7 +73,7 @@ _All file path parameters (`-s`, `-c`, `-d`) should be absolute paths._
     - Note that in a Windows command prompt, `'` should be replaced with `"`
 
 + `python manage.py packages -o remove_resources`
-+ `python manage.py resources remove_resources` versions > 4.0.1 
++ `python manage.py resources remove_resources` (in current development version)
     - removes all resources from your database, but leaves the all resources models, branches, thesauri, and collections intact.
 
 + `python manage.py packages -o create_mapping_file -d 'path_to_destination_directory' -g 'comma separated graph uuids'` 
