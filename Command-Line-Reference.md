@@ -33,7 +33,7 @@ _All file path parameters (`-s`, `-c`, `-d`) should be absolute paths._
 + `python manage.py packages -o import_reference_data -s 'path_to_rdf_file' -ow 'overwrite' or 'ignore' -st 'stage' or 'keep'`
     - imports reference data in skos/rdf format
 
-+ `python manage.py packages -o import_business_data -s 'path_to_source_file' -c 'optional_path_to_mapping_file' -ow 'overwrite' or 'append' [--create_concepts 'create' or 'append' -bulk/--bulk_load `
++ `python manage.py packages -o import_business_data -s 'path_to_source_file' -c 'optional_path_to_mapping_file' -ow 'overwrite' or 'append' [--create_concepts 'create' or 'append'] -bulk/--bulk_load `
 
 
     - Parameter Explanation
