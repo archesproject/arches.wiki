@@ -34,6 +34,8 @@ For more information about running the service (and all things Elasticsearch), v
 
 > **Note** If you are watching the console output after you start up ElasticSearch, you may notice `Cluster health status changed from [RED] to [YELLOW]`. "Yellow" status is an indicator that you only have one node running in the cluster, and ElasticSearch will not be able to make replicas. Further resources: [background](http://chrissimpson.co.uk/elasticsearch-yellow-cluster-status-explained.html), [specifically about ES on AWS](http://chrissimpson.co.uk/using-elasticsearch-on-amazon-ec2.html), and a [stack overflow question](https://stackoverflow.com/questions/35717790/how-to-add-a-new-node-to-my-elasticsearch-cluster) with straightforward instructions for adding a node.
 
+> **Note** Some users have reported getting this error right after starting ElasticSearch: `org.elasticsearch.bootstrap.StartupException: java.lang.IllegalStateException: No match found`. Upgrading to 5.2.2 seems to fix this problem, as described in [this ES issue](https://github.com/elastic/elasticsearch/issues/23218).
+
 ### Using An Independent Elasticsearch Installation
 
 You may want to use an existing installation of Elasticsearch, or integrate with something like [Amazon Elasticsearch Service](https://aws.amazon.com/elasticsearch-service/), or perhaps create a new instance using the normal [Elasticsearch installation process](https://www.elastic.co/guide/en/elasticsearch/reference/current/install-elasticsearch.html). In any case, you will need to locate the config file `elasticsearch.yml` and add the following two lines to the end of it:
