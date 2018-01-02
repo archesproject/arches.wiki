@@ -97,7 +97,7 @@ _export business data to json_
 
 _export business data to shapefile_
 
-+ `python manage.py export -t 'name_of_db_view' -d 'output_directory'`
++ `python manage.py export shp -t 'name_of_db_view' -d 'output_directory'`
 
     ```
     -t : A resource instance database view
