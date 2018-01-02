@@ -52,6 +52,4 @@ If you have Elasticsearch running on a different host, update the `'host'` direc
 
 ### AWS AMI Available With Two ES Nodes Installed
 
-If you can use AWS and Ubuntu Xenial, then you may want to begin with an AMI we have available. The AMI is in the US West (Oregon) region, its id is `ami-56e44f2e` and name is `es-5.2.1-two-nodes`. If you are going to use both nodes (which are configured to work together in the same cluster), use >= a t2.large instance and run `source /home/ubuntu/esstart.sh`. To use a single instance, you'll need >= a t2.medium instance and run `source /usr/share/elasticsearch/node1`./bin/elasticsearch -d`.
-
-es-5.2.1-two-nodes
+If you can use AWS and Ubuntu Xenial, then you may want to begin with an AMI we have available. The AMI is in the US West (Oregon) region, its id is `ami-56e44f2e` and name is `es-5.2.1-two-nodes`. If you are going to use both nodes (which are configured to work together in the same cluster), use >= a t2.large instance and run `source /home/ubuntu/esstart.sh`. To use a single instance, you'll need >= a t2.medium instance and run `source /usr/share/elasticsearch/node1/bin/elasticsearch -d`.
