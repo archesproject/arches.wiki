@@ -10,9 +10,16 @@ In many ways, the Arches Data Model has been completely re-imagined in v4. This 
 3. [Ontologies](#ontologies)
 4. [The Edit Log Model](#edit-log)
 
-These categories are described in the following sections, and code snippets are included for the most important logical models in each category. (To view the code snippets, select Python as the language at the top of this page.) For a complete picture, click the image below to enlarge the full visual data model.
+These categories are described in the following sections, and code snippets are included for the most important logical models in each category. (To view the code snippets, select Python as the language at the top of this page.)
 
-[![full data model](https://raw.githubusercontent.com/archesproject/arches/master/docs/images/full-data-model-080717.png)](https://raw.githubusercontent.com/archesproject/arches/master/docs/images/full-data-model-080717.png)
+#### Graphical Data Models
+_last updated Jan. 8th, 2018_
+
+Arches Models Only
+[![datamodel-arches-01082018](https://user-images.githubusercontent.com/10427268/34683845-e7c233ea-f468-11e7-86a6-7638d500f4e2.png)](https://user-images.githubusercontent.com/10427268/34683845-e7c233ea-f468-11e7-86a6-7638d500f4e2.png)
+
+Full Data Model
+[![datamodel-01082018](https://user-images.githubusercontent.com/10427268/34683517-e5134c84-f467-11e7-8b9e-2acac46d1da6.png)](https://user-images.githubusercontent.com/10427268/34683517-e5134c84-f467-11e7-8b9e-2acac46d1da6.png)
 
 ## Resource Model Overview
 
@@ -362,34 +369,3 @@ class EditLog(models.Model):
         managed = True
         db_table = 'edit_log'
 ```
-
-
----
-
-## ORIGINAL CONTENT
-
-[LEAVING THIS HERE FOR NOW IN CASE WE NEED TO REFER BACK TO IT. 8-5-16 AC]
-
-nodegroups - defines the sets of nodes that should be saved in a single tile record.  For example, NAME and NAME_TYPE.  Recursive relationship supports the ability to create nodegroups within nodegroups i.e. sub-branches of condition assessment.
-
-cards - frames widgets necessary for capturing and editing tile data.  Expecting that each nodegroup will be associated to one card.  Cards have a recursive relationship to manage wizards… cards within cards.
-
-Keeping the tables separate because cards represent UI elements and nodegroups represent grouped data.
-
-old header: Visual Data Model
-
-![images/data-model.png](images/data-model.png)
-
-old header: Data Model Decisions
-
-Within the physical data model, we will keep nodegroups and cardgroups as separate tables because it is possible that a single nodegroup can be visualized on two separate cards within two separate manifestations of the UI.  The envisioned use case is where one nodegroup is represented on one card in the web app, and in a different card in the mobile app.   Therefore, nodegroups have a one-to-many relationship with cards and require separate tables.
-
-old header: Graphs/Cards/Widgets/Reports
-
-The graph manager will only allow you to create graphs that are internally consistent with the ontology(ies) (i.e. all classes and properties used in your graph will need to be in your ontology). 
-
-Graph import will follow the same convention as the graph manager, that is an imported graph must be internally consistent with the ontology(ies). In the event a user tries to load a graph that is not consistent with the ontology(ies), import will fail and an error log will be printed detailing the errors.
-
-old header: Validation/Functions
-
-old header: Search
