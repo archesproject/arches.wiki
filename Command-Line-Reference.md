@@ -1,11 +1,14 @@
-## Arches CLI Commands
+## Arches CLI
 
 + [Installation Commands](#installation-commands)
-+ [Import/Export Commands](#importexport-commands)
++ [Import Commands](#import-commands)
++ [Export Commands](#export-commands)
 + [Function/DataType/Widget Commands](#functiondatatypewidget-commands)
 + [Useful Django Commands](#useful-django-commands)
 
 This page serves as a quick reference guide for working with Arches through a command prompt. Along with default Django commands, a good deal of Arches operations have been added to `manage.py`. In a command prompt, [activate your virtual environment](Dev-Installation#4-activate-the-virtual-environment), then run the following commands from your root app directory (the one that contains `manage.py`).
+
+_All file or directory path parameters (`-s`, `-c`, `-d`) should be absolute paths._
 
 ### Installation Commands
 
@@ -23,9 +26,7 @@ Read [[Developer Installation]] for the full development installation procedure.
 + `python manage.py es install [-d path_to_destination_directory]`
     - installs ElasticSearch into the indicated location. If no destination is provided, ElasticSearch is placed in the app root directory. Read [[Installing and Running Elasticsearch]] for more.
 
-### Import/Export Commands
-
-_All file path parameters (`-s`, `-c`, `-d`) should be absolute paths._
+### Import Commands
 
 + `python manage.py packages -o import_graphs [-s path_to_json_directory_or_file]`
     - imports Resource Models or Branches in archesjson format. Without `-s`, the command will look to `settings.RESOURCE_GRAPH_LOCATIONS` for directory paths.
@@ -34,7 +35,6 @@ _All file path parameters (`-s`, `-c`, `-d`) should be absolute paths._
     - imports reference data in skos/rdf format
 
 + `python manage.py packages -o import_business_data -s 'path_to_source_file' -c 'optional_path_to_mapping_file' -ow 'overwrite' or 'append' [--create_concepts 'create' or 'append'] -bulk/--bulk_load `
-
 
     - Parameter Explanation
         * Always required
@@ -53,6 +53,8 @@ _All file path parameters (`-s`, `-c`, `-d`) should be absolute paths._
 
 + `python manage.py packages -o import_business_data_relations -s 'path_to_relations_file'`
     - Imports resource to resource relations.
+
+### Export Commands
 
 + `python manage.py packages -o export_graphs -d 'path_to_destination_directory' -g graphid, 'branches', 'resource_models', 'all'`
     - Exports resource models and/or branches
@@ -82,27 +84,42 @@ _All file path parameters (`-s`, `-c`, `-d`) should be absolute paths._
 + `python manage.py packages -o import_mapping_file -s 'path_to_mapping_file'`
     + imports a mapping file for a particular resource model. This will be used as the export mapping file for a resource by default (e.g. for search export).
 
-##### Export Examples
+#### Examples
 
-_export business data to csv_
+##### export business data to csv
 
-+ `python manage.py packages -o export_business_data -f 'csv' -c 'path_to_mapping_file'`
-    + Exports all business data of the resource model indicated in the mapping file. Two files are created. The first file contains one row per resource (if you resources all have the same geometry type this file can be used to create a shape file in QGIS or other program). The second file contains the grouped attributes of your resources (for instance, alternate names, additional classifications, etc.).
+`python manage.py packages -o export_business_data -f 'csv' -c 'path_to_mapping_file'`
 
-_export business data to json_
+Exports all business data of the resource model indicated in the mapping file. Two files are created. The first file contains one row per resource (if you resources all have the same geometry type this file can be used to create a shape file in QGIS or other program). The second file contains the grouped attributes of your resources (for instance, alternate names, additional classifications, etc.).
 
-+ `python manage.py packages -o export_business_data -f 'json' -g 'resource_model_id'`
-    + Exports all business data of the passed in resource_model_id to json.
+##### export business data to json
 
+`python manage.py packages -o export_business_data -f 'json' -g 'resource_model_id'`
 
-_export business data to shapefile_
+Exports all business data of the passed in resource_model_id to json.
 
-+ `python manage.py export shp -t 'name_of_db_view' -d 'output_directory'`
+##### export business data to shapefile
 
-    ```
-    -t : A resource instance database view
-    -d : The destination directory for point, line, and polygon shapefiles, created when the command is run.
-   ```
+`python manage.py export shp -t 'name_of_db_view' -d 'output_directory'`
+
+|||
+| ---- |-------------|
+| `-t` | A resource instance database view |
+| `-d` | The destination directory for point, line, and polygon shapefiles, created when the command is run.      |
+
+### Ontology Commands
+
+##### load an ontology or ontology extension
+
+`python manage.py load_ontology [-s <path to ontology>] [-x <path to extension>] [-r/--reload] [-vn <version number>]`
+
+|||
+| ---- |-------------|
+| `-s` | Path to new ontology xml file to load |
+| `-x` | Path to ontology extension xml file to load. You'll be prompted to choose which existing ontology you would like to extend |
+| `-r/--reload` | Reload ontology. You'll be prompted to choose which ontology to reload |
+| `-vn` | If loading a new ontology or adding an extension, you must supply a version number.  |
+
 
 ### Function/DataType/Widget Commands
 
