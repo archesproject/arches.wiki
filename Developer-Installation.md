@@ -1,10 +1,10 @@
-If you are interested in contributing to the Arches project, or would like to be using the latest, non-stable code you should install Arches directly from this repo. Otherwise, for the most recent **stable release** of Arches v4, follow the installation steps in our [User Documentation](https://arches4.readthedocs.io/en/latest/installation/#installing-arches).
+If you are interested in contributing to the Arches project, or would like to be using the latest, non-stable code you should install Arches directly from this repo. Otherwise, for the most recent **stable release** of Arches v4, follow the installation steps in our [User Documentation](https://arches.readthedocs.io/en/latest/installation/#installing-arches).
 
-In addition to the normal [dependencies](https://arches4.readthedocs.io/en/latest/requirements-and-dependencies), you will also have to [install `git`](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
+In addition to the normal [dependencies](https://arches.readthedocs.io/en/latest/requirements-and-dependencies), you will also have to [install `git`](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
 
 ### Installing from the Repo
 
-The following steps assume all dependencies are installed correctly, you have an activated virtual environment, and are working within a directory called `Projects` (though the latter is not crucial). Instructions for all of that begin [here](https://arches4.readthedocs.io/en/latest/requirements-and-dependencies).
+The following steps assume all dependencies are installed correctly, you have an activated virtual environment, and are working within a directory called `Projects` (though the latter is not crucial). Instructions for all of that begin [here](https://arches.readthedocs.io/en/latest/requirements-and-dependencies).
 
 #### 1. Clone the official Arches repo, or, if you plan to contribute code, clone your own fork of this repo.
 
@@ -39,4 +39,4 @@ For example, you may wish to switch back to the `stable/4.0.x` branch at this po
 
 #### 3. Create an Arches project and beyond
 
-At this point, you can jump back to the [main documentation](https://arches4.readthedocs.io/en/latest/installation) (go to "Next steps...") which will describe how to make a new project and load some sample data into the database. The difference is that you have all of the Arches source code in a local repo clone, so you can make new branches and change whatever you need.
+At this point, you can jump back to the [main documentation](https://arches.readthedocs.io/en/latest/installation) (go to "Next steps...") which will describe how to make a new project and load some sample data into the database. The difference is that you have all of the Arches source code in a local repo clone, so you can make new branches and change whatever you need.
