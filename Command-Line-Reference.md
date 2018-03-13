@@ -92,6 +92,8 @@ Read [[Developer Installation]] for the full development installation procedure.
 
 Exports all business data of the resource model indicated in the mapping file. Two files are created. The first file contains one row per resource (if you resources all have the same geometry type this file can be used to create a shape file in QGIS or other program). The second file contains the grouped attributes of your resources (for instance, alternate names, additional classifications, etc.).
 
+Note: By default, mapping files generated from Arches have the export key set to 'false'.  Be sure to update the flags to 'true' as appropriate. If you dont make that modification, the csv output will only include the ResourceID.
+
 ##### export business data to json
 
 `python manage.py packages -o export_business_data -f 'json' -g 'resource_model_id'`
