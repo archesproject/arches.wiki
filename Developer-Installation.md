@@ -1,4 +1,4 @@
-If you are interested in contributing to the Arches project, or would like to be using the latest, non-stable code you should install Arches directly from this repo. Otherwise, for the most recent **stable release** of Arches v4, follow the installation steps in our [User Documentation](https://arches.readthedocs.io/en/latest/installation/#installing-arches).
+If you are interested in contributing to the Arches project, or would like to be using the latest, non-stable code you should install Arches directly from this repo. Otherwise, for the most recent **stable release** of Arches v4, follow the installation steps in our [User Documentation](https://arches.readthedocs.io/en/stable/installation/#installing-arches).
 
 In addition to the normal [dependencies](https://arches.readthedocs.io/en/latest/requirements-and-dependencies), you will also have to [install `git`](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
 
