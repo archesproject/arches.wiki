@@ -1,3 +1,5 @@
+_**NOTE: While all of the info below is still relevant, we recommend that you visit [Creating a Development Environment](https://arches.readthedocs.io/en/latest/creating-a-development-environment/) and follow the directions there instead... it's a more thorough explanation of how to interact with Arches in a development setting. Eventually this page will go away.**_
+
 If you are interested in contributing to the Arches project, or would like to be using the latest, non-stable code you should install Arches directly from this repo. Otherwise, for the most recent **stable release** of Arches v4, follow the installation steps in our [User Documentation](https://arches.readthedocs.io/en/stable/installation/#installing-arches).
 
 In addition to the normal [dependencies](https://arches.readthedocs.io/en/latest/requirements-and-dependencies), you will also have to [install `git`](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
@@ -24,7 +26,6 @@ Enter the local repo clone (which contains `setup.py` and `manage.py`)
 and then use the following commands:
 
 ```Shell
-(ENV)~/Projects/arches$ bower install
 (ENV)~/Projects/arches$ pip install -e . --no-binary :all:
 (ENV)~/Projects/arches$ pip install -r arches/install/requirements.txt
 ```
