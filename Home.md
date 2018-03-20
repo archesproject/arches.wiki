@@ -4,7 +4,7 @@ Welcome to **Arches** - an open-source, geospatially-enabled software platform f
 
 If, during any of the your work with Arches, you have any questions about how to use or install Arches, please direct them to the [Arches Forum][groups]. The forum allows us to share feedback and answers with the great Arches community.
 
-Finally, follow the Arches Project! You can find us on [Twitter](https://twitter.com/archesproject), [Facebook](https://www.facebook.com/archesproject), [LinkedIn](https://www.linkedin.com/groups/4495003/profile), and by [starring this repo](https://ghbtns.com). 
+Finally, follow the Arches Project! You can find us on [Twitter](https://twitter.com/archesproject), [Facebook](https://www.facebook.com/archesproject), [LinkedIn](https://www.linkedin.com/groups/4495003/profile), and by [starring the repo on GitHub](https://github.com/archesproject/arches/). 
 
 ## Contributing to Arches
 
