@@ -1,8 +1,8 @@
 Welcome to **Arches** - an open-source, geospatially-enabled software platform for cultural heritage inventory and management, developed jointly by the [Getty Conservation Institute][getty] and [World Monuments Fund][wmf]. The system is freely available for organizations worldwide to download, install, and configure in accordance with their individual needs and without restrictions.
 
-This wiki is the main source of documentation for **developers** working with (or contributing to) the Arches project. If this is your first time hearing about Arches, we recommend starting with the [Arches Project website][website]. You can also check out the full [v4 user documentation][maindocs], a manual for installation and configuration of the app for the non-developer crowd.
+**If this is your first time hearing about Arches, we recommend starting with the [Arches Project website][website]. You can also check out the full [user documentation][maindocs], a manual for installation and configuration of the app for the non-developer crowd.** This wiki is the main source of documentation for those who want to contribute to or extend the Arches project. 
 
-If, during any of the your work with Arches, you have any questions about how to use Arches, please direct them to the [Arches Forum][groups]. The forum allows us to share feedback and answers with the great Arches community.
+If, during any of the your work with Arches, you have any questions about how to use or install Arches, please direct them to the [Arches Forum][groups]. The forum allows us to share feedback and answers with the great Arches community.
 
 Finally, follow the Arches Project! You can find us on [Twitter](https://twitter.com/archesproject), [Facebook](https://www.facebook.com/archesproject), [LinkedIn](https://www.linkedin.com/groups/4495003/profile), and by [starring this repo](https://ghbtns.com). 
 
@@ -150,7 +150,7 @@ If you are so inclined, we greatly appreciate any help in adding to the Arches d
 - This Wiki.
     - This is where we document the more technical side of Arches, from command line operations to the actual data model. We also have some step-by-step instructions for development/production strategies. We always love your feedback on what's here, or any contributions you would like to add.
     - To contribute to the wiki, use the same fork method as described above, but note that the wiki is actually a separate repo. [This stack exchange q/a](https://stackoverflow.com/questions/40159478/fork-clone-and-push-a-wiki-in-github) should help you get started.
-- The official [Arches v4 Documentation](https://arches4.readthedocs.io/en/latest/) on readthedocs.
+- The official [Arches v4 Documentation][maindocs] on readthedocs.
     - This documentation is for Arches users (as opposed to developers) and is more focused on the app's UI.
     - To contribute to this documentation, fork the Arches repo as described above.
     - The contents are stored in [`arches/docs/`](https://github.com/archesproject/arches/tree/master/docs). The files are automatically built by readthedocs from the `master` branch. The `.txt` files are reStructured text, and built with Sphinx using the readthedocs theme. You can preview your changes locally by running `make html` in the docs directory, and opening `_build/html/index.html` in a browser.
@@ -164,4 +164,4 @@ If you are so inclined, we greatly appreciate any help in adding to the Arches d
 [website]: http://http://archesproject.org
 [getty]: http://www.getty.edu/conservation
 [wmf]: http://www.wmf.org/
-[maindocs]: https://arches4.readthedocs.io/en/latest/
+[maindocs]: https://arches.readthedocs.io/en/latest/
