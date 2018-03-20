@@ -15,6 +15,9 @@ While the website linked above has many options, it is suggested that you take a
 
 ## Windows
 
+The best way to take a screenshot with Windows, for the entire screen or for a specific portion of the screen, is to use the built-in program called [Snipping Tool](https://support.microsoft.com/en-us/help/13776/windows-use-snipping-tool-to-capture-screenshots).
+
+On Windows 10, once you have opened the program you can right-click on its icon in the taskbar and choose "Pin to taskbar" so it will always be easy to access. Snipping Tool also allows you to make some basic edits to the image, which may be helpful to circle or highlight a specific portion of the image.
 
 # Screen Recording
 
@@ -27,6 +30,8 @@ Once you have downloaded and installed [Kap](https://getkap.co/), you can use it
 ![Kap Example](images/kap.gif)
 
 ## Windows
+
+On Windows we recommend [ScreenToGif](http://www.screentogif.com/) which is a very clean and light-weight screen recording software. It also allows you to save the recording as a project so you can go back and edit it later.
 
 # Attaching the media to an issue:
 
