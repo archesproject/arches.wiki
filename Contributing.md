@@ -161,6 +161,9 @@ Labels in this category are proceeded by the `Subject: ` tag. Since there are ma
 | `Search` | [search][search-arches-repo-label-search] | [search][search-arches-org-label-search] | Issues relating to search. |
 | `Testing` | [search][search-arches-repo-label-testing] | [search][search-arches-org-label-testing] | Issues relating to testing the Arches codebase. |
 
+#### Roadmap Issues
+Labels in this category are proceeded by the `Roadmap: ` tag. Since there are many different subjects that change over time, not all are listed here. These labels pertain to specific work that is planned in the near future. To view all the Roadmap Labels, follow this [link](https://github.com/archesproject/arches/labels?utf8=%E2%9C%93&q=Roadmap). 
+
 [search-arches-repo-label-bug]: https://github.com/issues?q=is%3Aopen+is%3Aissue+repo%3Aarchesproject%2Farches+label%3A%22Type%3A+Bug%22
 [search-arches-org-label-bug]: https://github.com/issues?q=is%3Aopen+is%3Aissue+user%3Aarchesproject+label%3A%22Type%3A+Bug%22
 [search-arches-repo-label-dependencies]: https://github.com/issues?q=is%3Aopen+is%3Aissue+repo%3Aarchesproject%2Farches+label%3A%22Type%3A+Dependencies%22
