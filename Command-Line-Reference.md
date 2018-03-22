@@ -74,8 +74,7 @@ Read [[Developer Installation]] for the full development installation procedure.
     - for json export no mapping file is required, instead a resource model uuid should be passed into the -g command. The -c parameter will be ignored.
     - Note that in a Windows command prompt, `'` should be replaced with `"`
 
-+ `python manage.py packages -o remove_resources`
-+ `python manage.py resources remove_resources` (in current development version)
++ `python manage.py resources remove_resources` 
     - removes all resources from your database, but leaves the all resources models, branches, thesauri, and collections intact.
 
 + `python manage.py packages -o create_mapping_file -d 'path_to_destination_directory' -g 'comma separated graph uuids'` 
