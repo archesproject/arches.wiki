@@ -140,7 +140,7 @@ Labels in this category are proceeded by the `Priority: ` tag.
 | `Low` | [search][search-arches-repo-label-low] | [search][search-arches-org-label-low] | Issues that are deemed a low priority to be handled when time permits. |
 
 #### Status of Issue
-Labels in this category are proceeded by the `Priority: ` tag.
+Labels in this category are proceeded by the `Status: ` tag.
 
 | Label name   | `arches` :mag_right: | `archesproject`‑org :mag_right: | Description |
 | --- | --- | --- | --- |
