@@ -32,7 +32,7 @@ We use ZenHub in our repo to enhance our issue tracking, and generate statistics
 
 ### <a name="contribute-code"></a> Contributing Code
 
-We strongly encourage code contributions. To begin, you should begin by **forking the Arches repo**. Then, follow our [[Developer Installation]] guide and clone your own fork, not the official archesproject repo. Once you have Arches fully installed using your own fork of the repo, you are ready to begin.
+We strongly encourage code contributions. To begin, you should begin by **forking the Arches repo**. Then, follow our guide for [creating a development environment](https://arches.readthedocs.io/en/latest/creating-a-development-environment/) and clone your own fork, not the official archesproject repo. Once you have Arches fully installed using your own fork of the repo, you are ready to begin.
 
 #### Submitting Code
 
