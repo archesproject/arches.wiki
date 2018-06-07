@@ -1,6 +1,6 @@
 ## Arches CLI
 
-**NOTE: Please visit the [Command Line Reference](https://arches.readthedocs.io/en/stable/command-line-reference/) section of the official documentation, as this page is no longer maintained.**
+**NOTE: June 7, 2018 - Please visit the [Command Line Reference](https://arches.readthedocs.io/en/stable/command-line-reference/) section of the official documentation, as this page is no longer maintained.**
 
 + [Installation Commands](#installation-commands)
 + [Import Commands](#import-commands)
