@@ -1,3 +1,5 @@
+_**NOTE: June 7, 2018 - This page is no longer maintained, please visit the [RDM section](https://arches.readthedocs.io/en/stable/rdm/) in the official documentation.**_
+
 Ontologies that validate input within graph manager will be stored in the RDM using the following implementation methodology:
 
 Within RDM, top node of “ontologies”
