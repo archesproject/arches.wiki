@@ -1,5 +1,7 @@
 # Arches v4 Import/Export
 
+_**NOTE: June 7, 2018 - This page is no longer maintained, please visit [Resource Import/Export](https://arches.readthedocs.io/en/stable/import-export/) in the official documentation.**_
+
 Fundamentally, import support in two formats:
 
 1. **Rich JSON interchange format:**
