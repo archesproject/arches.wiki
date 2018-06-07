@@ -1,1 +1,1 @@
-[Arches Project Home Page](http://archesproject.org) | [Arches Forum](https://groups.google.com/forum/#!forum/archesproject) | [Arches User Documentation](http://arches.readthedocs.io/en/stable/) | [v3 Arches-HIP Docs](http://arches-hip.readthedocs.io/en/latest/)
+[Arches Project Home Page](http://archesproject.org) | [Arches Forum](https://groups.google.com/forum/#!forum/archesproject) | [Arches Official Documentation](http://arches.readthedocs.io/en/stable/) | [v3 Arches-HIP Docs](http://arches-hip.readthedocs.io/en/latest/)
