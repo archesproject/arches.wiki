@@ -1,5 +1,7 @@
 ## Overview
 
+_**NOTE: June 7, 2018 - This page is no longer maintained, please visit [Serving Arches with Apache](https://arches.readthedocs.io/en/stable/serving-arches-with-apache/) in the official documentation.**_
+
 When you are finished with development on your Arches app, it's time to put it into production. Configurations will differ greatly from project to project, but a few tasks must be handled no matter what:
 
 + [Switch to a production webserver](#serving-arches-with-apache)
