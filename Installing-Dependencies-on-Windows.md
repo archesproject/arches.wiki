@@ -1,3 +1,5 @@
+**NOTE: June 8, 2018 - This page is no longer maintained. Please see [Installing Dependencies on Windows](http://arches.readthedocs.io/en/stable/requirements-and-dependencies/#installing-dependencies-on-windows) in the official documentation.
+
 While installing dependencies, be aware that you must install 32-bit or 64-bit versions of all dependencies based on your Windows system's architecture. In our experience, the following installation order should work well.
 
 #### PostgreSQL 9.6 with PostGIS 2.3
