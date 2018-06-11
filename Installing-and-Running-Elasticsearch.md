@@ -1,3 +1,5 @@
+_**NOTE: June 11, 2018 - This page is no longer maintained. Please see [Arches and Elasticsearch](https://arches.readthedocs.io/en/stable/arches-and-elasticsearch/) in the official documentation.**_
+
 ### Using Arches to Install Elasticsearch
 
 The easiest way to install Elasticsearch is to use a command that comes with Arches. Once you have installed Arches (either with `pip` or from this repo), activate your virtual environment, enter your app/project root directory (the one that contains `manage.py`), run 
