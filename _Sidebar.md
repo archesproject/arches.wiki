@@ -3,8 +3,6 @@
 Arches Project
 ===============
 - [[Home]]
-- [[Installing and Running Elasticsearch]]
-- [[Creating an Arches Project]]
 - [[Creating New Functions, DataTypes, and Widgets]]
 - Design Concepts & Decisions
   - [[Data Model]]
