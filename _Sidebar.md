@@ -3,6 +3,7 @@
 Arches Project
 ===============
 - [[Home]]
+- [[Contributing]]
 - [[Creating New Functions, DataTypes, and Widgets]]
 - Design Concepts & Decisions
   - [[Data Model]]
