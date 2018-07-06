@@ -1,4 +1,4 @@
-_**NOTE: June 11, 2018 - This page is no longer maintained. Please see [Arches and Elasticsearch](https://arches.readthedocs.io/en/stable/arches-and-elasticsearch/) in the official documentation.**_
+_**NOTE: June 11, 2018 - This page is no longer maintained, and will be removed in the future. Please see [Arches and Elasticsearch](https://arches.readthedocs.io/en/stable/arches-and-elasticsearch/) in the official documentation.**_
 
 ### Using Arches to Install Elasticsearch
 
