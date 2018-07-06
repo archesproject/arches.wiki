@@ -1,4 +1,4 @@
-_**NOTE: March 20, 2018 - This page is no longer maintained, please visit [Creating a Development Environment](https://arches.readthedocs.io/en/latest/creating-a-development-environment/) in the official documentation.**_
+_**NOTE: March 20, 2018 - This page is no longer maintained, and will be removed in the future. Please visit [Creating a Development Environment](https://arches.readthedocs.io/en/latest/creating-a-development-environment/) in the official documentation.**_
 
 If you are interested in contributing to the Arches project, or would like to be using the latest, non-stable code you should install Arches directly from this repo. Otherwise, for the most recent **stable release** of Arches v4, follow the installation steps in our [User Documentation](https://arches.readthedocs.io/en/stable/installation/#installing-arches).
 
