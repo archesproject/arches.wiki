@@ -1,1 +1,0 @@
-You can find install scripts for Ubuntu [here](https://github.com/archesproject/arches/tree/master/arches/install).
