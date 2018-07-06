@@ -1,4 +1,4 @@
-_**NOTE: June 7, 2018 - This page is no longer maintained. You can find the command for creating a new project in [Installation](https://arches.readthedocs.io/en/stable/installation/) in the official documentation.**_
+_**NOTE: June 7, 2018 - This page is no longer maintained, and will be removed in the future. You can find the command for creating a new project in [Installation](https://arches.readthedocs.io/en/stable/installation/) in the official documentation.**_
 
 Arches "projects" facilitate all of the customizations that you will need to make one installation of Arches different from the next. You can update html to modify web page branding, and add functions, datatypes, and widgets to introduce new functionality. A project sits outside of your virtual environment, and contains the `manage.py` file that you will use to run commands on your database, as well as your `settings.py` and `settings_local.py` files.
 
