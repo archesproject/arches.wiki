@@ -12,7 +12,7 @@ We'd love for you to contribute your time, experience or knowledge to help make 
 today! Here are a few ways to contribute:
 
  - [Logging Issues and Bugs](#issue)
- - [Contributing Code](#submit)
+ - [Contributing Code](#contribute-code)
      - [Commit Message Guidelines](#commit)
  - [Contributing Documentation](#documentation)
 
