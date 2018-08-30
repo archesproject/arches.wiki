@@ -4,9 +4,6 @@ Arches Project
 ===============
 - [[Home]]
 - [[Contributing]]
-- [[Creating New Functions, DataTypes, and Widgets]]
-- Design Concepts & Decisions
-  - [[Data Model]]
 - Dev/Production Strategies
   - [[Storing Media on AWS S3]]
   - [[Migrating a Local App to AWS EC2]]
