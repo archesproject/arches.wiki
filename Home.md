@@ -164,4 +164,4 @@ If you are so inclined, we greatly appreciate any help in adding to the Arches d
 [website]: http://http://archesproject.org
 [getty]: http://www.getty.edu/conservation
 [wmf]: http://www.wmf.org/
-[maindocs]: https://arches.readthedocs.io/en/latest/
+[maindocs]: https://arches.readthedocs.io/
