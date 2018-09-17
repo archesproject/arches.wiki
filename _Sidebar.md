@@ -3,7 +3,9 @@
 Arches Project
 ===============
 - [[Home]]
-- [[Contributing]]
+- Contributing to Arches
+  - [[Becoming a Contributor]]
+  - [[Contributing]]
 - Dev/Production Strategies
   - [[Storing Media on AWS S3]]
   - [[Migrating a Local App to AWS EC2]]
