@@ -5,7 +5,7 @@ This privilege is granted with some expectation of responsibility: committers ar
 
 A committer is a contributor to the Arches projects' success and a citizen helping the project succeed. See Committer's Responsibility.
 
-# How do I become a committer? - this section is provisional
+# How do I become a committer?
 In a nutshell, contribute 5 non-trivial patches and get at least two different people to review them (you'll need two people to support you). Then ask someone to nominate you. You're demonstrating your:
 
 * commitment to the project (5 good patches requires a lot of your valuable time),
