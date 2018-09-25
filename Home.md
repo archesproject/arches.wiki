@@ -11,4 +11,4 @@ Finally, follow the Arches Project! You can find us on [Twitter](https://twitter
 We'd love for you to contribute your time, experience or knowledge to help make Arches even better than it is
 today! Please checkout our contributing page to learn more:
 
-[Contributing]: https://github.com/archesproject/arches/blob/master/.github/CONTRIBUTING.md
+[Contributing](https://github.com/archesproject/arches/blob/master/.github/CONTRIBUTING.md)
