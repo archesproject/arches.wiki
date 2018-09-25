@@ -1,5 +1,7 @@
 # Contributing to Arches
 
+[This page has been moved!](https://github.com/archesproject/arches/blob/master/.github/CONTRIBUTING.md)
+
 Thank you for your interest in making Arches better! We'd love for you to contribute your time, experience or knowledge to help make Arches even better than it is today! Here are the guidelines we'd like you to follow:
 
 -   [Question or Problem?](#question)
