@@ -4,7 +4,7 @@ Arches Project
 ===============
 - [[Home]]
 - Contributing to Arches
-  - [[Becoming a Contributor]]
+  - [[Becoming a Committer]]
   - [[Contributing]]
 - Dev/Production Strategies
   - [[Storing Media on AWS S3]]
