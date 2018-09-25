@@ -1,6 +1,6 @@
-# Contributing to Arches
-
 # This page has moved! The current version can be found [here](https://github.com/archesproject/arches/blob/master/.github/CONTRIBUTING.md)
+
+# Contributing to Arches
 
 Thank you for your interest in making Arches better! We'd love for you to contribute your time, experience or knowledge to help make Arches even better than it is today! Here are the guidelines we'd like you to follow:
 
