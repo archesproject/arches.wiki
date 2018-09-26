@@ -10,3 +10,10 @@ Finally, follow the Arches Project! You can find us on [Twitter](https://twitter
 
 We'd love for you to contribute your time, experience or knowledge to help make Arches even better than it is
 today! [Please checkout our contributing page to learn more](https://github.com/archesproject/arches/blob/master/.github/CONTRIBUTING.md)
+
+[github]: https://github.com/archesproject/arches/
+[groups]: https://groups.google.com/forum/#!forum/archesproject
+[website]: http://http://archesproject.org
+[getty]: http://www.getty.edu/conservation
+[wmf]: http://www.wmf.org/
+[maindocs]: https://arches.readthedocs.io/
