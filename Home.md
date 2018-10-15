@@ -9,7 +9,7 @@ Finally, follow the Arches Project! You can find us on [Twitter](https://twitter
 ## Contributing to Arches
 
 We'd love for you to contribute your time, experience or knowledge to help make Arches even better than it is
-today! [Please checkout our contributing page to learn more](https://github.com/archesproject/arches/blob/master/.github/CONTRIBUTING.md)
+today! [Please read our contributing page to learn more](https://github.com/archesproject/arches/blob/master/CONTRIBUTING.md)
 
 [github]: https://github.com/archesproject/arches/
 [groups]: https://groups.google.com/forum/#!forum/archesproject
