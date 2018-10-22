@@ -3,7 +3,7 @@
 Arches Project
 ===============
 - [[Home]]
-- [Contributing](https://github.com/archesproject/arches/blob/master/.github/CONTRIBUTING.md)
+- [Contributing](https://github.com/archesproject/arches/blob/master/CONTRIBUTING.md)
 - [[Becoming a Committer]]
 - [[Issue and Pull Request Labels]]
 - Dev/Production Strategies
