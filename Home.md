@@ -4,12 +4,15 @@ Welcome to **Arches** - an open-source, geospatially-enabled software platform f
 
 If, during any of the your work with Arches, you have any questions about how to use or install Arches, please direct them to the [Arches Forum][groups]. The forum allows us to share feedback and answers with the great Arches community.
 
-Finally, follow the Arches Project! You can find us on [Twitter](https://twitter.com/archesproject), [Facebook](https://www.facebook.com/archesproject), [LinkedIn](https://www.linkedin.com/groups/4495003/profile), and by [starring the repo on GitHub](https://github.com/archesproject/arches/). 
+### Follow Arches
 
-## Contributing to Arches
+- [Twitter](https://twitter.com/archesproject)
+- [Facebook](https://www.facebook.com/archesproject)
+- [LinkedIn](https://www.linkedin.com/groups/4495003/profile)
 
-We'd love for you to contribute your time, experience or knowledge to help make Arches even better than it is
-today! [Please read our contributing page to learn more](https://github.com/archesproject/arches/blob/master/CONTRIBUTING.md)
+### Contributing to Arches
+
+See [CONTRIBUTING.md](https://github.com/archesproject/arches/blob/master/CONTRIBUTING.md).
 
 [github]: https://github.com/archesproject/arches/
 [groups]: https://groups.google.com/forum/#!forum/archesproject
