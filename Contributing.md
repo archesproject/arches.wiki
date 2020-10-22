@@ -1,1 +1,0 @@
-### This page has moved! Contributing guidelines are now in [CONTRIBUTING.md](https://github.com/archesproject/arches/blob/master/.github/CONTRIBUTING.md).
