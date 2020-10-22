@@ -6,8 +6,5 @@ Arches Project
 - [Contributing](https://github.com/archesproject/arches/blob/master/CONTRIBUTING.md)
 - [[Becoming a Committer]]
 - [[Issue and Pull Request Labels]]
-- Dev/Production Strategies
-  - [[Storing Media on AWS S3]]
-  - [[Migrating a Local App to AWS EC2]]
 - [[v4 Differences]]
 - [[v4 General Development Timeline]]
