@@ -15,7 +15,7 @@ If, during any of the your work with Arches, you have any questions about how to
 See [CONTRIBUTING.md](https://github.com/archesproject/arches/blob/master/CONTRIBUTING.md).
 
 [github]: https://github.com/archesproject/arches/
-[groups]: https://groups.google.com/forum/#!forum/archesproject
+[groups]: https://community.archesproject.org/
 [website]: http://http://archesproject.org
 [getty]: http://www.getty.edu/conservation
 [wmf]: http://www.wmf.org/
